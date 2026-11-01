@@ -1,0 +1,3285 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Povezane liste</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap&subset=latin-ext" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/theme/white.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/github.min.css">
+<style>
+
+:root {
+  --tekst: #1f2328;
+  --blago: #5b6470;
+  --akcenat: #1d5fa8;
+  --element: #dbe8f7;
+  --rezerva: #eef0f3;
+  --novo: #ffe2a8;
+  --lose: #c0392b;
+  --dobro: #1f7a3f;
+  --pitanje-bg: #fdf3dc;
+  --odgovor-bg: #e6f3ea;
+  --r-main-font: "Source Sans 3", system-ui, sans-serif;
+  --r-heading-font: "Source Sans 3", system-ui, sans-serif;
+  --r-code-font: "JetBrains Mono", ui-monospace, monospace;
+  --r-main-color: var(--tekst);
+  --r-heading-color: var(--tekst);
+  --r-link-color: var(--akcenat);
+  --r-main-font-size: 34px;
+}
+body { background: #fff; }
+.reveal h1, .reveal h2, .reveal h3 { text-transform: none; font-weight: 700; letter-spacing: 0; }
+.reveal h2 { font-size: 1.45em; margin-bottom: 0.6em; }
+.reveal h3 { font-size: 1.05em; color: var(--blago); }
+.reveal p, .reveal li { line-height: 1.35; }
+.reveal .slides section { text-align: left; }
+.reveal .centar { text-align: center; }
+.reveal pre { width: 100%; font-size: 0.74em; box-shadow: none; border: 1px solid #d8dde3; border-radius: 6px; }
+.reveal pre code { background: #fff; max-height: 560px; padding: 14px 18px; line-height: 1.45; }
+.reveal code { font-family: var(--r-code-font); }
+.reveal :not(pre) > code { background: #eef1f5; padding: 0 0.2em; border-radius: 4px; font-size: 0.9em; }
+.reveal .hljs-ln-numbers { color: #aab; padding-right: 0.8em !important; }
+.reveal pre table, .reveal table.hljs-ln { font-size: 1em !important; margin: 0 !important; }
+.reveal pre table td { padding: 0 !important; border: 0 !important; }
+.reveal .mali pre { font-size: 0.6em; }
+.reveal .hljs.has-highlights tr:not(.highlight-line) { opacity: 0.22 !important; }
+.reveal .hljs.has-highlights tr.highlight-line td.hljs-ln-code { background: #fff1bf; }
+.reveal .mali pre code { line-height: 1.3; max-height: 600px; }
+.reveal h2 code { background: none !important; padding: 0 !important; font-size: 0.95em; }
+.reveal .sitno { font-size: 0.7em; color: var(--blago); }
+.reveal .oznaka { display: inline-block; font-size: 0.55em; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 0.15em 0.6em; border-radius: 999px; margin-bottom: 0.4em; }
+.reveal .oznaka.p { background: #f5d48a; color: #5a3d00; }
+.reveal .oznaka.o { background: #a9dbb9; color: #0f4424; }
+.reveal .opcije { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4em 1.2em; list-style: none; margin: 0.6em 0 0; padding: 0; }
+.reveal .opcije li { background: #fff; border: 2px solid #e2c98f; border-radius: 8px; padding: 0.3em 0.6em; font-size: 0.85em; }
+.reveal .opcije li b { color: var(--akcenat); margin-right: 0.4em; }
+.reveal .tacno { color: var(--dobro); font-weight: 700; }
+.reveal .netacno { color: var(--lose); font-weight: 700; }
+.reveal .okvir { border-left: 6px solid var(--akcenat); background: #f3f7fc; padding: 0.5em 0.8em; border-radius: 0 8px 8px 0; }
+.reveal .dve { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; align-items: start; }
+.reveal .f { font-size: 0.9em; }
+.reveal table { font-size: 0.85em; margin: 0.4em 0; }
+.reveal table th { border-bottom: 2px solid #bbb; }
+.reveal table td, .reveal table th { padding: 0.25em 0.8em; }
+
+/* mapa casa */
+.reveal .mapa { list-style: none; padding: 0; margin: 0.4em 0 0; }
+.reveal .mapa li { padding: 0.35em 0.7em; margin: 0.25em 0; border-radius: 8px; color: #9aa1a9; border: 2px solid transparent; }
+.reveal .mapa li.sad { color: var(--tekst); border-color: var(--akcenat); background: #f3f7fc; font-weight: 600; }
+.reveal .mapa li.gotovo { color: var(--blago); }
+.reveal .mapa li.gotovo::before { content: "\2713  "; color: var(--dobro); }
+
+/* niz kao kutije */
+.reveal .niz { display: flex; gap: 0; margin: 0.3em 0 1.1em; align-items: flex-end; }
+.reveal .niz .ime { font-family: var(--r-code-font); font-size: 0.6em; color: var(--blago); width: 6.5em; align-self: center; }
+.reveal .c { position: relative; width: 74px; height: 64px; border: 2px solid #3d4650; margin-left: -2px;
+  display: flex; align-items: center; justify-content: center; font-family: var(--r-code-font); font-size: 0.72em;
+  background: var(--element); }
+.reveal .c[data-i]::after { content: attr(data-i); position: absolute; bottom: -1.5em; font-size: 0.6em; color: var(--blago); }
+.reveal .c.r { background: repeating-linear-gradient(45deg, var(--rezerva), var(--rezerva) 6px, #e1e4e8 6px, #e1e4e8 12px); color: #9aa1a9; }
+.reveal .c.n { background: var(--novo); }
+.reveal .c.x { background: #fff; border-style: dashed; color: #c3c8ce; }
+.reveal .c.z { background: #3d4650; color: #fff; }
+.reveal .c.prazno { background: #fff; }
+.reveal .opis { font-size: 0.7em; color: var(--blago); margin-top: -0.4em; }
+.reveal .niz.gore { margin-top: 1.5em; margin-bottom: 1.6em; }
+.reveal .c[data-g]::before { content: attr(data-g); position: absolute; top: -1.55em; font-size: 0.72em; color: var(--akcenat); white-space: nowrap; }
+.reveal .c.s { width: 104px; }
+.reveal .c.u { width: 40px; }
+
+/* staticki dijagrami (SVG) */
+.reveal svg.graf, .reveal svg.kop { width: 100%; height: auto; max-height: 330px; }
+.reveal svg.kop text { font: 18px "JetBrains Mono", monospace; fill: #1f2328; }
+.reveal svg.kop .obj { fill: #f3f7fc; stroke: #1d5fa8; stroke-width: 2; }
+.reveal svg.kop .cel { fill: #dbe8f7; stroke: #3d4650; stroke-width: 2; }
+.reveal svg.kop .celr { fill: #eef0f3; stroke: #3d4650; stroke-width: 2; }
+.reveal svg.kop .naslov { font: 700 20px "Source Sans 3", sans-serif; }
+.reveal svg.kop .sr { text-anchor: middle; }
+.reveal svg.kop .ime { font-weight: 600; }
+.reveal svg.kop .adr { font-size: 14px; fill: #5b6470; }
+.reveal svg.kop .crv { fill: #c0392b; font: 600 18px "Source Sans 3", sans-serif; }
+.reveal svg.kop .nov { fill: #ffe2a8; }
+.reveal svg.kop .los { fill: #f6d5d0; stroke: #c0392b; }
+.reveal svg.kop .mrt { fill: #fff; stroke: #9aa1a9; stroke-width: 2; stroke-dasharray: 6 5; }
+.reveal svg.kop .lin { stroke: #1d5fa8; stroke-width: 2.5; fill: none; }
+.reveal svg.kop .lin.lose { stroke: #c0392b; stroke-dasharray: 7 5; }
+.reveal svg.kop .glava { fill: #1d5fa8; }
+.reveal svg.kop .glava.lose { fill: #c0392b; }
+.reveal svg.kop .okv { fill: none; stroke: #9aa1a9; stroke-width: 2; stroke-dasharray: 3 5; }
+.reveal svg.kop .raz { stroke: #d8dde3; stroke-width: 2; }
+.reveal svg.kop .sivo { fill: #c8cdd4; stroke: #3d4650; stroke-width: 2; }
+.reveal svg.kop .zel { fill: #cfe9d7; stroke: #1f7a3f; stroke-width: 2; }
+.reveal svg.kop .tanko { font-size: 15px; }
+
+/* ---- dijagrami povezanih lista ---- */
+.reveal .lst { position: relative; font-family: var(--r-code-font); font-size: 24px; margin: 0.2em 0 0.3em; }
+.reveal .lst .ar { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+.reveal .lst .ar path.a { fill: none; stroke: #1d5fa8; stroke-width: 2.5; marker-end: url(#vh); }
+.reveal .lst .ar circle.a { fill: #1d5fa8; stroke: none; }
+.reveal .lst .ar path.nv { stroke: #d9822b; marker-end: url(#vho); }
+.reveal .lst .ar circle.nv { fill: #d9822b; }
+.reveal .lst .ar path.st { stroke: #9aa1a9; stroke-dasharray: 7 5; marker-end: url(#vhg); }
+.reveal .lst .ar circle.st { fill: #9aa1a9; }
+.reveal .lst .ar path.rd { stroke: #c0392b; marker-end: url(#vhr); }
+.reveal .lst .ar circle.rd { fill: #c0392b; }
+.reveal .lst .ar path.gr { stroke: #1f7a3f; marker-end: url(#vhz); }
+.reveal .lst .ar circle.gr { fill: #1f7a3f; }
+.reveal .lst .ar path.dk { stroke: #3d4650; marker-end: url(#vhd); }
+.reveal .lst .ar circle.dk { fill: #3d4650; }
+.reveal .lst .cv { position: absolute; width: 108px; height: 52px; display: flex; box-sizing: border-box;
+  border: 2px solid #3d4650; background: var(--element); }
+.reveal .lst .cv .pd { flex: 1; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+.reveal .lst .cv .pk { width: 42px; border-left: 2px solid #3d4650; background: #eef0f3; position: relative; }
+.reveal .lst .cv .pk.nul::after { content: ""; position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+  background: linear-gradient(to top right, transparent calc(50% - 1.5px), #3d4650 calc(50% - 1.5px), #3d4650 calc(50% + 1.5px), transparent calc(50% + 1.5px)); }
+.reveal .lst .cv.dv { width: 156px; }
+.reveal .lst .cv.dv .pk { width: 36px; }
+.reveal .lst .cv.dv .pk.l { border-left: 0; border-right: 2px solid #3d4650; }
+.reveal .lst .cv.novi { background: var(--novo); }
+.reveal .lst .cv.novi .pd { background: var(--novo); }
+.reveal .lst .cv.stari { border-color: #c0392b; border-style: dashed; background: #f6d5d0; }
+.reveal .lst .cv.stari .pd { background: #f6d5d0; }
+.reveal .lst .cv.mrtav { border-color: #9aa1a9; border-style: dashed; background: #fff; color: #9aa1a9; }
+.reveal .lst .cv.mrtav .pd, .reveal .lst .cv.mrtav .pk { background: #fff; }
+.reveal .lst .cv.sen { background: #c8cdd4; }
+.reveal .lst .cv.sen .pd { background: #c8cdd4; }
+.reveal .lst .cv.sen .pk { background: #b3b9c1; }
+.reveal .lst .cv.slab { opacity: 0.45; }
+.reveal .lst .cv.hi { background: #fff1bf; }
+.reveal .lst .cv.hi .pd { background: #fff1bf; }
+.reveal .lst .cv.zel { background: #cfe9d7; }
+.reveal .lst .cv.zel .pd { background: #cfe9d7; }
+.reveal .lst .cv .ad { position: absolute; left: 0; right: 0; bottom: -1.5em; text-align: center; font-size: 0.62em; color: var(--blago); }
+.reveal .lst .cv.o { width: 46px; height: 46px; border-radius: 50%; align-items: center; justify-content: center; font-size: 0.85em; }
+.reveal .lst .cv.o.sen { background: #c8cdd4; }
+.reveal .lst .vr { position: absolute; width: 52px; height: 52px; }
+.reveal .lst .vr .vn { position: absolute; left: -30px; right: -30px; top: -1.45em; text-align: center; color: #1d5fa8; font-size: 0.8em; white-space: nowrap; }
+.reveal .lst .vr .vc { position: absolute; left: 0; top: 0; right: 0; bottom: 0; box-sizing: border-box; border: 2px solid #1d5fa8; background: #f3f7fc; }
+.reveal .lst .vr .vc.nul::after { content: ""; position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+  background: linear-gradient(to top right, transparent calc(50% - 1.5px), #1d5fa8 calc(50% - 1.5px), #1d5fa8 calc(50% + 1.5px), transparent calc(50% + 1.5px)); }
+.reveal .lst .vr.n .vn { color: #b4651a; } .reveal .lst .vr.n .vc { border-color: #d9822b; background: #fff5e3; }
+.reveal .lst .vr.r .vn { color: #c0392b; } .reveal .lst .vr.r .vc { border-color: #c0392b; background: #fdeceb; }
+.reveal .lst .mk { position: absolute; width: 80px; text-align: center; font-size: 0.8em; font-weight: 600; color: #1d5fa8; line-height: 1.1; }
+.reveal .lst .mk::before { content: "\25B2"; display: block; font-size: 0.8em; }
+.reveal .lst .mk.gore::before { content: none; }
+.reveal .lst .mk.gore::after { content: "\25BC"; display: block; font-size: 0.8em; }
+.reveal .lst .mk.n { color: #b4651a; } .reveal .lst .mk.r { color: #c0392b; } .reveal .lst .mk.z { color: #1f7a3f; }
+.reveal .lst .lb { position: absolute; font-family: var(--r-main-font); font-size: 0.72em; color: var(--blago); line-height: 1.2; }
+.reveal .lst .lb.n { color: #b4651a; } .reveal .lst .lb.r { color: #c0392b; } .reveal .lst .lb.b { color: #1d5fa8; }
+.reveal .lst .lb.mono { font-family: var(--r-code-font); }
+.reveal .lst .lb.ctr { text-align: center; }
+.reveal .lst.k { font-size: 18px; }
+.reveal .lst.k .cv { width: 84px; height: 42px; }
+.reveal .lst.k .cv .pk { width: 34px; }
+.reveal .lst.k .cv.dv { width: 124px; } .reveal .lst.k .cv.dv .pk { width: 28px; }
+.reveal .lst.k .cv.o { width: 40px; height: 40px; }
+.reveal .lst.k .vr { width: 42px; height: 42px; }
+.reveal .lst.k .mk { width: 70px; }
+.reveal .bloc { font-family: var(--r-code-font); font-size: 0.62em; }
+.reveal .tab-mali table { font-size: 0.72em; }
+.reveal .tab-mali td, .reveal .tab-mali th { padding: 0.2em 0.55em; text-align: center; }
+.reveal .tab-mali td:first-child, .reveal .tab-mali th:first-child { text-align: left; }
+.reveal .tab-mali tr.sad td { background: #fff1bf; font-weight: 700; }
+.reveal .izlaz pre { font-size: 0.66em; }
+.reveal :not(pre) > code { white-space: nowrap; }
+.reveal .rho2 { display: flex; gap: 1em; align-items: center; justify-content: center; }
+.reveal .rho2 > div:first-child { flex: 0 0 auto; }
+.reveal .uz { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.2em; align-items: start; }
+.reveal .kes { display: flex; flex-wrap: wrap; gap: 3px; margin: 0.3em 0; }
+.reveal .kes span { width: 34px; height: 34px; display: inline-block; border: 2px solid #3d4650; background: var(--element);
+  font-family: var(--r-code-font); font-size: 0.45em; text-align: center; line-height: 30px; }
+.reveal .kes span.m { background: #f5b7ae; border-color: #c0392b; }
+.reveal .kes span.h { background: #cfe9d7; border-color: #1f7a3f; }
+.reveal .kes span.g { background: #eef0f3; border-color: #aab; color: #9aa1a9; }
+.reveal .kes.lin { margin-bottom: 0.1em; }
+.reveal .kes .razmak { width: 14px; border: 0; background: none; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="vh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d5fa8"/></marker>
+<marker id="vho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d9822b"/></marker>
+<marker id="vhg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa1a9"/></marker>
+<marker id="vhr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+<marker id="vhz" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f7a3f"/></marker>
+<marker id="vhd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3d4650"/></marker>
+</defs></svg>
+<div class="reveal"><div class="slides">
+<section data-markdown data-separator="^\n---\n$" data-separator-vertical="^\n--\n$">
+<textarea data-template>
+
+<!-- [1] Povezane liste -->
+<!-- .slide: class="centar" -->
+# Povezane liste
+
+### Uvod u strukture podataka · Glava 4
+
+---
+
+<!-- [2] Plan -->
+## Plan
+
+<ol class="mapa">
+<li class="sad">1. Čvor, lista, obilazak</li>
+<li>2. Umetanje i brisanje</li>
+<li>3. Pretraga, sortirana lista, učešljavanje</li>
+<li>4. Lista i niz u memoriji, kružna lista, ciklusi</li>
+<li>5. Dvostruka lista, STL, izbor strukture</li>
+</ol>
+
+---
+
+<!-- [3] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+```cpp
+std::vector<int> v(100000);        // 100 000 elemenata
+for (int i = 0; i < 1000; ++i)
+    v.insert(v.begin(), i);        // 1000 puta na početak
+```
+
+Koliko se elemenata ukupno pomeri u memoriji?
+
+<ul class="opcije">
+<li><b>A</b>1 000</li>
+<li><b>B</b>oko 100 000</li>
+<li><b>C</b>oko 100 miliona</li>
+<li><b>D</b>oko 100 milijardi</li>
+</ul>
+
+---
+
+<!-- [4] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">C</span> — oko **100 miliona**: svako umetanje na početak pomera sve elemente koji već postoje, 100 000 + i za i-to umetanje.
+
+<div class="okvir">Danas: struktura koja <b>odustaje</b> od uzastopnosti — i plaća to na drugom mestu.</div>
+
+Najveća prednost niza je i njegov najveći trošak: elementi su **uzastopni**.
+
+---
+
+<!-- [5] Dve suprotne odluke -->
+## Dve suprotne odluke
+
+| | dinamički niz | povezana lista |
+| --- | --- | --- |
+| elementi su | uzastopni | rasuti po memoriji |
+| redosled određuje | adresa (indeks) | pokazivači |
+| jeftino | `a[i]` u $O(1)$ | umetanje bez pomeranja |
+| skupo | umetanje u sredinu $O(n)$ | do $i$-tog elementa $O(n)$ |
+
+Povezana lista (eng. *linked list*) je struktura koja se **ne** oslanja na adresu: svaki element zna gde je sledeći.
+
+---
+
+<!-- [6] Ime i indeks više nisu dovoljni -->
+## Sećate se slike iz glave 2?
+
+<div class="lst" data-id="L" style="width:1150px;height:250px"><div class="cv " data-id="a" style="left:80px;top:30px"><span class="pd">12</span><span class="pk"></span><span class="ad">3000</span></div><div class="cv " data-id="b" style="left:790px;top:70px"><span class="pd">7</span><span class="pk"></span><span class="ad">5040</span></div><div class="cv " data-id="c" style="left:440px;top:160px"><span class="pd">30</span><span class="pk nul"></span><span class="ad">1208</span></div><svg class="ar" width="1150" height="250" viewBox="0 0 1150 250"><path d="M167.0,56.0 C430.0,0.0 600.0,60.0 790.0,96.0" class="a "/><circle cx="167.0" cy="56.0" r="5" class="a "/><path d="M877.0,96.0 C900.0,230.0 700.0,200.0 548.0,186.0" class="a "/><circle cx="877.0" cy="96.0" r="5" class="a "/></svg></div>
+
+- Čvorovi su na proizvoljnim adresama: 3000, 5040, 1208.
+- Redosled u listi nije redosled u memoriji — zato svaki čvor **pamti adresu sledećeg**.
+
+---
+
+<!-- [7] Čvor -->
+## Čvor (eng. *node*)
+
+<div class="lst" data-id="L" style="width:1150px;height:170px"><div class="cv " data-id="c" style="left:400px;top:70px"><span class="pd">12</span><span class="pk"></span></div><div class="mk  gore" data-id="m1" style="left:378px;top:12px;width:110px">podatak</div><div class="mk " data-id="m2" style="left:432px;top:128px;width:110px">sledeci</div><div class="lb " style="left:560px;top:80px"><span class="mono">T podatak;</span><br><span class="mono">Cvor* sledeci;</span></div><svg class="ar" width="1150" height="170" viewBox="0 0 1150 170"></svg></div>
+
+Čvor čuva **dve** stvari: podatak i pokazivač na sledeći čvor.
+
+Poslednji čvor nema sledbenika: njegov pokazivač je `nullptr` (precrtano polje).
+
+---
+
+<!-- [8] Čvor u kodu -->
+## Čvor u kodu
+
+```cpp [1,2|3|4|6]
+template <typename T>
+struct Cvor {
+    T podatak;
+    Cvor* sledeci;
+
+    Cvor(const T&amp; p, Cvor* s) : podatak(p), sledeci(s) {}
+};
+```
+
+- `Cvor` u definiciji pominje samu sebe — ali samo kao **pokazivač**.
+- Pokazivači su iste veličine, pa prevodilac zna veličinu čvora i pre kraja definicije.
+- Čvor koji sadrži čvor bi sadržao čvor, koji sadrži čvor…
+
+---
+
+<!-- [9] Čvor se pravi sa new -->
+## Čvor se pravi sa `new`
+
+```cpp
+Cvor<int>* novi = new Cvor<int>(7, nullptr);
+```
+
+<div class="lst" data-id="L" style="width:1150px;height:170px"><div class="vr " data-id="vr" style="left:120px;top:44px"><span class="vn">novi</span><span class="vc"></span></div><div class="cv novi" data-id="n7" style="left:420px;top:44px"><span class="pd">7</span><span class="pk nul"></span></div><div class="lb b" style="left:20px;top:112px">stek</div><div class="lb b" style="left:430px;top:112px">dinamička memorija</div><svg class="ar" width="1150" height="170" viewBox="0 0 1150 170"><path d="M146.0,70.0 L420.0,70.0" class="a "/><circle cx="146.0" cy="70.0" r="5" class="a "/></svg></div>
+
+`new` vraća **adresu** novog čvora. Čvor još nema sledbenika.
+
+---
+
+<!-- [10] Povezujemo ručno -->
+<!-- .slide: data-auto-animate -->
+## Povezujemo ručno: od poslednjeg ka prvom
+
+<div class="lst" data-id="L" style="width:1150px;height:150px"><div class="cv novi" data-id="nc" style="left:700px;top:40px"><span class="pd">30</span><span class="pk nul"></span></div><div class="mk " data-id="mc" style="left:714px;top:98px;width:80px">c</div><svg class="ar" width="1150" height="150" viewBox="0 0 1150 150"></svg></div>
+
+```cpp [1]
+Cvor<int>* c = new Cvor<int>(30, nullptr);
+Cvor<int>* b = new Cvor<int>(20, c);
+Cvor<int>* a = new Cvor<int>(10, b);
+```
+
+Prvo čvor bez sledbenika.
+
+---
+
+<!-- [11] Povezujemo ručno -->
+<!-- .slide: data-auto-animate -->
+## Povezujemo ručno: od poslednjeg ka prvom
+
+<div class="lst" data-id="L" style="width:1150px;height:150px"><div class="cv " data-id="nc" style="left:700px;top:40px"><span class="pd">30</span><span class="pk nul"></span></div><div class="mk " data-id="mc" style="left:714px;top:98px;width:80px">c</div><div class="cv novi" data-id="nb" style="left:400px;top:40px"><span class="pd">20</span><span class="pk"></span></div><div class="mk " data-id="mb" style="left:414px;top:98px;width:80px">b</div><svg class="ar" width="1150" height="150" viewBox="0 0 1150 150"><path d="M487.0,66.0 L700.0,66.0" class="a "/><circle cx="487.0" cy="66.0" r="5" class="a "/></svg></div>
+
+```cpp [2]
+Cvor<int>* c = new Cvor<int>(30, nullptr);
+Cvor<int>* b = new Cvor<int>(20, c);
+Cvor<int>* a = new Cvor<int>(10, b);
+```
+
+Sledbenik novog čvora je ono što već imamo.
+
+---
+
+<!-- [12] Povezujemo ručno -->
+<!-- .slide: data-auto-animate -->
+## Povezujemo ručno: od poslednjeg ka prvom
+
+<div class="lst" data-id="L" style="width:1150px;height:150px"><div class="cv " data-id="nc" style="left:700px;top:40px"><span class="pd">30</span><span class="pk nul"></span></div><div class="mk " data-id="mc" style="left:714px;top:98px;width:80px">c</div><div class="cv " data-id="nb" style="left:400px;top:40px"><span class="pd">20</span><span class="pk"></span></div><div class="mk " data-id="mb" style="left:414px;top:98px;width:80px">b</div><div class="cv novi" data-id="na" style="left:100px;top:40px"><span class="pd">10</span><span class="pk"></span></div><div class="mk " data-id="ma" style="left:114px;top:98px;width:80px">a</div><svg class="ar" width="1150" height="150" viewBox="0 0 1150 150"><path d="M487.0,66.0 L700.0,66.0" class="a "/><circle cx="487.0" cy="66.0" r="5" class="a "/><path d="M187.0,66.0 L400.0,66.0" class="a "/><circle cx="187.0" cy="66.0" r="5" class="a "/></svg></div>
+
+```cpp [3]
+Cvor<int>* c = new Cvor<int>(30, nullptr);
+Cvor<int>* b = new Cvor<int>(20, c);
+Cvor<int>* a = new Cvor<int>(10, b);
+```
+
+Lista je gotova — a mi znamo samo adresu čvora `a`.
+
+---
+
+<!-- [13] Pokrećemo: primer_04_1 -->
+<span class="oznaka p">Pokrećemo</span>
+
+## `primer_04_1.cpp`
+
+```cpp
+for (Cvor<int>* p = a; p != nullptr; p = p->sledeci)
+    std::cout << p->podatak << "  " << p << '\n';
+
+std::cout << "sizeof(Cvor<int>) = " << sizeof(Cvor<int>) << '\n';
+```
+
+Ispisujemo podatak i **adresu** svakog čvora, i veličinu čvora. Šta očekujete?
+
+---
+
+<!-- [14] Rezultat primer_04_1 -->
+<div class="izlaz">
+
+```text
+10  0x55595ea952f0
+20  0x55595ea952d0
+30  0x55595ea952b0
+sizeof(Cvor<int>) = 16
+```
+
+</div>
+
+- Adrese su kod vas drugačije; važno je **kako** se razlikuju.
+- Redosled u listi (10, 20, 30) nije redosled u memoriji: `a` je napravljen poslednji.
+- Čvor sa jednim `int` zauzima **16** bajtova. 
+
+---
+
+<!-- [15] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+```cpp
+std::string s = "abc";
+Cvor<std::string>* c = new Cvor<std::string>(s, nullptr);
+s = "xyz";
+std::cout << c->podatak;
+```
+
+<ul class="opcije">
+<li><b>A</b><code>abc</code></li>
+<li><b>B</b><code>xyz</code></li>
+<li><b>C</b>greška pri prevođenju</li>
+<li><b>D</b>prazan red</li>
+</ul>
+
+---
+
+<!-- [16] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">A</span> — `abc`. Podatak se pri pravljenju čvora **kopira**: čvor ima sopstvenu nisku.
+
+Kasnija izmena originala ne utiče na listu. Isto kao kod `std::vector<std::string>`.
+
+---
+
+<!-- [17] Lista je pokazivač na prvi čvor -->
+## Lista: dovoljno je znati prvi čvor
+
+<div class="lst" data-id="L" style="width:1150px;height:120px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv " data-id="n0" style="left:96px;top:44px"><span class="pd">10</span><span class="pk"></span></div><div class="cv " data-id="n1" style="left:256px;top:44px"><span class="pd">20</span><span class="pk"></span></div><div class="cv " data-id="n2" style="left:416px;top:44px"><span class="pd">30</span><span class="pk nul"></span></div><svg class="ar" width="1150" height="120" viewBox="0 0 1150 120"><path d="M26.0,70.0 L96.0,70.0" class="a "/><circle cx="26.0" cy="70.0" r="5" class="a "/><path d="M183.0,70.0 L256.0,70.0" class="a "/><circle cx="183.0" cy="70.0" r="5" class="a "/><path d="M343.0,70.0 L416.0,70.0" class="a "/><circle cx="343.0" cy="70.0" r="5" class="a "/></svg></div>
+
+<div class="fragment">
+
+<div class="lst" data-id="L2" style="width:1150px;height:100px"><div class="vr " data-id="vr" style="left:0px;top:40px"><span class="vn">pocetak_</span><span class="vc nul"></span></div><svg class="ar" width="1150" height="100" viewBox="0 0 1150 100"></svg></div>
+
+Prazna lista: `pocetak_` je `nullptr`.
+
+</div>
+
+Od prvog čvora se praćenjem pokazivača stiže do svakog drugog. Ako se `pocetak_` izgubi, čvorovi ostaju u memoriji — ali do njih niko ne može da stigne.
+
+---
+
+<!-- [18] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+```cpp
+Cvor<int>* a = new Cvor<int>(10, nullptr);
+Cvor<int>* b = new Cvor<int>(20, nullptr);
+
+a = b;
+std::cout << a->podatak;
+
+delete b;
+```
+
+<ul class="opcije">
+<li><b>A</b><code>10</code></li>
+<li><b>B</b><code>20</code>, sve je u redu</li>
+<li><b>C</b><code>20</code>, ali čvor sa podatkom 10 je izgubljen</li>
+<li><b>D</b>dupli <code>delete</code></li>
+</ul>
+
+---
+
+<!-- [19] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">C</span> — ispisuje `20`, a čvor `10` je **izgubljen**: njegova adresa je bila samo u `a`.
+
+<div class="lst" data-id="L" style="width:1150px;height:190px"><div class="cv stari" data-id="n10" style="left:100px;top:30px"><span class="pd">10</span><span class="pk nul"></span></div><div class="cv " data-id="n20" style="left:450px;top:30px"><span class="pd">20</span><span class="pk nul"></span></div><div class="mk " data-id="ma" style="left:424px;top:100px;width:80px">a</div><div class="mk " data-id="mb" style="left:504px;top:100px;width:80px">b</div><div class="lb r" style="left:80px;top:100px;width:180px">niko ne pokazuje na njega</div><svg class="ar" width="1150" height="190" viewBox="0 0 1150 190"></svg></div>
+
+- Program radi i daje tačan ispis. `delete b` oslobađa samo čvor `20`.
+- Sanitajzer: *LeakSanitizer: 16 byte(s) leaked in 1 allocation(s)*.
+
+---
+
+<!-- [20] Klasa Lista -->
+<!-- .slide: class="mali" -->
+## Klasa `Lista`: čuva samo dve stvari
+
+```cpp [17-18|4-5|7-8|10-12]
+template <typename T>
+class Lista {
+public:
+    Lista() : pocetak_(nullptr), velicina_(0) {}
+    ~Lista();
+
+    Lista(const Lista&amp;) = delete;
+    Lista&amp; operator=(const Lista&amp;) = delete;
+
+    bool prazna() const { return pocetak_ == nullptr; }
+    std::size_t velicina() const { return velicina_; }
+    Cvor<T>* pocetak() const { return pocetak_; }
+
+    // operacije: sledeći slajd
+
+private:
+    Cvor<T>* pocetak_;
+    std::size_t velicina_;
+};
+```
+
+<p class="sitno">Kao kod dinamičkog niza: korisnik ne povezuje čvorove sam, to radi klasa. Pozajmljeni <code>pocetak()</code> služi za obilazak.</p>
+
+---
+
+<!-- [21] Operacije liste -->
+## Šta očekujemo od liste
+
+```cpp
+void dodaj_na_pocetak(const T&amp; x);
+void umetni_iza(Cvor<T>* c, const T&amp; x);
+void umetni_ispred(Cvor<T>* c, const T&amp; x);
+void umetni_sortirano(const T&amp; x);
+
+void obrisi_sa_pocetka();
+void obrisi_iza(Cvor<T>* c);
+bool obrisi(const T&amp; x);
+void isprazni();
+
+Cvor<T>* pronadji(const T&amp; x) const;
+```
+
+Redom kroz čas: obilazak, pa umetanje, brisanje, pretraga.
+
+---
+
+<!-- [22] Invarijanta liste -->
+## Invarijanta liste
+
+<div class="lst" data-id="L" style="width:1150px;height:170px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv " data-id="n0" style="left:96px;top:44px"><span class="pd">10</span><span class="pk"></span></div><div class="cv " data-id="n1" style="left:256px;top:44px"><span class="pd">20</span><span class="pk"></span></div><div class="cv " data-id="n2" style="left:416px;top:44px"><span class="pd">30</span><span class="pk nul"></span></div><div class="lb ctr b" style="left:116px;top:108px;width:68px">1</div><div class="lb ctr b" style="left:276px;top:108px;width:68px">2</div><div class="lb ctr b" style="left:436px;top:108px;width:68px">3</div><div class="lb mono" style="left:536px;top:56px">nullptr</div><div class="lb mono" style="left:0px;top:128px">velicina_ = 3</div><svg class="ar" width="1150" height="170" viewBox="0 0 1150 170"><path d="M26.0,70.0 L96.0,70.0" class="a "/><circle cx="26.0" cy="70.0" r="5" class="a "/><path d="M183.0,70.0 L256.0,70.0" class="a "/><circle cx="183.0" cy="70.0" r="5" class="a "/><path d="M343.0,70.0 L416.0,70.0" class="a "/><circle cx="343.0" cy="70.0" r="5" class="a "/></svg></div>
+
+<div class="okvir">
+
+Ako se krene od `pocetak_` i prate pokazivači `sledeci`, posle tačno `velicina_` čvorova stiže se do `nullptr`. Svaki čvor na tom putu alocirala je lista i nijedan se ne pojavljuje dva puta.
+
+</div>
+
+Svaka operacija mora da je **očuva**. Iz nje sledi i da u listi nema ciklusa.
+
+---
+
+<!-- [23] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+Kad kopiranje liste **ne bi** bilo zabranjeno:
+
+```cpp
+{
+    Lista<int> a;
+    a.dodaj_na_pocetak(1);
+    a.dodaj_na_pocetak(2);
+
+    Lista<int> b = a;
+}   // kraj bloka: destruktori
+```
+
+<ul class="opcije">
+<li><b>A</b>svaka lista oslobodi svoje čvorove, sve je u redu</li>
+<li><b>B</b>curi memorija</li>
+<li><b>C</b>isti čvorovi se oslobađaju dvaput</li>
+<li><b>D</b>greška pri prevođenju</li>
+</ul>
+
+---
+
+<!-- [24] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">C</span> — **plitko kopiranje**: kopira se samo `pocetak_`, pa obe liste dele iste čvorove.
+
+<div class="lst" data-id="L" style="width:1150px;height:230px"><div class="vr " data-id="va" style="left:20px;top:30px"><span class="vn">a.pocetak_</span><span class="vc"></span></div><div class="vr " data-id="vb" style="left:20px;top:140px"><span class="vn">b.pocetak_</span><span class="vc"></span></div><div class="cv " data-id="n2" style="left:330px;top:84px"><span class="pd">2</span><span class="pk"></span></div><div class="cv " data-id="n1" style="left:520px;top:84px"><span class="pd">1</span><span class="pk nul"></span></div><svg class="ar" width="1150" height="230" viewBox="0 0 1150 230"><path d="M46.0,56.0 C200.0,56.0 230.0,110.0 330.0,110.0" class="a "/><circle cx="46.0" cy="56.0" r="5" class="a "/><path d="M46.0,166.0 C200.0,166.0 230.0,110.0 330.0,110.0" class="a "/><circle cx="46.0" cy="166.0" r="5" class="a "/><path d="M417.0,110.0 L520.0,110.0" class="a "/><circle cx="417.0" cy="110.0" r="5" class="a "/></svg></div>
+
+```text
+free(): double free detected in tcache 2
+```
+
+Zato `= delete`. (Duboko kopiranje smo pisali za dinamički niz u glavi 3.)
+
+---
+
+<!-- [25] Obilazak: poznato iz STL-a -->
+## Obilazak: poznati obrazac
+
+| | niz | lista |
+| --- | --- | --- |
+| početak | `p = a` | `p = pocetak_` |
+| uslov | `p != a + n` | `p != nullptr` |
+| korak | `++p` (sledeća adresa) | `p = p->sledeci` |
+
+```cpp
+for (Cvor<T>* p = pocetak_; p != nullptr; p = p->sledeci) {
+    // obrada p->podatak
+}
+```
+
+Korak `p = p->sledeci` radi isto što i `++i`: prelazi na sledeći element. Složenost obilaska: $O(n)$.
+
+---
+
+<!-- [26] Obilazak korak po korak -->
+<!-- .slide: data-auto-animate -->
+## Obilazak korak po korak
+
+<div class="lst" data-id="L" style="width:1150px;height:190px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv " data-id="n0" style="left:96px;top:44px"><span class="pd">10</span><span class="pk"></span></div><div class="cv " data-id="n1" style="left:256px;top:44px"><span class="pd">20</span><span class="pk"></span></div><div class="cv " data-id="n2" style="left:416px;top:44px"><span class="pd">30</span><span class="pk"></span></div><div class="cv " data-id="n3" style="left:576px;top:44px"><span class="pd">40</span><span class="pk nul"></span></div><div class="mk " data-id="mp" style="left:110px;top:102px;width:80px">p</div><div class="lb mono" style="left:0px;top:140px">ispis: <span class="mono"></span></div><svg class="ar" width="1150" height="190" viewBox="0 0 1150 190"><path d="M26.0,70.0 L96.0,70.0" class="a "/><circle cx="26.0" cy="70.0" r="5" class="a "/><path d="M183.0,70.0 L256.0,70.0" class="a "/><circle cx="183.0" cy="70.0" r="5" class="a "/><path d="M343.0,70.0 L416.0,70.0" class="a "/><circle cx="343.0" cy="70.0" r="5" class="a "/><path d="M503.0,70.0 L576.0,70.0" class="a "/><circle cx="503.0" cy="70.0" r="5" class="a "/></svg></div>
+
+```cpp [1]
+for (Cvor<T>* p = pocetak_; p != nullptr; p = p->sledeci) {
+    std::cout << p->podatak << ' ';
+}
+```
+
+`p = pocetak_`
+
+---
+
+<!-- [27] Obilazak korak po korak -->
+<!-- .slide: data-auto-animate -->
+## Obilazak korak po korak
+
+<div class="lst" data-id="L" style="width:1150px;height:190px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv " data-id="n0" style="left:96px;top:44px"><span class="pd">10</span><span class="pk"></span></div><div class="cv " data-id="n1" style="left:256px;top:44px"><span class="pd">20</span><span class="pk"></span></div><div class="cv " data-id="n2" style="left:416px;top:44px"><span class="pd">30</span><span class="pk"></span></div><div class="cv " data-id="n3" style="left:576px;top:44px"><span class="pd">40</span><span class="pk nul"></span></div><div class="mk " data-id="mp" style="left:110px;top:102px;width:80px">p</div><div class="lb mono" style="left:0px;top:140px">ispis: <span class="mono">10</span></div><svg class="ar" width="1150" height="190" viewBox="0 0 1150 190"><path d="M26.0,70.0 L96.0,70.0" class="a "/><circle cx="26.0" cy="70.0" r="5" class="a "/><path d="M183.0,70.0 L256.0,70.0" class="a "/><circle cx="183.0" cy="70.0" r="5" class="a "/><path d="M343.0,70.0 L416.0,70.0" class="a "/><circle cx="343.0" cy="70.0" r="5" class="a "/><path d="M503.0,70.0 L576.0,70.0" class="a "/><circle cx="503.0" cy="70.0" r="5" class="a "/></svg></div>
+
+```cpp [2]
+for (Cvor<T>* p = pocetak_; p != nullptr; p = p->sledeci) {
+    std::cout << p->podatak << ' ';
+}
+```
+
+čvor 10: obrada, pa `p = p->sledeci`
+
+---
+
+<!-- [28] Obilazak korak po korak -->
+<!-- .slide: data-auto-animate -->
+## Obilazak korak po korak
+
+<div class="lst" data-id="L" style="width:1150px;height:190px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv " data-id="n0" style="left:96px;top:44px"><span class="pd">10</span><span class="pk"></span></div><div class="cv " data-id="n1" style="left:256px;top:44px"><span class="pd">20</span><span class="pk"></span></div><div class="cv " data-id="n2" style="left:416px;top:44px"><span class="pd">30</span><span class="pk"></span></div><div class="cv " data-id="n3" style="left:576px;top:44px"><span class="pd">40</span><span class="pk nul"></span></div><div class="mk " data-id="mp" style="left:270px;top:102px;width:80px">p</div><div class="lb mono" style="left:0px;top:140px">ispis: <span class="mono">10 20</span></div><svg class="ar" width="1150" height="190" viewBox="0 0 1150 190"><path d="M26.0,70.0 L96.0,70.0" class="a "/><circle cx="26.0" cy="70.0" r="5" class="a "/><path d="M183.0,70.0 L256.0,70.0" class="a "/><circle cx="183.0" cy="70.0" r="5" class="a "/><path d="M343.0,70.0 L416.0,70.0" class="a "/><circle cx="343.0" cy="70.0" r="5" class="a "/><path d="M503.0,70.0 L576.0,70.0" class="a "/><circle cx="503.0" cy="70.0" r="5" class="a "/></svg></div>
+
+```cpp [2]
+for (Cvor<T>* p = pocetak_; p != nullptr; p = p->sledeci) {
+    std::cout << p->podatak << ' ';
+}
+```
+
+čvor 20: obrada, pa `p = p->sledeci`
+
+---
+
+<!-- [29] Obilazak korak po korak -->
+<!-- .slide: data-auto-animate -->
+## Obilazak korak po korak
+
+<div class="lst" data-id="L" style="width:1150px;height:190px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv " data-id="n0" style="left:96px;top:44px"><span class="pd">10</span><span class="pk"></span></div><div class="cv " data-id="n1" style="left:256px;top:44px"><span class="pd">20</span><span class="pk"></span></div><div class="cv " data-id="n2" style="left:416px;top:44px"><span class="pd">30</span><span class="pk"></span></div><div class="cv " data-id="n3" style="left:576px;top:44px"><span class="pd">40</span><span class="pk nul"></span></div><div class="mk " data-id="mp" style="left:430px;top:102px;width:80px">p</div><div class="lb mono" style="left:0px;top:140px">ispis: <span class="mono">10 20 30</span></div><svg class="ar" width="1150" height="190" viewBox="0 0 1150 190"><path d="M26.0,70.0 L96.0,70.0" class="a "/><circle cx="26.0" cy="70.0" r="5" class="a "/><path d="M183.0,70.0 L256.0,70.0" class="a "/><circle cx="183.0" cy="70.0" r="5" class="a "/><path d="M343.0,70.0 L416.0,70.0" class="a "/><circle cx="343.0" cy="70.0" r="5" class="a "/><path d="M503.0,70.0 L576.0,70.0" class="a "/><circle cx="503.0" cy="70.0" r="5" class="a "/></svg></div>
+
+```cpp [2]
+for (Cvor<T>* p = pocetak_; p != nullptr; p = p->sledeci) {
+    std::cout << p->podatak << ' ';
+}
+```
+
+čvor 30: obrada, pa `p = p->sledeci`
+
+---
+
+<!-- [30] Obilazak korak po korak -->
+<!-- .slide: data-auto-animate -->
+## Obilazak korak po korak
+
+<div class="lst" data-id="L" style="width:1150px;height:190px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv " data-id="n0" style="left:96px;top:44px"><span class="pd">10</span><span class="pk"></span></div><div class="cv " data-id="n1" style="left:256px;top:44px"><span class="pd">20</span><span class="pk"></span></div><div class="cv " data-id="n2" style="left:416px;top:44px"><span class="pd">30</span><span class="pk"></span></div><div class="cv " data-id="n3" style="left:576px;top:44px"><span class="pd">40</span><span class="pk nul"></span></div><div class="mk " data-id="mp" style="left:590px;top:102px;width:80px">p</div><div class="lb mono" style="left:0px;top:140px">ispis: <span class="mono">10 20 30 40</span></div><svg class="ar" width="1150" height="190" viewBox="0 0 1150 190"><path d="M26.0,70.0 L96.0,70.0" class="a "/><circle cx="26.0" cy="70.0" r="5" class="a "/><path d="M183.0,70.0 L256.0,70.0" class="a "/><circle cx="183.0" cy="70.0" r="5" class="a "/><path d="M343.0,70.0 L416.0,70.0" class="a "/><circle cx="343.0" cy="70.0" r="5" class="a "/><path d="M503.0,70.0 L576.0,70.0" class="a "/><circle cx="503.0" cy="70.0" r="5" class="a "/></svg></div>
+
+```cpp [2]
+for (Cvor<T>* p = pocetak_; p != nullptr; p = p->sledeci) {
+    std::cout << p->podatak << ' ';
+}
+```
+
+čvor 40: obrada, pa `p = p->sledeci`
+
+---
+
+<!-- [31] Obilazak korak po korak -->
+<!-- .slide: data-auto-animate -->
+## Obilazak korak po korak
+
+<div class="lst" data-id="L" style="width:1150px;height:190px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv " data-id="n0" style="left:96px;top:44px"><span class="pd">10</span><span class="pk"></span></div><div class="cv " data-id="n1" style="left:256px;top:44px"><span class="pd">20</span><span class="pk"></span></div><div class="cv " data-id="n2" style="left:416px;top:44px"><span class="pd">30</span><span class="pk"></span></div><div class="cv " data-id="n3" style="left:576px;top:44px"><span class="pd">40</span><span class="pk nul"></span></div><div class="mk " data-id="mp" style="left:688px;top:102px;width:130px">p = nullptr</div><div class="lb mono" style="left:0px;top:140px">ispis: <span class="mono">10 20 30 40</span></div><svg class="ar" width="1150" height="190" viewBox="0 0 1150 190"><path d="M26.0,70.0 L96.0,70.0" class="a "/><circle cx="26.0" cy="70.0" r="5" class="a "/><path d="M183.0,70.0 L256.0,70.0" class="a "/><circle cx="183.0" cy="70.0" r="5" class="a "/><path d="M343.0,70.0 L416.0,70.0" class="a "/><circle cx="343.0" cy="70.0" r="5" class="a "/><path d="M503.0,70.0 L576.0,70.0" class="a "/><circle cx="503.0" cy="70.0" r="5" class="a "/></svg></div>
+
+```cpp [1]
+for (Cvor<T>* p = pocetak_; p != nullptr; p = p->sledeci) {
+    std::cout << p->podatak << ' ';
+}
+```
+
+`p == nullptr`: petlja se završava
+
+---
+
+<!-- [32] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+Lista je `10 20 30 40`. Šta ispisuje ova petlja?
+
+```cpp
+for (Cvor<int>* p = l.pocetak(); p->sledeci != nullptr; p = p->sledeci)
+    std::cout << p->podatak << ' ';
+```
+
+<ul class="opcije">
+<li><b>A</b><code>10 20 30 40</code></li>
+<li><b>B</b><code>10 20 30</code></li>
+<li><b>C</b><code>20 30 40</code></li>
+<li><b>D</b>program pada</li>
+</ul>
+
+---
+
+<!-- [33] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">B</span> — `10 20 30`. Petlja staje **na poslednjem čvoru**, a ne iza njega.
+
+<div class="lst" data-id="L" style="width:1150px;height:190px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv " data-id="n0" style="left:96px;top:44px"><span class="pd">10</span><span class="pk"></span></div><div class="cv " data-id="n1" style="left:256px;top:44px"><span class="pd">20</span><span class="pk"></span></div><div class="cv " data-id="n2" style="left:416px;top:44px"><span class="pd">30</span><span class="pk"></span></div><div class="cv " data-id="n3" style="left:576px;top:44px"><span class="pd">40</span><span class="pk nul"></span></div><div class="mk " data-id="mp" style="left:590px;top:102px;width:80px">p</div><div class="lb mono" style="left:0px;top:140px">ispis: <span class="mono">10 20 30</span></div><svg class="ar" width="1150" height="190" viewBox="0 0 1150 190"><path d="M26.0,70.0 L96.0,70.0" class="a "/><circle cx="26.0" cy="70.0" r="5" class="a "/><path d="M183.0,70.0 L256.0,70.0" class="a "/><circle cx="183.0" cy="70.0" r="5" class="a "/><path d="M343.0,70.0 L416.0,70.0" class="a "/><circle cx="343.0" cy="70.0" r="5" class="a "/><path d="M503.0,70.0 L576.0,70.0" class="a "/><circle cx="503.0" cy="70.0" r="5" class="a "/></svg></div>
+
+Uslov `p != nullptr` obrađuje svaki čvor. Uslov `p->sledeci != nullptr` traži sledbenika — korisno za brisanje, ali ovde nije to što želimo.
+
+---
+
+<!-- [34] Obilazak unazad: rekurzija -->
+## Obilazak unazad: rekurzija
+
+Lista se može obići samo unapred. Unazad ide rekurzijom: **prvo ostatak liste, pa tekući čvor**.
+
+```cpp [1|3,4|5|6]
+void ispisi_unazad(Cvor<int>* p)
+{
+    if (p == nullptr)
+        return;
+    ispisi_unazad(p->sledeci);
+    std::cout << p->podatak << ' ';
+}
+```
+
+Za listu `10 20 30 40` ispisuje `40 30 20 10`. Kratko — ali ima skrivenu cenu.
+
+---
+
+<!-- [35] Stek poziva -->
+## Šta se dešava na steku
+
+<div class="dve">
+<div>
+
+<svg viewBox="0 0 560 280" class="kop" style="max-height:280px;width:560px" role="img" aria-label="Okviri poziva na steku"><text x="10" y="26" class="naslov">stek</text><rect x="40" y="230" width="400" height="38" class="cel"/><text x="56" y="255" class="tanko">ispisi_unazad(čvor 10)</text><rect x="40" y="186" width="400" height="38" class="cel"/><text x="56" y="211" class="tanko">ispisi_unazad(čvor 20)</text><rect x="40" y="142" width="400" height="38" class="cel"/><text x="56" y="167" class="tanko">ispisi_unazad(čvor 30)</text><rect x="40" y="98" width="400" height="38" class="cel"/><text x="56" y="123" class="tanko">ispisi_unazad(čvor 40)</text><rect x="40" y="54" width="400" height="38" class="nov"/><text x="56" y="79" class="tanko">ispisi_unazad(nullptr)</text></svg>
+
+</div>
+<div>
+
+- Svaki poziv ima svoj okvir na steku.
+- Okvir se oslobađa tek kad se poziv **završi**.
+- Nijedan poziv se ne završava pre nego što se stigne do kraja liste.
+
+Za listu od $n$ čvorova: $n + 1$ okvira **odjednom**.
+
+</div>
+</div>
+
+---
+
+<!-- [36] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+```cpp
+void zbir_rekurzivno(Cvor<int>* p, long long&amp; zbir)
+{
+    if (p == nullptr)
+        return;
+    zbir_rekurzivno(p->sledeci, zbir);
+    zbir += p->podatak;
+}
+```
+
+Lista ima **1 000 000** jedinica. Šta ispisuje `zbir` posle poziva nad `lista.pocetak()`?
+
+<ul class="opcije">
+<li><b>A</b><code>1000000</code></li>
+<li><b>B</b><code>0</code></li>
+<li><b>C</b><code>Segmentation fault</code></li>
+<li><b>D</b>greška pri prevođenju</li>
+</ul>
+
+---
+
+<!-- [37] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">C</span> — program se prekida: stek je pun.
+
+<div class="izlaz">
+
+```text
+Segmentation fault
+```
+
+</div>
+
+Stek ima samo nekoliko megabajta; čvorovi u dinamičkoj memoriji mogu zauzeti mnogo više. Lista od 100 000 čvorova još prolazi, od milion više ne.
+
+Pokrenite na vašem računaru.
+
+---
+
+<!-- [38] Pokrećemo: primer_04_2 -->
+<span class="oznaka p">Pokrećemo</span>
+
+## `primer_04_2.cpp`
+
+```cpp
+int n = 100000;
+...
+zbir_rekurzivno(lista.pocetak(), zbir);
+std::cout << zbir << '\n';
+```
+
+Rekurzivni zbir nad listom od 100 000 jedinica. Zatim menjamo `n` na `1000000`.
+
+---
+
+<!-- [39] Rezultat primer_04_2 -->
+<div class="dve izlaz">
+<div>
+
+`n = 100000`
+
+```text
+100000
+```
+
+</div>
+<div>
+
+`n = 1000000`
+
+```text
+Segmentation fault
+```
+
+</div>
+</div>
+
+Isti kod, samo duža lista. Sanitajzer kaže *stack-overflow*, ali sanitajzer nije potreban — program jednostavno pada.
+
+<div class="okvir">Rekurzija nad listom troši stek srazmerno dužini liste. Zato operacije nad listama pišemo <b>iterativno</b>.</div>
+
+---
+
+<!-- [40] Iterativni zbir -->
+## Isti zadatak iterativno
+
+```cpp
+long long zbir_iterativno(Cvor<int>* pocetak)
+{
+    long long zbir = 0;
+    for (Cvor<int>* p = pocetak; p != nullptr; p = p->sledeci)
+        zbir += p->podatak;
+    return zbir;
+}
+```
+
+- Jedan poziv, jedan pokazivač — ma koliko lista bila duga.
+- Za n = 1 000 000 daje `1000000`.
+
+---
+
+<!-- [41] Blok 1 — ukratko -->
+## Blok 1 — ukratko
+
+- **Čvor** = podatak + pokazivač na sledeći; poslednji pokazuje na `nullptr`.
+- **Lista** = pokazivač `pocetak_` + `velicina_`; lista je vlasnik čvorova, kopiranje je zabranjeno.
+- **Invarijanta**: posle `velicina_` koraka od `pocetak_` stiže se do `nullptr`.
+- **Obilazak**: `for (p = pocetak_; p != nullptr; p = p->sledeci)`, $O(n)$.
+- Rekurzija nad listom troši stek — operacije pišemo iterativno.
+
+<p class="sitno">U knjizi: odeljci „Jednostruko povezana lista", „Čvor liste" i „Obilazak liste".</p>
+
+---
+
+<!-- [42] Plan -->
+## Plan
+
+<ol class="mapa">
+<li class="gotovo">1. Čvor, lista, obilazak</li>
+<li class="sad">2. Umetanje i brisanje</li>
+<li>3. Pretraga, sortirana lista, učešljavanje</li>
+<li>4. Lista i niz u memoriji, kružna lista, ciklusi</li>
+<li>5. Dvostruka lista, STL, izbor strukture</li>
+</ol>
+
+---
+
+<!-- [43] Umetanje na početak -->
+## Umetanje na početak: `dodaj_na_pocetak(5)`
+
+Najlakše mesto za novi element je početak liste. Dva koraka, kao u pričanju priče:
+
+1. novi čvor pokazuje na dosadašnji prvi čvor,
+2. `pocetak_` pokazuje na novi čvor.
+
+Redosled je bitan. Pogledajmo na slici.
+
+---
+
+<!-- [44] Umetanje na početak -->
+<!-- .slide: data-auto-animate -->
+## Umetanje na početak
+
+<div class="lst" data-id="L" style="width:1150px;height:230px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv " data-id="a" style="left:96px;top:44px"><span class="pd">10</span><span class="pk"></span></div><div class="cv " data-id="b" style="left:256px;top:44px"><span class="pd">20</span><span class="pk"></span></div><div class="cv " data-id="c" style="left:416px;top:44px"><span class="pd">30</span><span class="pk nul"></span></div><svg class="ar" width="1150" height="230" viewBox="0 0 1150 230"><path d="M183.0,70.0 L256.0,70.0" class="a "/><circle cx="183.0" cy="70.0" r="5" class="a "/><path d="M343.0,70.0 L416.0,70.0" class="a "/><circle cx="343.0" cy="70.0" r="5" class="a "/><path d="M26.0,70.0 L96.0,70.0" class="a "/><circle cx="26.0" cy="70.0" r="5" class="a "/></svg></div>
+
+```cpp
+Cvor<T>* novi = new Cvor<T>(x, pocetak_);
+pocetak_ = novi;
+++velicina_;
+```
+
+Lista `10 20 30`; dodajemo `5`.
+
+---
+
+<!-- [45] Umetanje na početak -->
+<!-- .slide: data-auto-animate -->
+## Umetanje na početak
+
+<div class="lst" data-id="L" style="width:1150px;height:230px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv " data-id="a" style="left:96px;top:44px"><span class="pd">10</span><span class="pk"></span></div><div class="cv " data-id="b" style="left:256px;top:44px"><span class="pd">20</span><span class="pk"></span></div><div class="cv " data-id="c" style="left:416px;top:44px"><span class="pd">30</span><span class="pk nul"></span></div><div class="cv novi" data-id="nov" style="left:63px;top:150px"><span class="pd">5</span><span class="pk"></span></div><svg class="ar" width="1150" height="230" viewBox="0 0 1150 230"><path d="M183.0,70.0 L256.0,70.0" class="a "/><circle cx="183.0" cy="70.0" r="5" class="a "/><path d="M343.0,70.0 L416.0,70.0" class="a "/><circle cx="343.0" cy="70.0" r="5" class="a "/><path d="M26.0,70.0 L96.0,70.0" class="a "/><circle cx="26.0" cy="70.0" r="5" class="a "/><path d="M150.0,176.0 L150.0,96.0" class="a nv"/><circle cx="150.0" cy="176.0" r="5" class="a nv"/></svg></div>
+
+```cpp [1]
+Cvor<T>* novi = new Cvor<T>(x, pocetak_);
+pocetak_ = novi;
+++velicina_;
+```
+
+`new Cvor<T>(x, pocetak_)`: novi čvor pokazuje na čvor `10`. Lista se još ne vidi promenjena.
+
+---
+
+<!-- [46] Umetanje na početak -->
+<!-- .slide: data-auto-animate -->
+## Umetanje na početak
+
+<div class="lst" data-id="L" style="width:1150px;height:230px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv " data-id="a" style="left:96px;top:44px"><span class="pd">10</span><span class="pk"></span></div><div class="cv " data-id="b" style="left:256px;top:44px"><span class="pd">20</span><span class="pk"></span></div><div class="cv " data-id="c" style="left:416px;top:44px"><span class="pd">30</span><span class="pk nul"></span></div><div class="cv novi" data-id="nov" style="left:63px;top:150px"><span class="pd">5</span><span class="pk"></span></div><svg class="ar" width="1150" height="230" viewBox="0 0 1150 230"><path d="M183.0,70.0 L256.0,70.0" class="a "/><circle cx="183.0" cy="70.0" r="5" class="a "/><path d="M343.0,70.0 L416.0,70.0" class="a "/><circle cx="343.0" cy="70.0" r="5" class="a "/><path d="M150.0,176.0 L150.0,96.0" class="a nv"/><circle cx="150.0" cy="176.0" r="5" class="a nv"/><path d="M26.0,70.0 L63.0,176.0" class="a nv"/><circle cx="26.0" cy="70.0" r="5" class="a nv"/></svg></div>
+
+```cpp [2]
+Cvor<T>* novi = new Cvor<T>(x, pocetak_);
+pocetak_ = novi;
+++velicina_;
+```
+
+`pocetak_ = novi;` Sada je novi čvor prvi.
+
+---
+
+<!-- [47] Umetanje na početak -->
+<!-- .slide: data-auto-animate -->
+## Umetanje na početak
+
+<div class="lst" data-id="L" style="width:1150px;height:230px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv novi" data-id="nov" style="left:96px;top:44px"><span class="pd">5</span><span class="pk"></span></div><div class="cv " data-id="a" style="left:256px;top:44px"><span class="pd">10</span><span class="pk"></span></div><div class="cv " data-id="b" style="left:416px;top:44px"><span class="pd">20</span><span class="pk"></span></div><div class="cv " data-id="c" style="left:576px;top:44px"><span class="pd">30</span><span class="pk nul"></span></div><svg class="ar" width="1150" height="230" viewBox="0 0 1150 230"><path d="M183.0,70.0 L256.0,70.0" class="a "/><circle cx="183.0" cy="70.0" r="5" class="a "/><path d="M343.0,70.0 L416.0,70.0" class="a "/><circle cx="343.0" cy="70.0" r="5" class="a "/><path d="M503.0,70.0 L576.0,70.0" class="a "/><circle cx="503.0" cy="70.0" r="5" class="a "/><path d="M26.0,70.0 L96.0,70.0" class="a nv"/><circle cx="26.0" cy="70.0" r="5" class="a nv"/></svg></div>
+
+```cpp [3]
+Cvor<T>* novi = new Cvor<T>(x, pocetak_);
+pocetak_ = novi;
+++velicina_;
+```
+
+Ista lista, lepše nacrtana: `5 10 20 30`.
+
+---
+
+<!-- [48] dodaj_na_pocetak: kod -->
+## `dodaj_na_pocetak`
+
+```cpp
+template <typename T>
+void Lista<T>::dodaj_na_pocetak(const T&amp; x)
+{
+    Cvor<T>* novi = new Cvor<T>(x, pocetak_);
+    pocetak_ = novi;
+    ++velicina_;
+}
+```
+
+- Radi i kad je lista prazna: `pocetak_` je `nullptr`, pa novi čvor postaje i prvi i poslednji.
+- Broj koraka ne zavisi od dužine liste: **$O(1)$**.
+- Niz bi pomerio svih $n$ elemenata.
+
+---
+
+<!-- [49] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+```cpp
+Lista<int> l;
+l.dodaj_na_pocetak(1);
+l.dodaj_na_pocetak(2);
+l.dodaj_na_pocetak(3);
+```
+
+Šta ispisuje obilazak liste `l` od početka?
+
+<ul class="opcije">
+<li><b>A</b><code>1 2 3</code></li>
+<li><b>B</b><code>3 2 1</code></li>
+<li><b>C</b><code>1</code></li>
+<li><b>D</b><code>3</code></li>
+</ul>
+
+---
+
+<!-- [50] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">B</span> — `3 2 1`. Poslednji ubačen element je prvi u listi.
+
+<div class="lst" data-id="L" style="width:1150px;height:130px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv " data-id="n0" style="left:96px;top:44px"><span class="pd">3</span><span class="pk"></span></div><div class="cv " data-id="n1" style="left:256px;top:44px"><span class="pd">2</span><span class="pk"></span></div><div class="cv " data-id="n2" style="left:416px;top:44px"><span class="pd">1</span><span class="pk nul"></span></div><svg class="ar" width="1150" height="130" viewBox="0 0 1150 130"><path d="M26.0,70.0 L96.0,70.0" class="a "/><circle cx="26.0" cy="70.0" r="5" class="a "/><path d="M183.0,70.0 L256.0,70.0" class="a "/><circle cx="183.0" cy="70.0" r="5" class="a "/><path d="M343.0,70.0 L416.0,70.0" class="a "/><circle cx="343.0" cy="70.0" r="5" class="a "/></svg></div>
+
+Pamtimo: **umetanje na početak obrće redosled**. Isto ponašanje ima `push_front` kod `std::list`.
+
+---
+
+<!-- [51] Umetanje iza zadatog čvora -->
+## Umetanje iza čvora `c`
+
+Poznat je pokazivač `c` na neki čvor liste; umećemo `x` iza njega. Isti dva koraka:
+
+1. novi čvor pokazuje na sledbenika čvora `c`,
+2. čvor `c` pokazuje na novi čvor.
+
+<div class="okvir">Redosled je bitan. Šta bi se desilo kada bismo ga zamenili — pitanje posle slike.</div>
+
+---
+
+<!-- [52] Umetanje iza čvora -->
+<!-- .slide: data-auto-animate -->
+## Umetanje iza čvora `c`
+
+<div class="lst" data-id="L" style="width:1150px;height:260px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv " data-id="a" style="left:96px;top:44px"><span class="pd">10</span><span class="pk"></span></div><div class="cv " data-id="b" style="left:256px;top:44px"><span class="pd">20</span><span class="pk"></span></div><div class="cv " data-id="c" style="left:416px;top:44px"><span class="pd">30</span><span class="pk nul"></span></div><div class="mk " data-id="mc" style="left:270px;top:102px;width:80px">c</div><svg class="ar" width="1150" height="260" viewBox="0 0 1150 260"><path d="M26.0,70.0 L96.0,70.0" class="a "/><circle cx="26.0" cy="70.0" r="5" class="a "/><path d="M183.0,70.0 L256.0,70.0" class="a "/><circle cx="183.0" cy="70.0" r="5" class="a "/><path d="M343.0,70.0 L416.0,70.0" class="a "/><circle cx="343.0" cy="70.0" r="5" class="a "/></svg></div>
+
+```cpp
+Cvor<T>* novi = new Cvor<T>(x, c->sledeci);
+c->sledeci = novi;
+++velicina_;
+```
+
+Lista `10 20 30`, `c` pokazuje na čvor `20`; umećemo `5`.
+
+---
+
+<!-- [53] Umetanje iza čvora -->
+<!-- .slide: data-auto-animate -->
+## Umetanje iza čvora `c`
+
+<div class="lst" data-id="L" style="width:1150px;height:260px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv " data-id="a" style="left:96px;top:44px"><span class="pd">10</span><span class="pk"></span></div><div class="cv " data-id="b" style="left:256px;top:44px"><span class="pd">20</span><span class="pk"></span></div><div class="cv " data-id="c" style="left:416px;top:44px"><span class="pd">30</span><span class="pk nul"></span></div><div class="mk " data-id="mc" style="left:270px;top:102px;width:80px">c</div><div class="cv novi" data-id="nov" style="left:356px;top:160px"><span class="pd">5</span><span class="pk"></span></div><svg class="ar" width="1150" height="260" viewBox="0 0 1150 260"><path d="M26.0,70.0 L96.0,70.0" class="a "/><circle cx="26.0" cy="70.0" r="5" class="a "/><path d="M183.0,70.0 L256.0,70.0" class="a "/><circle cx="183.0" cy="70.0" r="5" class="a "/><path d="M343.0,70.0 L416.0,70.0" class="a "/><circle cx="343.0" cy="70.0" r="5" class="a "/><path d="M443.0,186.0 L470.0,96.0" class="a nv"/><circle cx="443.0" cy="186.0" r="5" class="a nv"/></svg></div>
+
+```cpp [1]
+Cvor<T>* novi = new Cvor<T>(x, c->sledeci);
+c->sledeci = novi;
+++velicina_;
+```
+
+`new Cvor<T>(x, c->sledeci)`: novi čvor pokazuje na `30`.
+
+---
+
+<!-- [54] Umetanje iza čvora -->
+<!-- .slide: data-auto-animate -->
+## Umetanje iza čvora `c`
+
+<div class="lst" data-id="L" style="width:1150px;height:260px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv " data-id="a" style="left:96px;top:44px"><span class="pd">10</span><span class="pk"></span></div><div class="cv " data-id="b" style="left:256px;top:44px"><span class="pd">20</span><span class="pk"></span></div><div class="cv " data-id="c" style="left:416px;top:44px"><span class="pd">30</span><span class="pk nul"></span></div><div class="mk " data-id="mc" style="left:270px;top:102px;width:80px">c</div><div class="cv novi" data-id="nov" style="left:356px;top:160px"><span class="pd">5</span><span class="pk"></span></div><svg class="ar" width="1150" height="260" viewBox="0 0 1150 260"><path d="M26.0,70.0 L96.0,70.0" class="a "/><circle cx="26.0" cy="70.0" r="5" class="a "/><path d="M183.0,70.0 L256.0,70.0" class="a "/><circle cx="183.0" cy="70.0" r="5" class="a "/><path d="M343.0,70.0 L410.0,160.0" class="a nv"/><circle cx="343.0" cy="70.0" r="5" class="a nv"/><path d="M443.0,186.0 L470.0,96.0" class="a nv"/><circle cx="443.0" cy="186.0" r="5" class="a nv"/><path d="M343.0,70.0 L416.0,70.0" class="a st"/><circle cx="343.0" cy="70.0" r="5" class="a st"/></svg></div>
+
+```cpp [2]
+Cvor<T>* novi = new Cvor<T>(x, c->sledeci);
+c->sledeci = novi;
+++velicina_;
+```
+
+`c->sledeci = novi;` Stara veza `20 → 30` se zamenjuje.
+
+---
+
+<!-- [55] Umetanje iza čvora -->
+<!-- .slide: data-auto-animate -->
+## Umetanje iza čvora `c`
+
+<div class="lst" data-id="L" style="width:1150px;height:260px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv " data-id="a" style="left:96px;top:44px"><span class="pd">10</span><span class="pk"></span></div><div class="cv " data-id="b" style="left:256px;top:44px"><span class="pd">20</span><span class="pk"></span></div><div class="cv novi" data-id="nov" style="left:416px;top:44px"><span class="pd">5</span><span class="pk"></span></div><div class="cv " data-id="c" style="left:576px;top:44px"><span class="pd">30</span><span class="pk nul"></span></div><div class="mk " data-id="mc" style="left:270px;top:102px;width:80px">c</div><svg class="ar" width="1150" height="260" viewBox="0 0 1150 260"><path d="M26.0,70.0 L96.0,70.0" class="a "/><circle cx="26.0" cy="70.0" r="5" class="a "/><path d="M183.0,70.0 L256.0,70.0" class="a "/><circle cx="183.0" cy="70.0" r="5" class="a "/><path d="M343.0,70.0 L416.0,70.0" class="a nv"/><circle cx="343.0" cy="70.0" r="5" class="a nv"/><path d="M503.0,70.0 L576.0,70.0" class="a nv"/><circle cx="503.0" cy="70.0" r="5" class="a nv"/></svg></div>
+
+```cpp [3]
+Cvor<T>* novi = new Cvor<T>(x, c->sledeci);
+c->sledeci = novi;
+++velicina_;
+```
+
+Lista je `10 20 5 30`. Nijedan postojeći element se nije pomerio.
+
+---
+
+<!-- [56] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+Lista je `1 2 3`, pokazivač `c` pokazuje na čvor `2`. Zamenjen je redosled koraka:
+
+```cpp
+Cvor<int>* novi = new Cvor<int>(5, nullptr);
+c->sledeci = novi;
+novi->sledeci = c->sledeci;
+```
+
+Šta ispisuje obilazak od početka?
+
+<ul class="opcije">
+<li><b>A</b><code>1 2 5 3</code></li>
+<li><b>B</b><code>1 2 5</code></li>
+<li><b>C</b><code>1 2 5 5 5 5 …</code> bez kraja</li>
+<li><b>D</b><code>1 2 3</code></li>
+</ul>
+
+---
+
+<!-- [57] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">C</span> — program nikad ne završava obilazak.
+
+<div class="lst" data-id="L" style="width:1150px;height:250px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv " data-id="a" style="left:96px;top:44px"><span class="pd">1</span><span class="pk"></span></div><div class="cv " data-id="b" style="left:256px;top:44px"><span class="pd">2</span><span class="pk"></span></div><div class="cv novi" data-id="nov" style="left:416px;top:44px"><span class="pd">5</span><span class="pk"></span></div><div class="cv stari" data-id="c" style="left:576px;top:44px"><span class="pd">3</span><span class="pk nul"></span></div><div class="lb r" style="left:566px;top:120px;width:190px">čvor 3: niko ne pokazuje na njega</div><svg class="ar" width="1150" height="250" viewBox="0 0 1150 250"><path d="M26.0,70.0 L96.0,70.0" class="a "/><circle cx="26.0" cy="70.0" r="5" class="a "/><path d="M183.0,70.0 L256.0,70.0" class="a "/><circle cx="183.0" cy="70.0" r="5" class="a "/><path d="M343.0,70.0 L416.0,70.0" class="a nv"/><circle cx="343.0" cy="70.0" r="5" class="a nv"/><path d="M503.0,70.0 C586.0,-31.0 396.0,-31.0 470.0,44.0" class="a rd"/><circle cx="503.0" cy="70.0" r="5" class="a rd"/></svg></div>
+
+- `c->sledeci = novi;` prepisuje **jedino mesto** gde je bila adresa čvora `3`.
+- `novi->sledeci = c->sledeci;` sada kopira adresu čvora `novi` — petlja na samom sebi.
+
+Zato: prvo novi čvor preuzme staru vezu, tek onda se menja veza čvora `c`.
+
+---
+
+<!-- [58] umetni_iza: kod -->
+## `umetni_iza`
+
+```cpp
+template <typename T>
+void Lista<T>::umetni_iza(Cvor<T>* c, const T&amp; x)
+{
+    Cvor<T>* novi = new Cvor<T>(x, c->sledeci);
+    c->sledeci = novi;
+    ++velicina_;
+}
+```
+
+- Pretpostavka: `c` pokazuje na čvor **ove** liste. `nullptr` nije dozvoljen.
+- Nema obilaska, nema pomeranja: **$O(1)$**. To je glavna prednost liste nad nizom.
+- Isti kod umeće i iza poslednjeg čvora — tada je `c->sledeci` bio `nullptr`.
+
+---
+
+<!-- [59] Umetanje ispred: problem -->
+## Umetanje **ispred** čvora `c`
+
+Treba umetnuti `15` ispred čvora `20`.
+
+<div class="lst" data-id="L" style="width:1150px;height:230px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv " data-id="a" style="left:96px;top:44px"><span class="pd">10</span><span class="pk"></span></div><div class="cv " data-id="b" style="left:256px;top:44px"><span class="pd">20</span><span class="pk"></span></div><div class="cv " data-id="c" style="left:416px;top:44px"><span class="pd">30</span><span class="pk nul"></span></div><div class="mk " data-id="mc" style="left:270px;top:102px;width:80px">c</div><div class="lb r" style="left:86px;top:120px;width:300px">ko pokazuje na čvor <span class="mono">c</span>?<br>iz čvora <span class="mono">c</span> se do njega ne stiže</div><svg class="ar" width="1150" height="230" viewBox="0 0 1150 230"><path d="M26.0,70.0 L96.0,70.0" class="a "/><circle cx="26.0" cy="70.0" r="5" class="a "/><path d="M183.0,70.0 L256.0,70.0" class="a "/><circle cx="183.0" cy="70.0" r="5" class="a "/><path d="M343.0,70.0 L416.0,70.0" class="a "/><circle cx="343.0" cy="70.0" r="5" class="a "/></svg></div>
+
+Iz čvora se ne vidi prethodnik. Do njega bi trebalo obići listu od početka: $O(n)$. Može li bolje?
+
+---
+
+<!-- [60] Umetanje ispred: trik -->
+<!-- .slide: data-auto-animate -->
+## Umetanje ispred: trik
+
+<div class="lst" data-id="L" style="width:1150px;height:190px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv " data-id="a" style="left:96px;top:44px"><span class="pd">10</span><span class="pk"></span></div><div class="cv " data-id="b" style="left:256px;top:44px"><span class="pd">20</span><span class="pk"></span></div><div class="cv novi" data-id="nov" style="left:416px;top:44px"><span class="pd">20</span><span class="pk"></span></div><div class="cv " data-id="c" style="left:576px;top:44px"><span class="pd">30</span><span class="pk nul"></span></div><div class="mk " data-id="mc" style="left:270px;top:102px;width:80px">c</div><svg class="ar" width="1150" height="190" viewBox="0 0 1150 190"><path d="M26.0,70.0 L96.0,70.0" class="a "/><circle cx="26.0" cy="70.0" r="5" class="a "/><path d="M183.0,70.0 L256.0,70.0" class="a "/><circle cx="183.0" cy="70.0" r="5" class="a "/><path d="M343.0,70.0 L416.0,70.0" class="a "/><circle cx="343.0" cy="70.0" r="5" class="a "/><path d="M503.0,70.0 L576.0,70.0" class="a "/><circle cx="503.0" cy="70.0" r="5" class="a "/></svg></div>
+
+```cpp [1]
+umetni_iza(c, c->podatak);
+c->podatak = x;
+```
+
+Novi čvor se umeće **iza** `c`, a u njega se prepisuje podatak iz `c`.
+
+---
+
+<!-- [61] Umetanje ispred: trik -->
+<!-- .slide: data-auto-animate -->
+## Umetanje ispred: trik
+
+<div class="lst" data-id="L" style="width:1150px;height:190px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv " data-id="a" style="left:96px;top:44px"><span class="pd">10</span><span class="pk"></span></div><div class="cv novi" data-id="b" style="left:256px;top:44px"><span class="pd">15</span><span class="pk"></span></div><div class="cv " data-id="nov" style="left:416px;top:44px"><span class="pd">20</span><span class="pk"></span></div><div class="cv " data-id="c" style="left:576px;top:44px"><span class="pd">30</span><span class="pk nul"></span></div><div class="mk " data-id="mc" style="left:270px;top:102px;width:80px">c</div><svg class="ar" width="1150" height="190" viewBox="0 0 1150 190"><path d="M26.0,70.0 L96.0,70.0" class="a "/><circle cx="26.0" cy="70.0" r="5" class="a "/><path d="M183.0,70.0 L256.0,70.0" class="a "/><circle cx="183.0" cy="70.0" r="5" class="a "/><path d="M343.0,70.0 L416.0,70.0" class="a "/><circle cx="343.0" cy="70.0" r="5" class="a "/><path d="M503.0,70.0 L576.0,70.0" class="a "/><circle cx="503.0" cy="70.0" r="5" class="a "/></svg></div>
+
+```cpp [2]
+umetni_iza(c, c->podatak);
+c->podatak = x;
+```
+
+U čvor `c` se upisuje novi podatak. Redosled je kakav želimo: `10 15 20 30`.
+
+---
+
+<!-- [62] umetni_ispred: kod -->
+## `umetni_ispred`
+
+```cpp
+template <typename T>
+void Lista<T>::umetni_ispred(Cvor<T>* c, const T&amp; x)
+{
+    umetni_iza(c, c->podatak);
+    c->podatak = x;
+}
+```
+
+- Složenost: **$O(1)$**. Cena: jedan podatak se kopira.
+- Za `std::string` ili veće objekte kopiranje nije zanemarljivo.
+- Ima i drugu posledicu — pitanje na sledećem slajdu.
+
+---
+
+<!-- [63] Zamka -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Zamka</span>
+
+Lista je `10 20 30`.
+
+```cpp
+Cvor<int>* p = l.pronadji(20);
+l.umetni_ispred(p, 15);
+std::cout << p->podatak;
+```
+
+<ul class="opcije">
+<li><b>A</b><code>20</code></li>
+<li><b>B</b><code>15</code></li>
+<li><b>C</b><code>10</code></li>
+<li><b>D</b>greška, <code>p</code> više nije ispravan</li>
+</ul>
+
+---
+
+<!-- [64] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">B</span> — ispisuje `15`.
+
+<div class="lst" data-id="L" style="width:1150px;height:190px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv " data-id="a" style="left:96px;top:44px"><span class="pd">10</span><span class="pk"></span></div><div class="cv novi" data-id="b" style="left:256px;top:44px"><span class="pd">15</span><span class="pk"></span></div><div class="cv " data-id="nov" style="left:416px;top:44px"><span class="pd">20</span><span class="pk"></span></div><div class="cv " data-id="c" style="left:576px;top:44px"><span class="pd">30</span><span class="pk nul"></span></div><div class="mk " data-id="mp" style="left:270px;top:102px;width:80px">p</div><svg class="ar" width="1150" height="190" viewBox="0 0 1150 190"><path d="M26.0,70.0 L96.0,70.0" class="a "/><circle cx="26.0" cy="70.0" r="5" class="a "/><path d="M183.0,70.0 L256.0,70.0" class="a "/><circle cx="183.0" cy="70.0" r="5" class="a "/><path d="M343.0,70.0 L416.0,70.0" class="a "/><circle cx="343.0" cy="70.0" r="5" class="a "/><path d="M503.0,70.0 L576.0,70.0" class="a "/><circle cx="503.0" cy="70.0" r="5" class="a "/></svg></div>
+
+`p` je i dalje ispravan i pokazuje na **isti čvor** — ali on sada sadrži `15`. Stari podatak `20` je u novom čvoru iza njega.
+
+Ko je ranije zapamtio `p` kao „čvor sa 20", ima pogrešnu sliku liste.
+
+---
+
+<!-- [65] Brisanje sa početka -->
+## Brisanje sa početka
+
+Tri koraka:
+
+1. zapamti adresu prvog čvora (`stari`),
+2. pomeri `pocetak_` na drugi čvor,
+3. oslobodi zapamćeni čvor.
+
+Pomoćni pokazivač `stari` je neophodan. Zašto — odmah nakon slike.
+
+---
+
+<!-- [66] Brisanje sa početka -->
+<!-- .slide: data-auto-animate -->
+## Brisanje sa početka
+
+<div class="lst" data-id="L" style="width:1150px;height:210px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv hi" data-id="a" style="left:96px;top:44px"><span class="pd">10</span><span class="pk"></span></div><div class="cv " data-id="b" style="left:256px;top:44px"><span class="pd">20</span><span class="pk"></span></div><div class="cv " data-id="c" style="left:416px;top:44px"><span class="pd">30</span><span class="pk nul"></span></div><div class="mk r" data-id="ms" style="left:110px;top:102px;width:80px">stari</div><svg class="ar" width="1150" height="210" viewBox="0 0 1150 210"><path d="M343.0,70.0 L416.0,70.0" class="a "/><circle cx="343.0" cy="70.0" r="5" class="a "/><path d="M26.0,70.0 L96.0,70.0" class="a "/><circle cx="26.0" cy="70.0" r="5" class="a "/><path d="M183.0,70.0 L256.0,70.0" class="a "/><circle cx="183.0" cy="70.0" r="5" class="a "/></svg></div>
+
+```cpp [1]
+Cvor<T>* stari = pocetak_;
+pocetak_ = stari->sledeci;
+delete stari;
+--velicina_;
+```
+
+`stari` pamti prvi čvor.
+
+---
+
+<!-- [67] Brisanje sa početka -->
+<!-- .slide: data-auto-animate -->
+## Brisanje sa početka
+
+<div class="lst" data-id="L" style="width:1150px;height:210px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv hi" data-id="a" style="left:96px;top:44px"><span class="pd">10</span><span class="pk"></span></div><div class="cv " data-id="b" style="left:256px;top:44px"><span class="pd">20</span><span class="pk"></span></div><div class="cv " data-id="c" style="left:416px;top:44px"><span class="pd">30</span><span class="pk nul"></span></div><div class="mk r" data-id="ms" style="left:110px;top:102px;width:80px">stari</div><svg class="ar" width="1150" height="210" viewBox="0 0 1150 210"><path d="M343.0,70.0 L416.0,70.0" class="a "/><circle cx="343.0" cy="70.0" r="5" class="a "/><path d="M26.0,70.0 C26.0,165.0 201.0,165.0 256.0,70.0" class="a nv"/><circle cx="26.0" cy="70.0" r="5" class="a nv"/><path d="M183.0,70.0 L256.0,70.0" class="a "/><circle cx="183.0" cy="70.0" r="5" class="a "/></svg></div>
+
+```cpp [2]
+Cvor<T>* stari = pocetak_;
+pocetak_ = stari->sledeci;
+delete stari;
+--velicina_;
+```
+
+`pocetak_` pokazuje na drugi čvor. Prvi čvor još postoji, ali niko ne pokazuje na njega — osim `stari`.
+
+---
+
+<!-- [68] Brisanje sa početka -->
+<!-- .slide: data-auto-animate -->
+## Brisanje sa početka
+
+<div class="lst" data-id="L" style="width:1150px;height:210px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv mrtav" data-id="a" style="left:96px;top:44px"><span class="pd">10</span><span class="pk"></span></div><div class="cv " data-id="b" style="left:256px;top:44px"><span class="pd">20</span><span class="pk"></span></div><div class="cv " data-id="c" style="left:416px;top:44px"><span class="pd">30</span><span class="pk nul"></span></div><div class="mk r" data-id="ms" style="left:110px;top:102px;width:80px">stari</div><svg class="ar" width="1150" height="210" viewBox="0 0 1150 210"><path d="M343.0,70.0 L416.0,70.0" class="a "/><circle cx="343.0" cy="70.0" r="5" class="a "/><path d="M26.0,70.0 C26.0,165.0 201.0,165.0 256.0,70.0" class="a nv"/><circle cx="26.0" cy="70.0" r="5" class="a nv"/></svg></div>
+
+```cpp [3]
+Cvor<T>* stari = pocetak_;
+pocetak_ = stari->sledeci;
+delete stari;
+--velicina_;
+```
+
+`delete stari;` Čvor `10` je oslobođen.
+
+---
+
+<!-- [69] Brisanje sa početka -->
+<!-- .slide: data-auto-animate -->
+## Brisanje sa početka
+
+<div class="lst" data-id="L" style="width:1150px;height:210px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv " data-id="b" style="left:96px;top:44px"><span class="pd">20</span><span class="pk"></span></div><div class="cv " data-id="c" style="left:256px;top:44px"><span class="pd">30</span><span class="pk nul"></span></div><svg class="ar" width="1150" height="210" viewBox="0 0 1150 210"><path d="M26.0,70.0 L96.0,70.0" class="a "/><circle cx="26.0" cy="70.0" r="5" class="a "/><path d="M183.0,70.0 L256.0,70.0" class="a "/><circle cx="183.0" cy="70.0" r="5" class="a "/></svg></div>
+
+```cpp [4]
+Cvor<T>* stari = pocetak_;
+pocetak_ = stari->sledeci;
+delete stari;
+--velicina_;
+```
+
+Lista je `20 30`.
+
+---
+
+<!-- [70] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+Neko je napisao:
+
+```cpp
+void Lista<T>::obrisi_sa_pocetka()
+{
+    pocetak_ = pocetak_->sledeci;
+    delete pocetak_;
+    --velicina_;
+}
+```
+
+Lista je `1 2 3`. Šta je loše u ovoj verziji?
+
+<ul class="opcije">
+<li><b>A</b>ništa, radi isto kao ispravna verzija</li>
+<li><b>B</b>briše se čvor <code>2</code>, čvor <code>1</code> curi, a <code>pocetak_</code> visi</li>
+<li><b>C</b>briše se čvor <code>1</code>, ali <code>pocetak_</code> ostaje na njemu</li>
+<li><b>D</b>ne prevodi se</li>
+</ul>
+
+---
+
+<!-- [71] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">B</span> — briše se pogrešan čvor.
+
+<div class="lst" data-id="L" style="width:1150px;height:230px"><div class="vr r" data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv stari" data-id="a" style="left:96px;top:130px"><span class="pd">1</span><span class="pk"></span></div><div class="cv mrtav" data-id="b" style="left:256px;top:44px"><span class="pd">2</span><span class="pk"></span></div><div class="cv " data-id="c" style="left:416px;top:44px"><span class="pd">3</span><span class="pk nul"></span></div><div class="lb r" style="left:86px;top:192px;width:300px">curi: niko ne pokazuje na njega</div><svg class="ar" width="1150" height="230" viewBox="0 0 1150 230"><path d="M26.0,70.0 L256.0,70.0" class="a rd"/><circle cx="26.0" cy="70.0" r="5" class="a rd"/><path d="M183.0,156.0 L310.0,96.0" class="a st"/><circle cx="183.0" cy="156.0" r="5" class="a st"/><path d="M343.0,70.0 L416.0,70.0" class="a st"/><circle cx="343.0" cy="70.0" r="5" class="a st"/></svg></div>
+
+- `pocetak_ = pocetak_->sledeci;` — sada pokazuje na čvor `2`.
+- `delete pocetak_;` — briše **čvor `2`**, a ne čvor `1`.
+- Čvor `1` curi, `pocetak_` visi, a prvo sledeće čitanje liste je čitanje oslobođene memorije.
+
+Sanitajzer: `heap-use-after-free`. Zato `stari`.
+
+---
+
+<!-- [72] Brisanje iza čvora -->
+## Brisanje iza zadatog čvora
+
+Isti postupak, samo se umesto `pocetak_` menja polje `c->sledeci`: čvor `c` **preskače** svog sledbenika.
+
+1. zapamti `c->sledeci` u `stari`,
+2. `c->sledeci` postaje sledbenik od `stari`,
+3. oslobodi `stari`.
+
+---
+
+<!-- [73] Brisanje iza čvora -->
+<!-- .slide: data-auto-animate -->
+## Brisanje iza čvora `c`
+
+<div class="lst" data-id="L" style="width:1150px;height:230px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv " data-id="a" style="left:96px;top:44px"><span class="pd">10</span><span class="pk"></span></div><div class="cv " data-id="b" style="left:256px;top:44px"><span class="pd">20</span><span class="pk"></span></div><div class="cv stari" data-id="s" style="left:416px;top:44px"><span class="pd">30</span><span class="pk"></span></div><div class="cv " data-id="c" style="left:576px;top:44px"><span class="pd">40</span><span class="pk nul"></span></div><div class="mk " data-id="mc" style="left:270px;top:102px;width:80px">c</div><div class="mk r" data-id="ms" style="left:430px;top:102px;width:80px">stari</div><svg class="ar" width="1150" height="230" viewBox="0 0 1150 230"><path d="M26.0,70.0 L96.0,70.0" class="a "/><circle cx="26.0" cy="70.0" r="5" class="a "/><path d="M183.0,70.0 L256.0,70.0" class="a "/><circle cx="183.0" cy="70.0" r="5" class="a "/><path d="M343.0,70.0 L416.0,70.0" class="a "/><circle cx="343.0" cy="70.0" r="5" class="a "/><path d="M503.0,70.0 L576.0,70.0" class="a "/><circle cx="503.0" cy="70.0" r="5" class="a "/></svg></div>
+
+```cpp [1]
+Cvor<T>* stari = c->sledeci;
+c->sledeci = stari->sledeci;
+delete stari;
+--velicina_;
+```
+
+`c` pokazuje na `20`; `stari` pamti njegovog sledbenika, čvor `30`.
+
+---
+
+<!-- [74] Brisanje iza čvora -->
+<!-- .slide: data-auto-animate -->
+## Brisanje iza čvora `c`
+
+<div class="lst" data-id="L" style="width:1150px;height:230px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv " data-id="a" style="left:96px;top:44px"><span class="pd">10</span><span class="pk"></span></div><div class="cv " data-id="b" style="left:256px;top:44px"><span class="pd">20</span><span class="pk"></span></div><div class="cv stari" data-id="s" style="left:416px;top:44px"><span class="pd">30</span><span class="pk"></span></div><div class="cv " data-id="c" style="left:576px;top:44px"><span class="pd">40</span><span class="pk nul"></span></div><div class="mk " data-id="mc" style="left:270px;top:102px;width:80px">c</div><div class="mk r" data-id="ms" style="left:430px;top:102px;width:80px">stari</div><svg class="ar" width="1150" height="230" viewBox="0 0 1150 230"><path d="M26.0,70.0 L96.0,70.0" class="a "/><circle cx="26.0" cy="70.0" r="5" class="a "/><path d="M183.0,70.0 L256.0,70.0" class="a "/><circle cx="183.0" cy="70.0" r="5" class="a "/><path d="M343.0,70.0 C343.0,150.0 516.0,150.0 576.0,70.0" class="a nv"/><circle cx="343.0" cy="70.0" r="5" class="a nv"/><path d="M343.0,70.0 L416.0,70.0" class="a st"/><circle cx="343.0" cy="70.0" r="5" class="a st"/><path d="M503.0,70.0 L576.0,70.0" class="a st"/><circle cx="503.0" cy="70.0" r="5" class="a st"/></svg></div>
+
+```cpp [2]
+Cvor<T>* stari = c->sledeci;
+c->sledeci = stari->sledeci;
+delete stari;
+--velicina_;
+```
+
+`c->sledeci = stari->sledeci;` Čvor `20` preskače čvor `30`.
+
+---
+
+<!-- [75] Brisanje iza čvora -->
+<!-- .slide: data-auto-animate -->
+## Brisanje iza čvora `c`
+
+<div class="lst" data-id="L" style="width:1150px;height:230px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv " data-id="a" style="left:96px;top:44px"><span class="pd">10</span><span class="pk"></span></div><div class="cv " data-id="b" style="left:256px;top:44px"><span class="pd">20</span><span class="pk"></span></div><div class="cv mrtav" data-id="s" style="left:416px;top:44px"><span class="pd">30</span><span class="pk"></span></div><div class="cv " data-id="c" style="left:576px;top:44px"><span class="pd">40</span><span class="pk nul"></span></div><div class="mk " data-id="mc" style="left:270px;top:102px;width:80px">c</div><div class="mk r" data-id="ms" style="left:430px;top:102px;width:80px">stari</div><svg class="ar" width="1150" height="230" viewBox="0 0 1150 230"><path d="M26.0,70.0 L96.0,70.0" class="a "/><circle cx="26.0" cy="70.0" r="5" class="a "/><path d="M183.0,70.0 L256.0,70.0" class="a "/><circle cx="183.0" cy="70.0" r="5" class="a "/><path d="M343.0,70.0 C343.0,150.0 516.0,150.0 576.0,70.0" class="a nv"/><circle cx="343.0" cy="70.0" r="5" class="a nv"/></svg></div>
+
+```cpp [3]
+Cvor<T>* stari = c->sledeci;
+c->sledeci = stari->sledeci;
+delete stari;
+--velicina_;
+```
+
+`delete stari;` Čvor `30` je oslobođen.
+
+---
+
+<!-- [76] Brisanje iza čvora -->
+<!-- .slide: data-auto-animate -->
+## Brisanje iza čvora `c`
+
+<div class="lst" data-id="L" style="width:1150px;height:230px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv " data-id="a" style="left:96px;top:44px"><span class="pd">10</span><span class="pk"></span></div><div class="cv " data-id="b" style="left:256px;top:44px"><span class="pd">20</span><span class="pk"></span></div><div class="cv " data-id="c" style="left:416px;top:44px"><span class="pd">40</span><span class="pk nul"></span></div><div class="mk " data-id="mc" style="left:270px;top:102px;width:80px">c</div><svg class="ar" width="1150" height="230" viewBox="0 0 1150 230"><path d="M26.0,70.0 L96.0,70.0" class="a "/><circle cx="26.0" cy="70.0" r="5" class="a "/><path d="M183.0,70.0 L256.0,70.0" class="a "/><circle cx="183.0" cy="70.0" r="5" class="a "/><path d="M343.0,70.0 L416.0,70.0" class="a nv"/><circle cx="343.0" cy="70.0" r="5" class="a nv"/></svg></div>
+
+```cpp [4]
+Cvor<T>* stari = c->sledeci;
+c->sledeci = stari->sledeci;
+delete stari;
+--velicina_;
+```
+
+Lista je `10 20 40`.
+
+---
+
+<!-- [78] obrisi_iza: gotov kod -->
+## `obrisi_iza`: gotov kod
+
+```cpp
+template <typename T>
+void Lista<T>::obrisi_iza(Cvor<T>* c)
+{
+    Cvor<T>* stari = c->sledeci;
+    assert(stari != nullptr);
+    c->sledeci = stari->sledeci;
+    delete stari;
+    --velicina_;
+}
+```
+
+- `assert(stari != nullptr)`: iza `c` mora postojati čvor — **preduslov**.
+- Obe operacije, `obrisi_sa_pocetka` i `obrisi_iza`, su $O(1)$.
+- Šta nije moguće: obrisati čvor ako znamo samo njegovu adresu — treba nam njegov **prethodnik**.
+
+---
+
+<!-- [81] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+Lista pamti samo `pocetak_`. Koja operacija je složenosti $O(n)$?
+
+<ul class="opcije">
+<li><b>A</b><code>obrisi_sa_pocetka()</code></li>
+<li><b>B</b><code>umetni_iza(c, x)</code></li>
+<li><b>C</b><code>obrisi_iza(c)</code></li>
+<li><b>D</b>dodavanje **iza poslednjeg** elementa</li>
+</ul>
+
+---
+
+<!-- [82] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">D</span> — do poslednjeg čvora se stiže samo obilaskom.
+
+| operacija | složenost |
+| --- | --- |
+| umetanje / brisanje na početku | $O(1)$ |
+| umetanje / brisanje iza poznatog čvora | $O(1)$ |
+| dodavanje iza poslednjeg | $O(n)$ |
+
+Ako klasa čuva i pokazivač na poslednji čvor, dodavanje na kraj je $O(1)$ — tako ćemo u glavi o redu. Brisanje **poslednjeg** ostaje $O(n)$: traži se njegov prethodnik.
+
+---
+
+<!-- [83] Pražnjenje i destruktor -->
+## Pražnjenje i destruktor
+
+```cpp
+template <typename T>
+void Lista<T>::isprazni()
+{
+    while (!prazna())
+        obrisi_sa_pocetka();
+}
+
+template <typename T>
+Lista<T>::~Lista()
+{
+    isprazni();
+}
+```
+
+- Lista je vlasnik čvorova: ona ih alocira, pa ih ona mora i osloboditi.
+- Pražnjenje: $O(n)$, svaki čvor se oslobađa posebno.
+- Bez destruktora svaki čvor bi curio.
+
+---
+
+<!-- [84] Blok 2 — ukratko -->
+## Blok 2 — ukratko
+
+- Umetanje i brisanje na **poznatom mestu**: izmena nekoliko pokazivača, $O(1)$, ništa se ne pomera.
+- Redosled dodela je bitan; pomoćni pokazivač (`novi`, `stari`) čuva ono što bismo izgubili.
+- Umetanje na početak obrće redosled; `umetni_ispred` je trik sa kopiranjem podatka.
+- Brisanje: `stari` pamti čvor, preveže se, pa `delete`. Dodavanje iza poslednjeg i brisanje poslednjeg: $O(n)$.
+- Lista je vlasnik čvorova: `isprazni` i destruktor oslobađaju sve.
+
+<p class="sitno">U knjizi: odeljak „Umetanje i brisanje".</p>
+
+---
+
+<!-- [85] Plan -->
+## Plan
+
+<ol class="mapa">
+<li class="gotovo">1. Čvor, lista, obilazak</li>
+<li class="gotovo">2. Umetanje i brisanje</li>
+<li class="sad">3. Pretraga, sortirana lista, učešljavanje</li>
+<li>4. Lista i niz u memoriji, kružna lista, ciklusi</li>
+<li>5. Dvostruka lista, STL, izbor strukture</li>
+</ol>
+
+---
+
+<!-- [86] Pretraga -->
+## Pretraga: gde je `l[i]`?
+
+Kod niza: adresa $i$-tog elementa se izračuna iz adrese početka — $O(1)$.
+
+Čvorovi liste nisu na uzastopnim adresama, pa **takva operacija ne postoji**: do $i$-tog čvora stiže se praćenjem $i$ pokazivača.
+
+- `Lista` nema operaciju koja vraća $i$-ti element.
+- Ni `std::list` nema `operator[]` — namerno: bio bi $O(n)$, a izgledao bi kao $O(1)$.
+- Ostaje pretraga **po vrednosti**: obilazak, čvor po čvor.
+
+---
+
+<!-- [87] pronadji -->
+## `pronadji`
+
+```cpp
+template <typename T>
+Cvor<T>* Lista<T>::pronadji(const T&amp; x) const
+{
+    for (Cvor<T>* p = pocetak_; p != nullptr; p = p->sledeci)
+        if (p->podatak == x)
+            return p;
+    return nullptr;
+}
+```
+
+- Vraća pokazivač na prvi čvor sa podatkom `x`, ili `nullptr`.
+- Najgori slučaj: cela lista — **$O(n)$**.
+- Pozivalac proverava rezultat: `if (p != nullptr) ...`.
+
+---
+
+<!-- [88] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+Lista od milion elemenata je **sortirana**. Kako najbrže tražimo vrednost `x`?
+
+<ul class="opcije">
+<li><b>A</b>binarnom pretragom, $O(\log n)$, kao kod niza</li>
+<li><b>B</b>obilaskom, $O(n)$ — sortiranost ne pomaže</li>
+<li><b>C</b>u $O(1)$, jer je lista sortirana</li>
+<li><b>D</b>ne može se pretraživati</li>
+</ul>
+
+---
+
+<!-- [89] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">B</span> — binarna pretraga traži srednji element u $O(1)$, a lista takav pristup nema.
+
+Do sredine se stiže obilaskom, a to je već $n/2$ koraka.
+
+<div class="okvir">Zato se „sortirana lista" retko pretražuje. Sortiranost pomaže drugačije: umetanje i spajanje — sledi.</div>
+
+---
+
+<!-- [90] Brisanje po vrednosti -->
+## Brisanje po vrednosti: `obrisi(x)`
+
+`pronadji` vraća čvor koji treba obrisati, a za brisanje nam treba njegov **prethodnik**.
+
+Zato pri obilasku ne ispitujemo tekući čvor, nego njegovog **sledbenika**. Kada je sledbenik traženi čvor, pokazivač stoji baš tamo gde treba.
+
+---
+
+<!-- [91] Brisanje po vrednosti -->
+<!-- .slide: data-auto-animate -->
+## `obrisi(30)`
+
+<div class="lst" data-id="L" style="width:1150px;height:190px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv hi" data-id="n0" style="left:96px;top:44px"><span class="pd">10</span><span class="pk"></span></div><div class="cv " data-id="n1" style="left:256px;top:44px"><span class="pd">20</span><span class="pk"></span></div><div class="cv " data-id="n2" style="left:416px;top:44px"><span class="pd">30</span><span class="pk"></span></div><div class="cv " data-id="n3" style="left:576px;top:44px"><span class="pd">40</span><span class="pk nul"></span></div><div class="mk " data-id="mp" style="left:90px;top:102px;width:120px">prethodni</div><svg class="ar" width="1150" height="190" viewBox="0 0 1150 190"><path d="M26.0,70.0 L96.0,70.0" class="a "/><circle cx="26.0" cy="70.0" r="5" class="a "/><path d="M183.0,70.0 L256.0,70.0" class="a "/><circle cx="183.0" cy="70.0" r="5" class="a "/><path d="M343.0,70.0 L416.0,70.0" class="a "/><circle cx="343.0" cy="70.0" r="5" class="a "/><path d="M503.0,70.0 L576.0,70.0" class="a "/><circle cx="503.0" cy="70.0" r="5" class="a "/></svg></div>
+
+```cpp [1]
+while (prethodni->sledeci != nullptr &amp;&amp; prethodni->sledeci->podatak != x)
+    prethodni = prethodni->sledeci;
+```
+
+`prethodni` kreće od početka. Sledbenik je `20`; tražimo `30`: `20 != 30`, idemo dalje.
+
+---
+
+<!-- [92] Brisanje po vrednosti -->
+<!-- .slide: data-auto-animate -->
+## `obrisi(30)`
+
+<div class="lst" data-id="L" style="width:1150px;height:190px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv " data-id="n0" style="left:96px;top:44px"><span class="pd">10</span><span class="pk"></span></div><div class="cv hi" data-id="n1" style="left:256px;top:44px"><span class="pd">20</span><span class="pk"></span></div><div class="cv " data-id="n2" style="left:416px;top:44px"><span class="pd">30</span><span class="pk"></span></div><div class="cv " data-id="n3" style="left:576px;top:44px"><span class="pd">40</span><span class="pk nul"></span></div><div class="mk " data-id="mp" style="left:250px;top:102px;width:120px">prethodni</div><svg class="ar" width="1150" height="190" viewBox="0 0 1150 190"><path d="M26.0,70.0 L96.0,70.0" class="a "/><circle cx="26.0" cy="70.0" r="5" class="a "/><path d="M183.0,70.0 L256.0,70.0" class="a "/><circle cx="183.0" cy="70.0" r="5" class="a "/><path d="M343.0,70.0 L416.0,70.0" class="a "/><circle cx="343.0" cy="70.0" r="5" class="a "/><path d="M503.0,70.0 L576.0,70.0" class="a "/><circle cx="503.0" cy="70.0" r="5" class="a "/></svg></div>
+
+```cpp [1]
+while (prethodni->sledeci != nullptr &amp;&amp; prethodni->sledeci->podatak != x)
+    prethodni = prethodni->sledeci;
+```
+
+Sledbenik je `30`: **stali smo**. Čvor `20` je prethodnik čvora koji brišemo.
+
+---
+
+<!-- [93] obrisi: kod -->
+<!-- .slide: class="mali" -->
+## `obrisi`
+
+```cpp [4-5|6-9|11-13|15-16|17-18]
+template <typename T>
+bool Lista<T>::obrisi(const T&amp; x)
+{
+    if (prazna())
+        return false;
+    if (pocetak_->podatak == x) {
+        obrisi_sa_pocetka();
+        return true;
+    }
+
+    Cvor<T>* prethodni = pocetak_;
+    while (prethodni->sledeci != nullptr &amp;&amp; prethodni->sledeci->podatak != x)
+        prethodni = prethodni->sledeci;
+
+    if (prethodni->sledeci == nullptr)
+        return false;
+    obrisi_iza(prethodni);
+    return true;
+}
+```
+
+---
+
+<!-- [94] obrisi: tri slučaja -->
+## Zašto toliko posebnih slučajeva?
+
+- prazna lista — nema šta da se briše
+- prvi čvor — **nema prethodnika**, menja se `pocetak_`
+- ostali — menja se `prethodni->sledeci`
+
+Svaki poseban slučaj je grananje više i mesto više za grešku. U 5. bloku vidimo kako se oni uklanjaju.
+
+Složenost: brisanje je $O(1)$, ali mu prethodi pretraga, pa je ukupno **$O(n)$**.
+
+---
+
+<!-- [95] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+Lista je `4 7 4 9`.
+
+```cpp
+l.obrisi(4);
+l.obrisi(9);
+std::cout << l.obrisi(5) << ' ';
+// zatim ispis liste
+```
+
+Šta se ispisuje?
+
+<ul class="opcije">
+<li><b>A</b><code>0 7</code></li>
+<li><b>B</b><code>0 7 4</code></li>
+<li><b>C</b><code>1 7 4</code></li>
+<li><b>D</b><code>0 4 7</code></li>
+</ul>
+
+---
+
+<!-- [96] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">B</span> — `0 7 4`
+
+<div class="lst" data-id="L" style="width:1150px;height:130px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv " data-id="n0" style="left:96px;top:44px"><span class="pd">7</span><span class="pk"></span></div><div class="cv " data-id="n1" style="left:256px;top:44px"><span class="pd">4</span><span class="pk nul"></span></div><svg class="ar" width="1150" height="130" viewBox="0 0 1150 130"><path d="M26.0,70.0 L96.0,70.0" class="a "/><circle cx="26.0" cy="70.0" r="5" class="a "/><path d="M183.0,70.0 L256.0,70.0" class="a "/><circle cx="183.0" cy="70.0" r="5" class="a "/></svg></div>
+
+- `obrisi(4)` briše samo **prvo** pojavljivanje; `obrisi(9)` briše poslednji čvor.
+- `obrisi(5)`: elementa nema, vraća `false`, što se ispisuje kao `0`. Lista se ne menja.
+
+Prazna lista u `obrisi_sa_pocetka` je greška pozivaoca (`assert`). U `obrisi(x)` nepostojeći element je običan ishod.
+
+---
+
+<!-- [97] Sortirana lista -->
+## Sortirana lista: `umetni_sortirano`
+
+Ista tehnika — obilazak sa pogledom na sledbenika — održava listu sortiranom.
+
+Novi element umećemo **iza poslednjeg čvora čiji je podatak manji od njega**.
+
+---
+
+<!-- [98] umetni_sortirano: slika -->
+<!-- .slide: data-auto-animate -->
+## `umetni_sortirano(6)`
+
+<div class="lst" data-id="L" style="width:1150px;height:190px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv " data-id="n0" style="left:96px;top:44px"><span class="pd">2</span><span class="pk"></span></div><div class="cv hi" data-id="n1" style="left:256px;top:44px"><span class="pd">5</span><span class="pk"></span></div><div class="cv " data-id="n2" style="left:416px;top:44px"><span class="pd">8</span><span class="pk nul"></span></div><div class="mk " data-id="mp" style="left:250px;top:102px;width:120px">prethodni</div><svg class="ar" width="1150" height="190" viewBox="0 0 1150 190"><path d="M26.0,70.0 L96.0,70.0" class="a "/><circle cx="26.0" cy="70.0" r="5" class="a "/><path d="M183.0,70.0 L256.0,70.0" class="a "/><circle cx="183.0" cy="70.0" r="5" class="a "/><path d="M343.0,70.0 L416.0,70.0" class="a "/><circle cx="343.0" cy="70.0" r="5" class="a "/></svg></div>
+
+Sledbenik čvora `5` je `8`, a $8 < 6$ **ne važi** — stajemo kod `5`.
+
+---
+
+<!-- [99] umetni_sortirano: slika -->
+<!-- .slide: data-auto-animate -->
+## `umetni_sortirano(6)`
+
+<div class="lst" data-id="L" style="width:1150px;height:190px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv " data-id="n0" style="left:96px;top:44px"><span class="pd">2</span><span class="pk"></span></div><div class="cv " data-id="n1" style="left:256px;top:44px"><span class="pd">5</span><span class="pk"></span></div><div class="cv novi" data-id="nov" style="left:416px;top:44px"><span class="pd">6</span><span class="pk"></span></div><div class="cv " data-id="n2" style="left:576px;top:44px"><span class="pd">8</span><span class="pk nul"></span></div><div class="mk " data-id="mp" style="left:250px;top:102px;width:120px">prethodni</div><svg class="ar" width="1150" height="190" viewBox="0 0 1150 190"><path d="M26.0,70.0 L96.0,70.0" class="a "/><circle cx="26.0" cy="70.0" r="5" class="a "/><path d="M183.0,70.0 L256.0,70.0" class="a "/><circle cx="183.0" cy="70.0" r="5" class="a "/><path d="M343.0,70.0 L416.0,70.0" class="a nv"/><circle cx="343.0" cy="70.0" r="5" class="a nv"/><path d="M503.0,70.0 L576.0,70.0" class="a nv"/><circle cx="503.0" cy="70.0" r="5" class="a nv"/></svg></div>
+
+`umetni_iza(prethodni, 6)`: lista je `2 5 6 8`.
+
+---
+
+<!-- [100] umetni_sortirano: kod -->
+<!-- .slide: class="mali" -->
+## `umetni_sortirano`
+
+```cpp [4-7|9-11|12]
+template <typename T>
+void Lista<T>::umetni_sortirano(const T&amp; x)
+{
+    if (prazna() || x <= pocetak_->podatak) {
+        dodaj_na_pocetak(x);
+        return;
+    }
+
+    Cvor<T>* prethodni = pocetak_;
+    while (prethodni->sledeci != nullptr &amp;&amp; prethodni->sledeci->podatak < x)
+        prethodni = prethodni->sledeci;
+    umetni_iza(prethodni, x);
+}
+```
+
+<p class="sitno">Prvi uslov: prazna lista ili <code>x</code> ide ispred prvog — tada nema prethodnika.</p>
+
+---
+
+<!-- [101] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+Prazna lista; redom pozivamo `umetni_sortirano` sa `5, 2, 8, 2, 6`. Kako izgleda lista?
+
+<ul class="opcije">
+<li><b>A</b><code>2 2 5 6 8</code></li>
+<li><b>B</b><code>2 5 6 8</code></li>
+<li><b>C</b><code>5 2 8 2 6</code></li>
+<li><b>D</b><code>2 2 5 8 6</code></li>
+</ul>
+
+---
+
+<!-- [102] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">A</span> — `2 2 5 6 8`
+
+<div class="lst" data-id="L" style="width:1150px;height:130px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv " data-id="n0" style="left:96px;top:44px"><span class="pd">2</span><span class="pk"></span></div><div class="cv " data-id="n1" style="left:256px;top:44px"><span class="pd">2</span><span class="pk"></span></div><div class="cv " data-id="n2" style="left:416px;top:44px"><span class="pd">5</span><span class="pk"></span></div><div class="cv " data-id="n3" style="left:576px;top:44px"><span class="pd">6</span><span class="pk"></span></div><div class="cv " data-id="n4" style="left:736px;top:44px"><span class="pd">8</span><span class="pk nul"></span></div><svg class="ar" width="1150" height="130" viewBox="0 0 1150 130"><path d="M26.0,70.0 L96.0,70.0" class="a "/><circle cx="26.0" cy="70.0" r="5" class="a "/><path d="M183.0,70.0 L256.0,70.0" class="a "/><circle cx="183.0" cy="70.0" r="5" class="a "/><path d="M343.0,70.0 L416.0,70.0" class="a "/><circle cx="343.0" cy="70.0" r="5" class="a "/><path d="M503.0,70.0 L576.0,70.0" class="a "/><circle cx="503.0" cy="70.0" r="5" class="a "/><path d="M663.0,70.0 L736.0,70.0" class="a "/><circle cx="663.0" cy="70.0" r="5" class="a "/></svg></div>
+
+- Duplikati se čuvaju: `x <= pocetak_->podatak` ubacuje drugu `2` ispred prve.
+- Jedno umetanje je $O(n)$, pa umetanje $n$ elemenata je $O(n^2)$ — **sortiranje umetanjem**, nad listom.
+- Nema pomeranja elemenata, ali ima obilaska.
+
+---
+
+<!-- [103] Učešljavanje: motivacija -->
+## Učešljavanje (eng. *merge*)
+
+Spajanje dve sortirane liste u jednu sortiranu.
+
+- Kod nizova: rezultat je **nov niz**, u koji se elementi kopiraju (`std::merge`).
+- Kod lista: **ništa se ne kopira i ništa se ne alocira**. Postojeći čvorovi se samo drugačije povežu.
+
+Postupak je isti kao kod nizova: poredimo prve preostale čvorove, manji nadovezujemo na kraj rezultata.
+
+---
+
+<!-- [104] Učešljavanje korak po korak -->
+<!-- .slide: data-auto-animate -->
+## Učešljavanje korak po korak
+
+<div class="lst" data-id="L" style="width:1150px;height:340px"><div class="cv " data-id="a0" style="left:250px;top:60px"><span class="pd">1</span><span class="pk"></span></div><div class="cv " data-id="a1" style="left:420px;top:60px"><span class="pd">5</span><span class="pk"></span></div><div class="cv " data-id="a2" style="left:590px;top:60px"><span class="pd">8</span><span class="pk nul"></span></div><div class="cv " data-id="b0" style="left:250px;top:210px"><span class="pd">2</span><span class="pk"></span></div><div class="cv " data-id="b1" style="left:420px;top:210px"><span class="pd">3</span><span class="pk"></span></div><div class="cv " data-id="b2" style="left:590px;top:210px"><span class="pd">9</span><span class="pk nul"></span></div><div class="vr n" data-id="vr" style="left:20px;top:60px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="mk  gore" data-id="ma" style="left:264px;top:12px;width:80px">a</div><div class="mk " data-id="mb" style="left:264px;top:268px;width:80px">b</div><div class="lb " style="left:0px;top:308px">lista a: gore, lista b: dole; zeleno = već u rezultatu</div><svg class="ar" width="1150" height="340" viewBox="0 0 1150 340"><path d="M337.0,86.0 L420.0,86.0" class="a "/><circle cx="337.0" cy="86.0" r="5" class="a "/><path d="M507.0,86.0 L590.0,86.0" class="a "/><circle cx="507.0" cy="86.0" r="5" class="a "/><path d="M337.0,236.0 L420.0,236.0" class="a "/><circle cx="337.0" cy="236.0" r="5" class="a "/><path d="M507.0,236.0 L590.0,236.0" class="a "/><circle cx="507.0" cy="236.0" r="5" class="a "/></svg></div>
+
+Početak: `a` i `b` pokazuju na prve čvorove.
+
+---
+
+<!-- [105] Učešljavanje korak po korak -->
+<!-- .slide: data-auto-animate -->
+## Učešljavanje korak po korak
+
+<div class="lst" data-id="L" style="width:1150px;height:340px"><div class="cv zel" data-id="a0" style="left:250px;top:60px"><span class="pd">1</span><span class="pk"></span></div><div class="cv " data-id="a1" style="left:420px;top:60px"><span class="pd">5</span><span class="pk"></span></div><div class="cv " data-id="a2" style="left:590px;top:60px"><span class="pd">8</span><span class="pk nul"></span></div><div class="cv " data-id="b0" style="left:250px;top:210px"><span class="pd">2</span><span class="pk"></span></div><div class="cv " data-id="b1" style="left:420px;top:210px"><span class="pd">3</span><span class="pk"></span></div><div class="cv " data-id="b2" style="left:590px;top:210px"><span class="pd">9</span><span class="pk nul"></span></div><div class="vr n" data-id="vr" style="left:20px;top:60px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="mk  gore" data-id="ma" style="left:434px;top:12px;width:80px">a</div><div class="mk " data-id="mb" style="left:264px;top:268px;width:80px">b</div><div class="lb " style="left:0px;top:308px">lista a: gore, lista b: dole; zeleno = već u rezultatu</div><svg class="ar" width="1150" height="340" viewBox="0 0 1150 340"><path d="M46.0,86.0 L250.0,86.0" class="a nv"/><circle cx="46.0" cy="86.0" r="5" class="a nv"/><path d="M337.0,86.0 L420.0,86.0" class="a "/><circle cx="337.0" cy="86.0" r="5" class="a "/><path d="M507.0,86.0 L590.0,86.0" class="a "/><circle cx="507.0" cy="86.0" r="5" class="a "/><path d="M337.0,236.0 L420.0,236.0" class="a "/><circle cx="337.0" cy="236.0" r="5" class="a "/><path d="M507.0,236.0 L590.0,236.0" class="a "/><circle cx="507.0" cy="236.0" r="5" class="a "/></svg></div>
+
+`1 <= 2`: uzimamo `1`. To je prvi čvor rezultata, pa se menja `pocetak_`.
+
+---
+
+<!-- [106] Učešljavanje korak po korak -->
+<!-- .slide: data-auto-animate -->
+## Učešljavanje korak po korak
+
+<div class="lst" data-id="L" style="width:1150px;height:340px"><div class="cv zel" data-id="a0" style="left:250px;top:60px"><span class="pd">1</span><span class="pk"></span></div><div class="cv " data-id="a1" style="left:420px;top:60px"><span class="pd">5</span><span class="pk"></span></div><div class="cv " data-id="a2" style="left:590px;top:60px"><span class="pd">8</span><span class="pk nul"></span></div><div class="cv zel" data-id="b0" style="left:250px;top:210px"><span class="pd">2</span><span class="pk"></span></div><div class="cv " data-id="b1" style="left:420px;top:210px"><span class="pd">3</span><span class="pk"></span></div><div class="cv " data-id="b2" style="left:590px;top:210px"><span class="pd">9</span><span class="pk nul"></span></div><div class="vr n" data-id="vr" style="left:20px;top:60px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="mk  gore" data-id="ma" style="left:434px;top:12px;width:80px">a</div><div class="mk " data-id="mb" style="left:434px;top:268px;width:80px">b</div><div class="lb " style="left:0px;top:308px">lista a: gore, lista b: dole; zeleno = već u rezultatu</div><svg class="ar" width="1150" height="340" viewBox="0 0 1150 340"><path d="M46.0,86.0 L250.0,86.0" class="a nv"/><circle cx="46.0" cy="86.0" r="5" class="a nv"/><path d="M507.0,86.0 L590.0,86.0" class="a "/><circle cx="507.0" cy="86.0" r="5" class="a "/><path d="M337.0,236.0 L420.0,236.0" class="a "/><circle cx="337.0" cy="236.0" r="5" class="a "/><path d="M507.0,236.0 L590.0,236.0" class="a "/><circle cx="507.0" cy="236.0" r="5" class="a "/><path d="M337.0,86.0 L304.0,210.0" class="a nv"/><circle cx="337.0" cy="86.0" r="5" class="a nv"/></svg></div>
+
+`5 > 2`: uzimamo `2`. Veza `1 → 5` se zamenjuje vezom `1 → 2`.
+
+---
+
+<!-- [107] Učešljavanje korak po korak -->
+<!-- .slide: data-auto-animate -->
+## Učešljavanje korak po korak
+
+<div class="lst" data-id="L" style="width:1150px;height:340px"><div class="cv zel" data-id="a0" style="left:250px;top:60px"><span class="pd">1</span><span class="pk"></span></div><div class="cv " data-id="a1" style="left:420px;top:60px"><span class="pd">5</span><span class="pk"></span></div><div class="cv " data-id="a2" style="left:590px;top:60px"><span class="pd">8</span><span class="pk nul"></span></div><div class="cv zel" data-id="b0" style="left:250px;top:210px"><span class="pd">2</span><span class="pk"></span></div><div class="cv zel" data-id="b1" style="left:420px;top:210px"><span class="pd">3</span><span class="pk"></span></div><div class="cv " data-id="b2" style="left:590px;top:210px"><span class="pd">9</span><span class="pk nul"></span></div><div class="vr n" data-id="vr" style="left:20px;top:60px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="mk  gore" data-id="ma" style="left:434px;top:12px;width:80px">a</div><div class="mk " data-id="mb" style="left:604px;top:268px;width:80px">b</div><div class="lb " style="left:0px;top:308px">lista a: gore, lista b: dole; zeleno = već u rezultatu</div><svg class="ar" width="1150" height="340" viewBox="0 0 1150 340"><path d="M46.0,86.0 L250.0,86.0" class="a nv"/><circle cx="46.0" cy="86.0" r="5" class="a nv"/><path d="M507.0,86.0 L590.0,86.0" class="a "/><circle cx="507.0" cy="86.0" r="5" class="a "/><path d="M507.0,236.0 L590.0,236.0" class="a "/><circle cx="507.0" cy="236.0" r="5" class="a "/><path d="M337.0,86.0 L304.0,210.0" class="a nv"/><circle cx="337.0" cy="86.0" r="5" class="a nv"/><path d="M337.0,236.0 L420.0,236.0" class="a nv"/><circle cx="337.0" cy="236.0" r="5" class="a nv"/></svg></div>
+
+`5 > 3`: uzimamo `3`. Veza `2 → 3` već postoji.
+
+---
+
+<!-- [108] Učešljavanje korak po korak -->
+<!-- .slide: data-auto-animate -->
+## Učešljavanje korak po korak
+
+<div class="lst" data-id="L" style="width:1150px;height:340px"><div class="cv zel" data-id="a0" style="left:250px;top:60px"><span class="pd">1</span><span class="pk"></span></div><div class="cv zel" data-id="a1" style="left:420px;top:60px"><span class="pd">5</span><span class="pk"></span></div><div class="cv " data-id="a2" style="left:590px;top:60px"><span class="pd">8</span><span class="pk nul"></span></div><div class="cv zel" data-id="b0" style="left:250px;top:210px"><span class="pd">2</span><span class="pk"></span></div><div class="cv zel" data-id="b1" style="left:420px;top:210px"><span class="pd">3</span><span class="pk"></span></div><div class="cv " data-id="b2" style="left:590px;top:210px"><span class="pd">9</span><span class="pk nul"></span></div><div class="vr n" data-id="vr" style="left:20px;top:60px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="mk  gore" data-id="ma" style="left:604px;top:12px;width:80px">a</div><div class="mk " data-id="mb" style="left:604px;top:268px;width:80px">b</div><div class="lb " style="left:0px;top:308px">lista a: gore, lista b: dole; zeleno = već u rezultatu</div><svg class="ar" width="1150" height="340" viewBox="0 0 1150 340"><path d="M46.0,86.0 L250.0,86.0" class="a nv"/><circle cx="46.0" cy="86.0" r="5" class="a nv"/><path d="M507.0,86.0 L590.0,86.0" class="a "/><circle cx="507.0" cy="86.0" r="5" class="a "/><path d="M337.0,86.0 L304.0,210.0" class="a nv"/><circle cx="337.0" cy="86.0" r="5" class="a nv"/><path d="M337.0,236.0 L420.0,236.0" class="a nv"/><circle cx="337.0" cy="236.0" r="5" class="a nv"/><path d="M507.0,236.0 L474.0,112.0" class="a nv"/><circle cx="507.0" cy="236.0" r="5" class="a nv"/></svg></div>
+
+`5 <= 9`: uzimamo `5`. Veza `3 → 9` se zamenjuje vezom `3 → 5`.
+
+---
+
+<!-- [109] Učešljavanje korak po korak -->
+<!-- .slide: data-auto-animate -->
+## Učešljavanje korak po korak
+
+<div class="lst" data-id="L" style="width:1150px;height:340px"><div class="cv zel" data-id="a0" style="left:250px;top:60px"><span class="pd">1</span><span class="pk"></span></div><div class="cv zel" data-id="a1" style="left:420px;top:60px"><span class="pd">5</span><span class="pk"></span></div><div class="cv zel" data-id="a2" style="left:590px;top:60px"><span class="pd">8</span><span class="pk nul"></span></div><div class="cv zel" data-id="b0" style="left:250px;top:210px"><span class="pd">2</span><span class="pk"></span></div><div class="cv zel" data-id="b1" style="left:420px;top:210px"><span class="pd">3</span><span class="pk"></span></div><div class="cv " data-id="b2" style="left:590px;top:210px"><span class="pd">9</span><span class="pk nul"></span></div><div class="vr n" data-id="vr" style="left:20px;top:60px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="mk  gore" data-id="ma" style="left:708px;top:12px;width:140px">a = nullptr</div><div class="mk " data-id="mb" style="left:604px;top:268px;width:80px">b</div><div class="lb " style="left:0px;top:308px">lista a: gore, lista b: dole; zeleno = već u rezultatu</div><svg class="ar" width="1150" height="340" viewBox="0 0 1150 340"><path d="M46.0,86.0 L250.0,86.0" class="a nv"/><circle cx="46.0" cy="86.0" r="5" class="a nv"/><path d="M337.0,86.0 L304.0,210.0" class="a nv"/><circle cx="337.0" cy="86.0" r="5" class="a nv"/><path d="M337.0,236.0 L420.0,236.0" class="a nv"/><circle cx="337.0" cy="236.0" r="5" class="a nv"/><path d="M507.0,236.0 L474.0,112.0" class="a nv"/><circle cx="507.0" cy="236.0" r="5" class="a nv"/><path d="M507.0,86.0 L590.0,86.0" class="a nv"/><circle cx="507.0" cy="86.0" r="5" class="a nv"/></svg></div>
+
+`8 <= 9`: uzimamo `8`. Lista `a` je ispražnjena.
+
+---
+
+<!-- [110] Učešljavanje korak po korak -->
+<!-- .slide: data-auto-animate -->
+## Učešljavanje korak po korak
+
+<div class="lst" data-id="L" style="width:1150px;height:340px"><div class="cv zel" data-id="a0" style="left:250px;top:60px"><span class="pd">1</span><span class="pk"></span></div><div class="cv zel" data-id="a1" style="left:420px;top:60px"><span class="pd">5</span><span class="pk"></span></div><div class="cv zel" data-id="a2" style="left:590px;top:60px"><span class="pd">8</span><span class="pk"></span></div><div class="cv zel" data-id="b0" style="left:250px;top:210px"><span class="pd">2</span><span class="pk"></span></div><div class="cv zel" data-id="b1" style="left:420px;top:210px"><span class="pd">3</span><span class="pk"></span></div><div class="cv zel" data-id="b2" style="left:590px;top:210px"><span class="pd">9</span><span class="pk nul"></span></div><div class="vr n" data-id="vr" style="left:20px;top:60px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="mk  gore" data-id="ma" style="left:708px;top:12px;width:140px">a = nullptr</div><div class="mk " data-id="mb" style="left:708px;top:268px;width:140px">b = nullptr</div><div class="lb " style="left:0px;top:308px">lista a: gore, lista b: dole; zeleno = već u rezultatu</div><svg class="ar" width="1150" height="340" viewBox="0 0 1150 340"><path d="M46.0,86.0 L250.0,86.0" class="a nv"/><circle cx="46.0" cy="86.0" r="5" class="a nv"/><path d="M337.0,86.0 L304.0,210.0" class="a nv"/><circle cx="337.0" cy="86.0" r="5" class="a nv"/><path d="M337.0,236.0 L420.0,236.0" class="a nv"/><circle cx="337.0" cy="236.0" r="5" class="a nv"/><path d="M507.0,236.0 L474.0,112.0" class="a nv"/><circle cx="507.0" cy="236.0" r="5" class="a nv"/><path d="M507.0,86.0 L590.0,86.0" class="a nv"/><circle cx="507.0" cy="86.0" r="5" class="a nv"/><path d="M677.0,86.0 L644.0,210.0" class="a nv"/><circle cx="677.0" cy="86.0" r="5" class="a nv"/></svg></div>
+
+Ostatak liste `b` (čvor `9`) se nadovezuje odjednom: `8 → 9`.
+
+---
+
+<!-- [111] ucesljaj: petlja -->
+<!-- .slide: class="mali" -->
+## `ucesljaj`: petlja
+
+```cpp [4-6|9-16|18-22]
+template <typename T>
+void Lista<T>::ucesljaj(Lista&amp; druga)
+{
+    Cvor<T>* a = pocetak_;
+    Cvor<T>* b = druga.pocetak_;
+    Cvor<T>* poslednji = nullptr;
+
+    while (a != nullptr &amp;&amp; b != nullptr) {
+        Cvor<T>* manji;
+        if (a->podatak <= b->podatak) {
+            manji = a;
+            a = a->sledeci;
+        } else {
+            manji = b;
+            b = b->sledeci;
+        }
+
+        if (poslednji == nullptr)
+            pocetak_ = manji;
+        else
+            poslednji->sledeci = manji;
+        poslednji = manji;
+    }
+```
+
+---
+
+<!-- [112] ucesljaj: ostatak -->
+<!-- .slide: class="mali" -->
+## `ucesljaj`: ostatak i druga lista
+
+```cpp [2-5|7-9]
+    Cvor<T>* ostatak = (a != nullptr) ? a : b;
+    if (poslednji == nullptr)
+        pocetak_ = ostatak;
+    else
+        poslednji->sledeci = ostatak;
+
+    velicina_ += druga.velicina_;
+    druga.pocetak_ = nullptr;
+    druga.velicina_ = 0;
+}
+```
+
+- Prvi čvor rezultata nema prethodnika — menja se `pocetak_`. Isti poseban slučaj kao kod `obrisi`.
+- Posle poziva `druga` je prazna: svaki čvor sme da pripada **samo jednoj** listi, inače bi ga oba destruktora oslobodila.
+
+---
+
+<!-- [113] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+```cpp
+// a: 1 5 8        b: 2 3 9      (obe sortirane)
+a.ucesljaj(b);
+std::cout << a.velicina() << ' ' << b.velicina();
+```
+
+<ul class="opcije">
+<li><b>A</b><code>6 3</code></li>
+<li><b>B</b><code>3 3</code></li>
+<li><b>C</b><code>6 0</code></li>
+<li><b>D</b><code>9 0</code></li>
+</ul>
+
+---
+
+<!-- [114] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">C</span> — `6 0`
+
+- Svih šest čvorova je sada u listi `a`, u redosledu `1 2 3 5 8 9`.
+- Lista `b` je prazna: njeni čvorovi su prešli u `a`.
+
+Složenost: **$O(n + m)$**, uz nula alokacija. Kod nizova bi isto spajanje tražilo novi niz.
+
+---
+
+<!-- [115] Za razmišljanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Za razmišljanje</span>
+
+Učešljavanje dve liste je $O(n + m)$.
+
+Kako bi se pomoću njega **sortirala** neuređena lista u $O(n \log n)$?
+
+---
+
+<!-- [116] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+Podeli listu na dve polovine, svaku sortiraj istim postupkom, pa ih **učešljaj** — sortiranje objedinjavanjem (eng. *merge sort*).
+
+- Dubina rekurzije je $\log n$, a na svakom nivou učešljavanja radimo ukupno $O(n)$.
+- Za razliku od niza, nema pomoćnog niza: čvorovi se samo prevezuju.
+
+Implementaciju radimo na vežbama.
+
+---
+
+<!-- [117] Jednostruka lista: pregled -->
+## Jednostruka lista: pregled operacija
+
+| operacija | složenost |
+| --- | ---: |
+| umetanje i brisanje na početku | <span class="fragment">$O(1)$</span> |
+| umetanje i brisanje iza poznatog čvora | <span class="fragment">$O(1)$</span> |
+| umetanje **ispred** čvora (trik) | <span class="fragment">$O(1)$</span> |
+| pretraga, brisanje po vrednosti | <span class="fragment">$O(n)$</span> |
+| dodavanje iza poslednjeg | <span class="fragment">$O(n)$</span> |
+| učešljavanje | <span class="fragment">$O(n + m)$</span> |
+| $i$-ti element | <span class="fragment">ne postoji — $O(n)$</span> |
+
+---
+
+<!-- [118] Blok 3 — ukratko -->
+## Blok 3 — ukratko
+
+- Lista nema `l[i]`: pretraga je obilazak, $O(n)$; sortiranost ne pomaže binarnoj pretrazi.
+- Za brisanje po vrednosti stojimo na **prethodniku** (gledamo sledbenika).
+- Sortirana lista: umetanje $O(n)$, ceo niz umetanja $O(n^2)$.
+- **Učešljavanje** $O(n + m)$: čvorovi se samo prevezuju — bez kopiranja i alokacije.
+- Poseban slučaj „prvi čvor" prati nas kroz sve operacije.
+
+<p class="sitno">U knjizi: odeljci „Pretraga" i „Sortirana lista i učešljavanje".</p>
+
+---
+
+<!-- [119] Plan -->
+## Plan
+
+<ol class="mapa">
+<li class="gotovo">1. Čvor, lista, obilazak</li>
+<li class="gotovo">2. Umetanje i brisanje</li>
+<li class="gotovo">3. Pretraga, sortirana lista, učešljavanje</li>
+<li class="sad">4. Lista i niz u memoriji, kružna lista, ciklusi</li>
+<li>5. Dvostruka lista, STL, izbor strukture</li>
+</ol>
+
+---
+
+<!-- [120] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+```cpp
+std::vector<int> v(1000000);     // niz: oko 4 MB
+```
+
+Isti milion `int`-ova čuvamo u listi. Koliko memorije zauzimaju **čvorovi** liste?
+
+<ul class="opcije">
+<li><b>A</b>oko 4 MB — isti podaci</li>
+<li><b>B</b>oko 12 MB — 4 B podatak i 8 B pokazivač</li>
+<li><b>C</b>oko 16 MB</li>
+<li><b>D</b>oko 32 MB</li>
+</ul>
+
+---
+
+<!-- [121] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">C</span> — **16 MB**: `sizeof(Cvor<int>)` je 16 bajtova (videli smo na prvom bloku).
+
+<svg viewBox="0 0 900 170" class="kop" role="img" aria-label="Cvor Cvor<int> zauzima 16 bajtova: 4 bajta podatak, 4 bajta praznine, 8 bajtova pokazivac"><rect x="50" y="40" width="200" height="50" class="cel"/><rect x="250" y="40" width="200" height="50" class="celr"/><rect x="450" y="40" width="400" height="50" class="cel"/><text x="75" y="112" class="sr adr">0</text><text x="125" y="112" class="sr adr">1</text><text x="175" y="112" class="sr adr">2</text><text x="225" y="112" class="sr adr">3</text><text x="275" y="112" class="sr adr">4</text><text x="325" y="112" class="sr adr">5</text><text x="375" y="112" class="sr adr">6</text><text x="425" y="112" class="sr adr">7</text><text x="475" y="112" class="sr adr">8</text><text x="525" y="112" class="sr adr">9</text><text x="575" y="112" class="sr adr">10</text><text x="625" y="112" class="sr adr">11</text><text x="675" y="112" class="sr adr">12</text><text x="725" y="112" class="sr adr">13</text><text x="775" y="112" class="sr adr">14</text><text x="825" y="112" class="sr adr">15</text><text x="150" y="72" class="sr">podatak (int)</text><text x="350" y="72" class="sr" style="fill:#7a828b">praznina</text><text x="650" y="72" class="sr">sledeci (pokazivač)</text><text x="450" y="150" class="sr naslov">4 B + 4 B + 8 B = 16 B</text></svg>
+
+Pokazivač od 8 bajtova mora da počne na adresi deljivoj sa 8. Prevodilac zato iza `int`-a ostavlja 4 prazna bajta — **poravnanje** (eng. *alignment*).
+
+---
+
+<!-- [122] Cena čvora -->
+## Cena jednog čvora
+
+- `Cvor<int>`, `Cvor<char>`, `Cvor<double>`: svi po **16 B** — pokazivač diktira veličinu.
+- Za male elemente pokazivači zauzimaju više memorije od samih podataka.
+- U našem pokretanju razmak između susednih čvorova bio je **32 B**: alokator uz svaki blok čuva i svoje podatke.
+- Svaka alokacija ima i vremensku cenu: mnogo malih `new` usporava program.
+
+<p class="sitno">Dvostruka lista, sledeći blok: čvor sa <code>int</code> zauzima 24 B.</p>
+
+---
+
+<!-- [123] Poređenje po operacijama -->
+## Niz ili lista: složenost
+
+| operacija | dinamički niz | jednostruka lista |
+| --- | --- | --- |
+| pristup $i$-tom elementu | $O(1)$ | $O(n)$ |
+| pretraga | $O(n)$ | $O(n)$ |
+| umetanje i brisanje na početku | $O(n)$ | $O(1)$ |
+| umetanje i brisanje iza poznate pozicije | $O(n)$ | $O(1)$ |
+| dodavanje na kraj | amortizovano $O(1)$ | $O(1)$ uz pokazivač na poslednji |
+| dodatna memorija | neiskorišćen kapacitet | pokazivač po čvoru |
+
+---
+
+<!-- [124] Niz i lista u memoriji -->
+## Isti elementi u memoriji
+
+<div class="lst" data-id="L" style="width:1150px;height:270px"><div class="lb b" style="left:0px;top:0px">niz: uzastopne adrese</div><div class="cv" style="left:20px;top:34px;width:110px;margin-left:0"><span class="pd">10</span><span class="ad">1000</span></div><div class="cv" style="left:130px;top:34px;width:110px;margin-left:0"><span class="pd">20</span><span class="ad">1004</span></div><div class="cv" style="left:240px;top:34px;width:110px;margin-left:0"><span class="pd">30</span><span class="ad">1008</span></div><div class="cv" style="left:350px;top:34px;width:110px;margin-left:0"><span class="pd">40</span><span class="ad">1012</span></div><div class="cv" style="left:460px;top:34px;width:110px;margin-left:0"><span class="pd">50</span><span class="ad">1016</span></div><div class="lb b" style="left:0px;top:130px">lista: čvorovi rasuti, redosled određuju pokazivači</div><div class="cv " data-id="a" style="left:40px;top:170px"><span class="pd">10</span><span class="pk"></span><span class="ad">5040</span></div><div class="cv " data-id="b" style="left:700px;top:190px"><span class="pd">20</span><span class="pk"></span><span class="ad">2208</span></div><div class="cv " data-id="c" style="left:300px;top:214px"><span class="pd">30</span><span class="pk"></span><span class="ad">9120</span></div><div class="cv " data-id="d" style="left:520px;top:160px"><span class="pd">40</span><span class="pk nul"></span><span class="ad">3800</span></div><svg class="ar" width="1150" height="270" viewBox="0 0 1150 270"><path d="M127.0,196.0 C300.0,130.0 640.0,130.0 754.0,190.0" class="a "/><circle cx="127.0" cy="196.0" r="5" class="a "/><path d="M787.0,216.0 C790.0,262.0 500.0,262.0 408.0,240.0" class="a "/><circle cx="787.0" cy="216.0" r="5" class="a "/><path d="M387.0,240.0 L520.0,186.0" class="a "/><circle cx="387.0" cy="240.0" r="5" class="a "/></svg></div>
+
+Obilazak niza i obilazak liste su oba $O(n)$. Da li su jednako brzi?
+
+---
+
+<!-- [125] Keš memorija -->
+## Keš memorija (eng. *cache*)
+
+<svg viewBox="0 0 900 190" class="kop" role="img" aria-label="Procesor, kes, radna memorija"><rect x="20" y="50" width="200" height="90" rx="8" class="obj"/><text x="120" y="102" class="sr naslov">procesor</text><rect x="320" y="50" width="200" height="90" rx="8" class="zel"/><text x="420" y="92" class="sr naslov">keš</text><text x="420" y="118" class="sr tanko">malo i brzo</text><rect x="620" y="50" width="260" height="90" rx="8" class="sivo"/><text x="750" y="92" class="sr naslov">radna memorija</text><text x="750" y="118" class="sr tanko">mnogo i sporo</text><path d="M222,95 L316,95" class="lin"/><polygon points="318,95 304,89 304,101" class="glava"/><path d="M522,95 L616,95" class="lin lose"/><polygon points="618,95 604,89 604,101" class="glava lose"/><text x="270" y="40" class="sr tanko">brzo</text><text x="570" y="40" class="sr tanko" style="fill:#c0392b">promašaj: i do ~100× duže</text></svg>
+
+- Procesor ima malu i veoma brzu memoriju u kojoj čuva kopije nedavno korišćenih podataka.
+- Podatak koji nije u kešu mora da se dovuče iz radne memorije: **promašaj keša** (eng. *cache miss*).
+
+---
+
+<!-- [126] Keš linija: niz -->
+## Niz: jedan promašaj, petnaest pogodaka
+
+<div class="kes"><span class="m">0</span><span class="h">1</span><span class="h">2</span><span class="h">3</span><span class="h">4</span><span class="h">5</span><span class="h">6</span><span class="h">7</span><span class="h">8</span><span class="h">9</span><span class="h">10</span><span class="h">11</span><span class="h">12</span><span class="h">13</span><span class="h">14</span><span class="h">15</span></div><div class="kes"><span class="m">16</span><span class="h">17</span><span class="h">18</span><span class="h">19</span><span class="h">20</span><span class="h">21</span><span class="h">22</span><span class="h">23</span><span class="h">24</span><span class="h">25</span><span class="h">26</span><span class="h">27</span><span class="h">28</span><span class="h">29</span><span class="h">30</span><span class="h">31</span></div>
+
+- U keš se ne prenosi bajt po bajt, nego **blok** od 64 bajta: šesnaest `int`-ova.
+- Procesor uz to primeti da čitamo redom i dovlači sledeće blokove unapred.
+
+<p class="sitno">Crveno: promašaj, zeleno: pogodak. Svaki red je jedan blok od 64 B.</p>
+
+---
+
+<!-- [127] Keš linija: lista -->
+## Lista: čvorovi su rasuti
+
+<div class="kes"><span class="m">0</span><span class="m">1</span><span class="m">2</span><span class="m">3</span><span class="m">4</span><span class="m">5</span><span class="m">6</span><span class="m">7</span><span class="m">8</span><span class="m">9</span><span class="m">10</span><span class="m">11</span><span class="m">12</span><span class="m">13</span><span class="m">14</span><span class="m">15</span></div><div class="kes"><span class="m">16</span><span class="m">17</span><span class="m">18</span><span class="m">19</span><span class="m">20</span><span class="m">21</span><span class="m">22</span><span class="m">23</span><span class="m">24</span><span class="m">25</span><span class="m">26</span><span class="m">27</span><span class="m">28</span><span class="m">29</span><span class="m">30</span><span class="m">31</span></div>
+
+- Svaki prelazak na sledeći čvor može biti promašaj.
+- Procesor ne može da dovlači unapred: adresu sledećeg čvora saznaje tek kad pročita tekući.
+
+<div class="okvir"><b>Keš lokalnost</b> (eng. <i>cache locality</i>): uzastopni pristupi bliskim adresama. Niz je ima, lista nema.</div>
+
+---
+
+<!-- [128] Pitanje — pokrećemo -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje — pokrećemo</span>
+
+Obilazimo **4 000 000** elemenata i sabiramo ih: jednom u `std::vector<int>`, jednom u listi čiji su čvorovi napravljeni jedan za drugim i povezani redom.
+
+Koliko je obilazak liste sporiji od obilaska niza?
+
+<ul class="opcije">
+<li><b>A</b>isto — oba su $O(n)$</li>
+<li><b>B</b>oko 1,5 put</li>
+<li><b>C</b>nekoliko puta (5–10)</li>
+<li><b>D</b>oko 1000 puta</li>
+</ul>
+
+---
+
+<!-- [129] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">C</span> — nekoliko puta, iako je broj koraka isti.
+
+Isto $O(n)$, a ne isto vreme: složenost kaže **kako cena raste**, ne koliko košta jedan korak.
+
+Pokrećemo i merimo na našem računaru.
+
+---
+
+<!-- [130] Pokrećemo: primer_04_3 -->
+<span class="oznaka p">Pokrećemo</span>
+
+## `primer_04_3.cpp`
+
+```cpp
+povezi(cvorovi);                  // cvorovi redom, kako su napravljeni
+std::cout << "lista, cvorovi redom: " << izmeri(cvorovi[0]) << " ms\n";
+```
+
+Prevodimo sa optimizacijom (`-O2`), jer bez nje merenje ne govori mnogo.
+
+---
+
+<!-- [131] Rezultat primer_04_3 -->
+<div class="izlaz">
+
+```text
+std::vector:          2.53701 ms
+lista, cvorovi redom: 17.0123 ms
+```
+
+</div>
+
+Lista je oko **7 puta** sporija. Čvorovi su ovde u memoriji **baš onim redom kojim ih obilazimo** — to je najbolji slučaj za listu.
+
+Šta ako se redosled u memoriji razlikuje od redosleda u listi?
+
+---
+
+<!-- [132] Dopisujemo: mešamo čvorove -->
+<span class="oznaka p">Dopisujemo</span>
+
+## Ista lista, drugačiji redosled u memoriji
+
+```cpp
+std::mt19937 gen(1);
+std::shuffle(cvorovi.begin(), cvorovi.end(), gen);
+povezi(cvorovi);
+std::cout << "lista, pomesani:      " << izmeri(cvorovi[0]) << " ms\n";
+```
+
+Isti čvorovi, isti broj koraka — povezani su drugim redom.
+
+---
+
+<!-- [133] Rezultat: pomešani čvorovi -->
+<div class="izlaz">
+
+```text
+std::vector:          2.53701 ms
+lista, cvorovi redom: 17.0123 ms
+lista, pomesani:      750.522 ms
+```
+
+</div>
+
+- Oko **40 puta** sporije od iste liste sa čvorovima redom, i preko **200 puta** sporije od niza.
+- Posle mnogo umetanja i brisanja čvorovi se rasporede upravo ovako.
+
+<p class="sitno">Brojevi su sa jednog pokretanja; kod vas će se razlikovati, odnos ne.</p>
+
+---
+
+<!-- [134] Za razmišljanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Za razmišljanje</span>
+
+Kolekcija ima **100** elemenata. Često se umeće u sredinu, a cela se retko obilazi.
+
+Niz pomera u proseku 50 elemenata, a lista ima $O(1)$ umetanje — ali tek kad je mesto poznato. Koja struktura je u praksi verovatno brža?
+
+---
+
+<!-- [135] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+Često **niz**. Umetanje u sredinu niza pomera elemente **redom, kroz susedne adrese**, što procesor radi veoma brzo.
+
+Lista je $O(1)$ tek kad je mesto poznato, a do mesta se stiže obilaskom, u kome je svaki korak spor.
+
+<div class="okvir">Složenost govori kako cena <b>raste</b> sa brojem elemenata, a ne koliko košta jedan korak. Za male i srednje kolekcije: <b>izmeri</b>.</div>
+
+---
+
+<!-- [136] Kružna lista: motivacija -->
+## Kružna lista (eng. *circular list*)
+
+Neke podatke prirodno obilazimo **u krug**: posle poslednjeg ponovo dolazi prvi.
+
+- igrači u igri na poteze se smenjuju,
+- operativni sistem redom dodeljuje procesor programima koji čekaju.
+
+Čvorovi su isti kao kod jednostruke liste. Razlikuje se **jedan pokazivač**: poslednji čvor pokazuje na prvi.
+
+---
+
+<!-- [137] Kružna lista: slika -->
+## Kružna lista: slika
+
+<div class="rho2"><div><div class="lst" data-id="L" style="width:470px;height:350px"><div class="cv o " data-id="r0" style="left:197px;top:22px">1</div><div class="cv o " data-id="r1" style="left:315px;top:108px">2</div><div class="cv o " data-id="r2" style="left:270px;top:248px">3</div><div class="cv o " data-id="r3" style="left:123px;top:248px">4</div><div class="cv o " data-id="r4" style="left:78px;top:108px">5</div><div class="mk  gore" data-id="mt" style="left:170px;top:-30px;width:100px">tekuci</div><svg class="ar" width="470" height="350" viewBox="0 0 470 350"><path d="M239.4,59.1 L317.0,115.7" class="a "/><path d="M330.7,153.8 L301.0,246.2" class="a "/><path d="M269.0,271.0 L172.0,271.0" class="a "/><path d="M138.7,248.2 L109.0,155.8" class="a "/><path d="M120.5,116.9 L198.9,60.2" class="a "/></svg></div></div><div>
+
+Nema istaknutog početka ni kraja.
+
+Od svakog čvora može da se stigne do svakog drugog, pa je dovoljan pokazivač na **bilo koji** čvor.
+
+</div></div>
+
+---
+
+<!-- [138] Obilazak kružne liste -->
+## Obilazak: ovde petlja `while` ne radi
+
+Nijedan pokazivač nije `nullptr`. Stajemo kad se **vratimo** u čvor iz kog smo krenuli.
+
+```cpp
+Cvor<T>* p = tekuci;
+do {
+    std::cout << p->podatak << ' ';
+    p = p->sledeci;
+} while (p != tekuci);
+```
+
+`p` je na početku jednako `tekuci`, pa bi `while (p != tekuci)` stao pre prvog koraka. Zato `do`-`while`. (Kod pretpostavlja da lista nije prazna.)
+
+---
+
+<!-- [139] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+Kružna lista `1 → 2 → 3 → 1`, `tekuci` je čvor `1`.
+
+```cpp
+Cvor<int>* p = tekuci;
+while (p != tekuci) {                       // petlja A
+    std::cout << p->podatak << ' ';
+    p = p->sledeci;
+}
+p = tekuci;
+do {                                        // petlja B
+    std::cout << p->podatak << ' ';
+    p = p->sledeci;
+} while (p != tekuci);
+```
+
+Šta ispisuju petlje A i B?
+
+<ul class="opcije">
+<li><b>A</b>A: <code>1 2 3</code>, B: <code>1 2 3</code></li>
+<li><b>B</b>A: ništa, B: <code>1 2 3</code></li>
+<li><b>C</b>A: <code>1 2 3</code>, B: ništa</li>
+<li><b>D</b>A: beskonačno, B: <code>1 2 3</code></li>
+</ul>
+
+---
+
+<!-- [140] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">B — A ne ispisuje ništa, B ispisuje <code>1 2 3</code></span>
+
+```text
+while:    []
+do-while: [1 2 3 ]
+```
+
+Petlja `while` proverava uslov **pre** prvog koraka, a on je odmah neispunjen. `do`-`while` prvo radi korak, pa proverava.
+
+---
+
+<!-- [141] Plesači -->
+## Primer: plesači u krugu
+
+$n$ plesača stoji u krugu, **svaki $m$-ti izlazi**, brojanje se nastavlja od sledećeg — dok ne ostane jedan.
+
+- Brojanje je **pomeranje pokazivača**.
+- Izlazak plesača je brisanje čvora u $O(1)$.
+- Za brisanje nam treba pokazivač na **prethodnika** — brojimo do $m - 1$, pa brišemo sledećeg.
+
+Realizacija: na vežbama.
+
+---
+
+<!-- [142] Ciklus greškom -->
+## Krug može da nastane i greškom
+
+<div class="lst" data-id="L" style="width:700px;height:330px"><div class="cv o " data-id="q0" style="left:47px;top:152px">0</div><div class="cv o " data-id="q1" style="left:167px;top:152px">1</div><div class="cv o " data-id="q2" style="left:287px;top:152px">2</div><div class="cv o " data-id="q3" style="left:427px;top:152px">3</div><div class="cv o " data-id="q4" style="left:503px;top:47px">4</div><div class="cv o " data-id="q5" style="left:625px;top:87px">5</div><div class="cv o " data-id="q6" style="left:625px;top:216px">6</div><div class="cv o " data-id="q7" style="left:503px;top:256px">7</div><svg class="ar" width="700" height="330" viewBox="0 0 700 330"><path d="M94.0,175.0 L164.0,175.0" class="a "/><path d="M214.0,175.0 L284.0,175.0" class="a "/><path d="M334.0,175.0 L424.0,175.0" class="a "/><path d="M464.1,155.6 L510.8,91.1" class="a "/><path d="M548.8,77.5 L623.3,101.9" class="a "/><path d="M648.0,134.0 L648.0,213.0" class="a "/><path d="M625.2,246.5 L550.7,270.9" class="a "/><path d="M511.8,259.6 L465.3,196.0" class="a "/></svg></div>
+
+Do prvog čvora ciklusa vodi **$a = 3$** koraka, a ciklus ima **$b = 5$** čvorova.
+
+Dovoljna je jedna pogrešna dodela da `sledeci` pokaže na raniji čvor. Invarijanta više ne važi, a **obilazak se nikada ne završava**.
+
+---
+
+<!-- [143] Kako otkriti ciklus -->
+## Kako proveriti da li lista ima ciklus?
+
+1. Pamtimo adrese svih posećenih čvorova (npr. u skupu). Dodatna memorija: $O(n)$.
+2. **Flojdov algoritam** (eng. *Floyd's cycle detection*): dva pokazivača, memorija $O(1)$.
+
+<div class="okvir">Dva trkača na stazi. <b>Spori</b> pravi korak od jednog čvora, <b>brzi</b> od dva. Ako je staza ravna, brzi stiže do kraja. Ako je kružna, brzi sustiže sporog.</div>
+
+Posle susreta: spori se vraća na početak, pa oba idu po **jedan** čvor — sretnu se u prvom čvoru ciklusa.
+
+---
+
+<!-- [144] Flojdov algoritam: prva faza -->
+<!-- .slide: data-auto-animate -->
+## Prva faza: traženje susreta
+
+<div class="rho2"><div><div class="lst" data-id="L" style="width:700px;height:330px"><div class="cv o " data-id="q0" style="left:47px;top:152px">0</div><div class="cv o " data-id="q1" style="left:167px;top:152px">1</div><div class="cv o " data-id="q2" style="left:287px;top:152px">2</div><div class="cv o " data-id="q3" style="left:427px;top:152px">3</div><div class="cv o " data-id="q4" style="left:503px;top:47px">4</div><div class="cv o " data-id="q5" style="left:625px;top:87px">5</div><div class="cv o " data-id="q6" style="left:625px;top:216px">6</div><div class="cv o " data-id="q7" style="left:503px;top:256px">7</div><div class="mk " data-id="mS" style="left:30px;top:204px;width:80px">S</div><div class="mk n gore" data-id="mB" style="left:30px;top:104px;width:80px">B</div><svg class="ar" width="700" height="330" viewBox="0 0 700 330"><path d="M94.0,175.0 L164.0,175.0" class="a "/><path d="M214.0,175.0 L284.0,175.0" class="a "/><path d="M334.0,175.0 L424.0,175.0" class="a "/><path d="M464.1,155.6 L510.8,91.1" class="a "/><path d="M548.8,77.5 L623.3,101.9" class="a "/><path d="M648.0,134.0 L648.0,213.0" class="a "/><path d="M625.2,246.5 L550.7,270.9" class="a "/><path d="M511.8,259.6 L465.3,196.0" class="a "/></svg></div></div><div><div class="tab-mali"><table><tr><th>t</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>spori</td><td>0</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>brzi</td><td>0</td><td></td><td></td><td></td><td></td><td></td></tr></table></div></div></div>
+
+Početak: oba su u čvoru 0.
+
+---
+
+<!-- [145] Flojdov algoritam: prva faza -->
+<!-- .slide: data-auto-animate -->
+## Prva faza: traženje susreta
+
+<div class="rho2"><div><div class="lst" data-id="L" style="width:700px;height:330px"><div class="cv o " data-id="q0" style="left:47px;top:152px">0</div><div class="cv o " data-id="q1" style="left:167px;top:152px">1</div><div class="cv o " data-id="q2" style="left:287px;top:152px">2</div><div class="cv o " data-id="q3" style="left:427px;top:152px">3</div><div class="cv o " data-id="q4" style="left:503px;top:47px">4</div><div class="cv o " data-id="q5" style="left:625px;top:87px">5</div><div class="cv o " data-id="q6" style="left:625px;top:216px">6</div><div class="cv o " data-id="q7" style="left:503px;top:256px">7</div><div class="mk " data-id="mS" style="left:150px;top:204px;width:80px">S</div><div class="mk n gore" data-id="mB" style="left:270px;top:104px;width:80px">B</div><svg class="ar" width="700" height="330" viewBox="0 0 700 330"><path d="M94.0,175.0 L164.0,175.0" class="a "/><path d="M214.0,175.0 L284.0,175.0" class="a "/><path d="M334.0,175.0 L424.0,175.0" class="a "/><path d="M464.1,155.6 L510.8,91.1" class="a "/><path d="M548.8,77.5 L623.3,101.9" class="a "/><path d="M648.0,134.0 L648.0,213.0" class="a "/><path d="M625.2,246.5 L550.7,270.9" class="a "/><path d="M511.8,259.6 L465.3,196.0" class="a "/></svg></div></div><div><div class="tab-mali"><table><tr><th>t</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>spori</td><td>0</td><td>1</td><td></td><td></td><td></td><td></td></tr><tr><td>brzi</td><td>0</td><td>2</td><td></td><td></td><td></td><td></td></tr></table></div></div></div>
+
+`t = 1`: spori u čvoru 1, brzi u čvoru 2.
+
+---
+
+<!-- [146] Flojdov algoritam: prva faza -->
+<!-- .slide: data-auto-animate -->
+## Prva faza: traženje susreta
+
+<div class="rho2"><div><div class="lst" data-id="L" style="width:700px;height:330px"><div class="cv o " data-id="q0" style="left:47px;top:152px">0</div><div class="cv o " data-id="q1" style="left:167px;top:152px">1</div><div class="cv o " data-id="q2" style="left:287px;top:152px">2</div><div class="cv o " data-id="q3" style="left:427px;top:152px">3</div><div class="cv o " data-id="q4" style="left:503px;top:47px">4</div><div class="cv o " data-id="q5" style="left:625px;top:87px">5</div><div class="cv o " data-id="q6" style="left:625px;top:216px">6</div><div class="cv o " data-id="q7" style="left:503px;top:256px">7</div><div class="mk " data-id="mS" style="left:270px;top:204px;width:80px">S</div><div class="mk n gore" data-id="mB" style="left:486px;top:-1px;width:80px">B</div><svg class="ar" width="700" height="330" viewBox="0 0 700 330"><path d="M94.0,175.0 L164.0,175.0" class="a "/><path d="M214.0,175.0 L284.0,175.0" class="a "/><path d="M334.0,175.0 L424.0,175.0" class="a "/><path d="M464.1,155.6 L510.8,91.1" class="a "/><path d="M548.8,77.5 L623.3,101.9" class="a "/><path d="M648.0,134.0 L648.0,213.0" class="a "/><path d="M625.2,246.5 L550.7,270.9" class="a "/><path d="M511.8,259.6 L465.3,196.0" class="a "/></svg></div></div><div><div class="tab-mali"><table><tr><th>t</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>spori</td><td>0</td><td>1</td><td>2</td><td></td><td></td><td></td></tr><tr><td>brzi</td><td>0</td><td>2</td><td>4</td><td></td><td></td><td></td></tr></table></div></div></div>
+
+`t = 2`: spori u čvoru 2, brzi u čvoru 4 — već je **u** ciklusu.
+
+---
+
+<!-- [147] Flojdov algoritam: prva faza -->
+<!-- .slide: data-auto-animate -->
+## Prva faza: traženje susreta
+
+<div class="rho2"><div><div class="lst" data-id="L" style="width:700px;height:330px"><div class="cv o " data-id="q0" style="left:47px;top:152px">0</div><div class="cv o " data-id="q1" style="left:167px;top:152px">1</div><div class="cv o " data-id="q2" style="left:287px;top:152px">2</div><div class="cv o " data-id="q3" style="left:427px;top:152px">3</div><div class="cv o " data-id="q4" style="left:503px;top:47px">4</div><div class="cv o " data-id="q5" style="left:625px;top:87px">5</div><div class="cv o " data-id="q6" style="left:625px;top:216px">6</div><div class="cv o " data-id="q7" style="left:503px;top:256px">7</div><div class="mk " data-id="mS" style="left:410px;top:204px;width:80px">S</div><div class="mk n gore" data-id="mB" style="left:644px;top:168px;width:80px">B</div><svg class="ar" width="700" height="330" viewBox="0 0 700 330"><path d="M94.0,175.0 L164.0,175.0" class="a "/><path d="M214.0,175.0 L284.0,175.0" class="a "/><path d="M334.0,175.0 L424.0,175.0" class="a "/><path d="M464.1,155.6 L510.8,91.1" class="a "/><path d="M548.8,77.5 L623.3,101.9" class="a "/><path d="M648.0,134.0 L648.0,213.0" class="a "/><path d="M625.2,246.5 L550.7,270.9" class="a "/><path d="M511.8,259.6 L465.3,196.0" class="a "/></svg></div></div><div><div class="tab-mali"><table><tr><th>t</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>spori</td><td>0</td><td>1</td><td>2</td><td>3</td><td></td><td></td></tr><tr><td>brzi</td><td>0</td><td>2</td><td>4</td><td>6</td><td></td><td></td></tr></table></div></div></div>
+
+`t = 3`: spori ulazi u ciklus (čvor 3), brzi je u čvoru 6.
+
+---
+
+<!-- [148] Flojdov algoritam: prva faza -->
+<!-- .slide: data-auto-animate -->
+## Prva faza: traženje susreta
+
+<div class="rho2"><div><div class="lst" data-id="L" style="width:700px;height:330px"><div class="cv o " data-id="q0" style="left:47px;top:152px">0</div><div class="cv o " data-id="q1" style="left:167px;top:152px">1</div><div class="cv o " data-id="q2" style="left:287px;top:152px">2</div><div class="cv o " data-id="q3" style="left:427px;top:152px">3</div><div class="cv o " data-id="q4" style="left:503px;top:47px">4</div><div class="cv o " data-id="q5" style="left:625px;top:87px">5</div><div class="cv o " data-id="q6" style="left:625px;top:216px">6</div><div class="cv o " data-id="q7" style="left:503px;top:256px">7</div><div class="mk " data-id="mS" style="left:486px;top:99px;width:80px">S</div><div class="mk n gore" data-id="mB" style="left:410px;top:104px;width:80px">B</div><svg class="ar" width="700" height="330" viewBox="0 0 700 330"><path d="M94.0,175.0 L164.0,175.0" class="a "/><path d="M214.0,175.0 L284.0,175.0" class="a "/><path d="M334.0,175.0 L424.0,175.0" class="a "/><path d="M464.1,155.6 L510.8,91.1" class="a "/><path d="M548.8,77.5 L623.3,101.9" class="a "/><path d="M648.0,134.0 L648.0,213.0" class="a "/><path d="M625.2,246.5 L550.7,270.9" class="a "/><path d="M511.8,259.6 L465.3,196.0" class="a "/></svg></div></div><div><div class="tab-mali"><table><tr><th>t</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>spori</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td></td></tr><tr><td>brzi</td><td>0</td><td>2</td><td>4</td><td>6</td><td>3</td><td></td></tr></table></div></div></div>
+
+`t = 4`: spori u čvoru 4, brzi je napravio krug i vratio se u čvor 3.
+
+---
+
+<!-- [149] Flojdov algoritam: prva faza -->
+<!-- .slide: data-auto-animate -->
+## Prva faza: traženje susreta
+
+<div class="rho2"><div><div class="lst" data-id="L" style="width:700px;height:330px"><div class="cv o " data-id="q0" style="left:47px;top:152px">0</div><div class="cv o " data-id="q1" style="left:167px;top:152px">1</div><div class="cv o " data-id="q2" style="left:287px;top:152px">2</div><div class="cv o " data-id="q3" style="left:427px;top:152px">3</div><div class="cv o " data-id="q4" style="left:503px;top:47px">4</div><div class="cv o " data-id="q5" style="left:625px;top:87px">5</div><div class="cv o " data-id="q6" style="left:625px;top:216px">6</div><div class="cv o " data-id="q7" style="left:503px;top:256px">7</div><div class="mk " data-id="mS" style="left:644px;top:139px;width:80px">S</div><div class="mk n gore" data-id="mB" style="left:644px;top:39px;width:80px">B</div><svg class="ar" width="700" height="330" viewBox="0 0 700 330"><path d="M94.0,175.0 L164.0,175.0" class="a "/><path d="M214.0,175.0 L284.0,175.0" class="a "/><path d="M334.0,175.0 L424.0,175.0" class="a "/><path d="M464.1,155.6 L510.8,91.1" class="a "/><path d="M548.8,77.5 L623.3,101.9" class="a "/><path d="M648.0,134.0 L648.0,213.0" class="a "/><path d="M625.2,246.5 L550.7,270.9" class="a "/><path d="M511.8,259.6 L465.3,196.0" class="a "/></svg></div></div><div><div class="tab-mali"><table><tr><th>t</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>spori</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><td>brzi</td><td>0</td><td>2</td><td>4</td><td>6</td><td>3</td><td>5</td></tr></table></div></div></div>
+
+`t = 5`: **susret** u čvoru 5.
+
+---
+
+<!-- [150] Flojdov algoritam: druga faza -->
+<!-- .slide: data-auto-animate -->
+## Druga faza: prvi čvor ciklusa
+
+<div class="rho2"><div><div class="lst" data-id="L" style="width:700px;height:330px"><div class="cv o " data-id="q0" style="left:47px;top:152px">0</div><div class="cv o " data-id="q1" style="left:167px;top:152px">1</div><div class="cv o " data-id="q2" style="left:287px;top:152px">2</div><div class="cv o " data-id="q3" style="left:427px;top:152px">3</div><div class="cv o " data-id="q4" style="left:503px;top:47px">4</div><div class="cv o " data-id="q5" style="left:625px;top:87px">5</div><div class="cv o " data-id="q6" style="left:625px;top:216px">6</div><div class="cv o " data-id="q7" style="left:503px;top:256px">7</div><div class="mk " data-id="mS" style="left:30px;top:204px;width:80px">S</div><div class="mk n gore" data-id="mB" style="left:644px;top:39px;width:80px">B</div><svg class="ar" width="700" height="330" viewBox="0 0 700 330"><path d="M94.0,175.0 L164.0,175.0" class="a "/><path d="M214.0,175.0 L284.0,175.0" class="a "/><path d="M334.0,175.0 L424.0,175.0" class="a "/><path d="M464.1,155.6 L510.8,91.1" class="a "/><path d="M548.8,77.5 L623.3,101.9" class="a "/><path d="M648.0,134.0 L648.0,213.0" class="a "/><path d="M625.2,246.5 L550.7,270.9" class="a "/><path d="M511.8,259.6 L465.3,196.0" class="a "/></svg></div></div><div><div class="tab-mali"><table><tr><th>k</th><th>0</th><th>1</th><th>2</th><th>3</th></tr><tr><td>vraćeni S</td><td>0</td><td></td><td></td><td></td></tr><tr><td>drugi B</td><td>5</td><td></td><td></td><td></td></tr></table></div></div></div>
+
+Spori se vraća na početak, brzi ostaje u čvoru 5. Od sada **oba** po jedan korak.
+
+---
+
+<!-- [151] Flojdov algoritam: druga faza -->
+<!-- .slide: data-auto-animate -->
+## Druga faza: prvi čvor ciklusa
+
+<div class="rho2"><div><div class="lst" data-id="L" style="width:700px;height:330px"><div class="cv o " data-id="q0" style="left:47px;top:152px">0</div><div class="cv o " data-id="q1" style="left:167px;top:152px">1</div><div class="cv o " data-id="q2" style="left:287px;top:152px">2</div><div class="cv o " data-id="q3" style="left:427px;top:152px">3</div><div class="cv o " data-id="q4" style="left:503px;top:47px">4</div><div class="cv o " data-id="q5" style="left:625px;top:87px">5</div><div class="cv o " data-id="q6" style="left:625px;top:216px">6</div><div class="cv o " data-id="q7" style="left:503px;top:256px">7</div><div class="mk " data-id="mS" style="left:150px;top:204px;width:80px">S</div><div class="mk n gore" data-id="mB" style="left:644px;top:168px;width:80px">B</div><svg class="ar" width="700" height="330" viewBox="0 0 700 330"><path d="M94.0,175.0 L164.0,175.0" class="a "/><path d="M214.0,175.0 L284.0,175.0" class="a "/><path d="M334.0,175.0 L424.0,175.0" class="a "/><path d="M464.1,155.6 L510.8,91.1" class="a "/><path d="M548.8,77.5 L623.3,101.9" class="a "/><path d="M648.0,134.0 L648.0,213.0" class="a "/><path d="M625.2,246.5 L550.7,270.9" class="a "/><path d="M511.8,259.6 L465.3,196.0" class="a "/></svg></div></div><div><div class="tab-mali"><table><tr><th>k</th><th>0</th><th>1</th><th>2</th><th>3</th></tr><tr><td>vraćeni S</td><td>0</td><td>1</td><td></td><td></td></tr><tr><td>drugi B</td><td>5</td><td>6</td><td></td><td></td></tr></table></div></div></div>
+
+`k = 1`: čvorovi 1 i 6.
+
+---
+
+<!-- [152] Flojdov algoritam: druga faza -->
+<!-- .slide: data-auto-animate -->
+## Druga faza: prvi čvor ciklusa
+
+<div class="rho2"><div><div class="lst" data-id="L" style="width:700px;height:330px"><div class="cv o " data-id="q0" style="left:47px;top:152px">0</div><div class="cv o " data-id="q1" style="left:167px;top:152px">1</div><div class="cv o " data-id="q2" style="left:287px;top:152px">2</div><div class="cv o " data-id="q3" style="left:427px;top:152px">3</div><div class="cv o " data-id="q4" style="left:503px;top:47px">4</div><div class="cv o " data-id="q5" style="left:625px;top:87px">5</div><div class="cv o " data-id="q6" style="left:625px;top:216px">6</div><div class="cv o " data-id="q7" style="left:503px;top:256px">7</div><div class="mk " data-id="mS" style="left:270px;top:204px;width:80px">S</div><div class="mk n gore" data-id="mB" style="left:486px;top:208px;width:80px">B</div><svg class="ar" width="700" height="330" viewBox="0 0 700 330"><path d="M94.0,175.0 L164.0,175.0" class="a "/><path d="M214.0,175.0 L284.0,175.0" class="a "/><path d="M334.0,175.0 L424.0,175.0" class="a "/><path d="M464.1,155.6 L510.8,91.1" class="a "/><path d="M548.8,77.5 L623.3,101.9" class="a "/><path d="M648.0,134.0 L648.0,213.0" class="a "/><path d="M625.2,246.5 L550.7,270.9" class="a "/><path d="M511.8,259.6 L465.3,196.0" class="a "/></svg></div></div><div><div class="tab-mali"><table><tr><th>k</th><th>0</th><th>1</th><th>2</th><th>3</th></tr><tr><td>vraćeni S</td><td>0</td><td>1</td><td>2</td><td></td></tr><tr><td>drugi B</td><td>5</td><td>6</td><td>7</td><td></td></tr></table></div></div></div>
+
+`k = 2`: čvorovi 2 i 7.
+
+---
+
+<!-- [153] Flojdov algoritam: druga faza -->
+<!-- .slide: data-auto-animate -->
+## Druga faza: prvi čvor ciklusa
+
+<div class="rho2"><div><div class="lst" data-id="L" style="width:700px;height:330px"><div class="cv o " data-id="q0" style="left:47px;top:152px">0</div><div class="cv o " data-id="q1" style="left:167px;top:152px">1</div><div class="cv o " data-id="q2" style="left:287px;top:152px">2</div><div class="cv o " data-id="q3" style="left:427px;top:152px">3</div><div class="cv o " data-id="q4" style="left:503px;top:47px">4</div><div class="cv o " data-id="q5" style="left:625px;top:87px">5</div><div class="cv o " data-id="q6" style="left:625px;top:216px">6</div><div class="cv o " data-id="q7" style="left:503px;top:256px">7</div><div class="mk z" data-id="mS" style="left:400px;top:204px;width:100px">S = B</div><svg class="ar" width="700" height="330" viewBox="0 0 700 330"><path d="M94.0,175.0 L164.0,175.0" class="a "/><path d="M214.0,175.0 L284.0,175.0" class="a "/><path d="M334.0,175.0 L424.0,175.0" class="a "/><path d="M464.1,155.6 L510.8,91.1" class="a "/><path d="M548.8,77.5 L623.3,101.9" class="a "/><path d="M648.0,134.0 L648.0,213.0" class="a "/><path d="M625.2,246.5 L550.7,270.9" class="a "/><path d="M511.8,259.6 L465.3,196.0" class="a "/></svg></div></div><div><div class="tab-mali"><table><tr><th>k</th><th>0</th><th>1</th><th>2</th><th>3</th></tr><tr><td>vraćeni S</td><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><td>drugi B</td><td>5</td><td>6</td><td>7</td><td>3</td></tr></table></div></div></div>
+
+`k = 3`: oba u **čvoru 3** — to je prvi čvor ciklusa.
+
+---
+
+<!-- [154] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+Lista ima $a = 2$ čvora pre ciklusa i ciklus od $b = 3$ čvora (čvorovi `0 1 | 2 3 4`, poslednji pokazuje na čvor `2`).
+
+U kom čvoru se sreću spori i brzi pokazivač u **prvoj** fazi?
+
+<ul class="opcije">
+<li><b>A</b>u čvoru 2, prvom čvoru ciklusa</li>
+<li><b>B</b>u čvoru 3</li>
+<li><b>C</b>u čvoru 4</li>
+<li><b>D</b>nikada se ne sretnu</li>
+</ul>
+
+---
+
+<!-- [155] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">B</span> — posle $t = 3$ koraka.
+
+<div class="tab-mali">
+
+| $t$ | 0 | 1 | 2 | 3 |
+| --- | --- | --- | --- | --- |
+| spori | 0 | 1 | 2 | **3** |
+| brzi | 0 | 2 | 4 | **3** |
+
+</div>
+
+Susret **nije** u prvom čvoru ciklusa. Zato je potrebna druga faza.
+
+---
+
+<!-- [156] Zašto radi: susret -->
+## Zašto se sreću?
+
+Čvorovi $0, 1, \dots, a + b - 1$. Posle $s$ koraka od početka pokazivač je u čvoru
+
+<div class="f">$$c(s) = \begin{cases} s, &amp; s < a,\\ a + (s - a) \bmod b, &amp; s \ge a. \end{cases}$$</div>
+
+Spori je posle $t$ koraka u $c(t)$, brzi u $c(2t)$. Za $t \ge a$:
+
+<div class="f">$$c(t) = c(2t) \iff t - a \equiv 2t - a \pmod b \iff b \mid t.$$</div>
+
+Susret je pri najmanjem $t \ge a$ deljivom sa $b$. Za $a = 3$, $b = 5$: $t = 5$.
+
+---
+
+<!-- [157] Zašto radi: početak ciklusa -->
+## Zašto je to prvi čvor ciklusa?
+
+Neka je $t_0$ trenutak susreta: $t_0 \ge a$, i $b$ deli $t_0$.
+
+Posle susreta spori kreće ispočetka, a brzi iz čvora $c(t_0)$. Posle $k = a$ koraka:
+
+<div class="f">$$c(a) = a, \quad c(t_0 + a) = a + t_0 \bmod b = a.$$</div>
+
+Oba su u čvoru $a$ — prvom čvoru ciklusa.
+
+<div class="okvir"><b>Složenost.</b> Lista ima $n = a + b$ čvorova. Susret je pre $n$ koraka, druga faza traje $a < n$ koraka: ukupno <b>$O(n)$ vreme, $O(1)$ memorije</b>.</div>
+
+---
+
+<!-- [158] pocetak_ciklusa: kod -->
+<!-- .slide: class="mali" -->
+## `pocetak_ciklusa`
+
+```cpp [4-5|7-9|11|12-17|20]
+template <typename T>
+Cvor<T>* pocetak_ciklusa(Cvor<T>* pocetak)
+{
+    Cvor<T>* spori = pocetak;
+    Cvor<T>* brzi = pocetak;
+
+    while (brzi != nullptr &amp;&amp; brzi->sledeci != nullptr) {
+        spori = spori->sledeci;
+        brzi = brzi->sledeci->sledeci;
+
+        if (spori == brzi) {
+            spori = pocetak;
+            while (spori != brzi) {
+                spori = spori->sledeci;
+                brzi = brzi->sledeci;
+            }
+            return spori;
+        }
+    }
+    return nullptr;
+}
+```
+
+<p class="sitno">Pokazivači se porede po <b>adresi</b>, a ne po podatku: dva različita čvora mogu imati isti podatak.</p>
+
+---
+
+<!-- [159] Pokrećemo: ciklus.cpp -->
+<span class="oznaka p">Pokrećemo</span>
+
+## `ciklus.cpp`
+
+Liste od 8 čvorova, napravljene ručno (klasa `Lista` ne dozvoljava ciklus). Poslednji čvor pokazuje na čvor 3, 0, 7; zatim lista bez ciklusa i lista od jednog čvora.
+
+---
+
+<!-- [160] Rezultat: ciklus.cpp -->
+<div class="izlaz">
+
+```text
+8 cvorova, bez ciklusa: ciklus nije pronadjen
+8 cvorova, poslednji pokazuje na cvor 3: ciklus pocinje u cvoru 3
+8 cvorova, poslednji pokazuje na cvor 0: ciklus pocinje u cvoru 0
+8 cvorova, poslednji pokazuje na cvor 7: ciklus pocinje u cvoru 7
+1 cvorova, bez ciklusa: ciklus nije pronadjen
+1 cvorova, poslednji pokazuje na cvor 0: ciklus pocinje u cvoru 0
+```
+
+</div>
+
+Poslednji red: lista od **jednog** čvora koji pokazuje na samog sebe — ciklus dužine 1.
+
+---
+
+<!-- [161] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+Lista ima jedan čvor, čiji `sledeci` pokazuje na **samog sebe**. Šta vraća `pocetak_ciklusa`?
+
+<ul class="opcije">
+<li><b>A</b><code>nullptr</code></li>
+<li><b>B</b>pokazivač na taj čvor</li>
+<li><b>C</b>ne završava se</li>
+<li><b>D</b>program pada</li>
+</ul>
+
+---
+
+<!-- [162] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">B</span> — pokazivač na taj čvor.
+
+- `spori` i `brzi` posle prvog koraka pokazuju na isti (jedini) čvor: susret.
+- Druga faza: oba su već u njemu, petlja se ne izvršava, vraća se `spori`.
+
+Granični slučajevi su baš ono što treba proveriti u testovima.
+
+---
+
+<!-- [163] Blok 4 — ukratko -->
+## Blok 4 — ukratko
+
+- Čvor `Cvor<int>` zauzima **16 B**: poravnanje, pokazivač po svakom elementu.
+- Isto $O(n)$ nije isto vreme: niz ima **keš lokalnost**, lista nema — razlika je nekoliko puta, a kod rasutih čvorova i do desetine puta više.
+- **Kružna lista**: poslednji pokazuje na prvi; obilazak `do`-`while`.
+- **Flojdov algoritam**: dva pokazivača, $O(n)$ vreme i $O(1)$ memorije; druga faza daje prvi čvor ciklusa.
+
+<p class="sitno">U knjizi: odeljci „Poređenje liste i niza", „Keš lokalnost", „Kružna lista" i „Otkrivanje ciklusa" (sa dokazom).</p>
+
+---
+
+<!-- [164] Plan -->
+## Plan
+
+<ol class="mapa">
+<li class="gotovo">1. Čvor, lista, obilazak</li>
+<li class="gotovo">2. Umetanje i brisanje</li>
+<li class="gotovo">3. Pretraga, sortirana lista, učešljavanje</li>
+<li class="gotovo">4. Lista i niz u memoriji, kružna lista, ciklusi</li>
+<li class="sad">5. Dvostruka lista, STL, izbor strukture</li>
+</ol>
+
+---
+
+<!-- [165] Šta nam nedostaje -->
+## Šta jednostruka lista ne ume
+
+- Brisanje čvora **na koji već imamo pokazivač**: treba nam njegov prethodnik, a do njega se stiže obilaskom od početka: $O(n)$.
+- Obilazak **unazad**.
+- `std::list` ima `erase(it)` u $O(1)$ i `--it`. Kako?
+
+Rešenje: svaki čvor pamti **oba** suseda.
+
+---
+
+<!-- [166] Dvostruki čvor -->
+## Dvostruko povezana lista (eng. *doubly linked list*)
+
+```cpp
+struct Cvor {
+    T podatak;
+    Cvor* prethodni;
+    Cvor* sledeci;
+};
+```
+
+<div class="lst" data-id="C" style="width:900px;height:150px"><div class="cv dv " data-id="c" style="left:300px;top:20px"><span class="pk l"></span><span class="pd">30</span><span class="pk"></span></div><div class="lb ctr" style="left:240px;top:90px;width:130px">prethodni</div><div class="lb ctr" style="left:372px;top:90px;width:80px">podatak</div><div class="lb ctr" style="left:444px;top:90px;width:100px">sledeci</div><svg class="ar" width="900" height="150" viewBox="0 0 900 150"></svg></div>
+
+Nov pokazivač u svakom čvoru; zauzvrat se kreće u **oba** smera.
+
+---
+
+<!-- [167] Dvostruka lista bez sentinela -->
+## Prvi pokušaj: krajevi su `nullptr`
+
+<div class="lst" data-id="D" style="width:1150px;height:170px"><div class="cv dv " data-id="d0" style="left:20px;top:50px"><span class="pk l"></span><span class="pd">10</span><span class="pk"></span></div><div class="cv dv " data-id="d1" style="left:235px;top:50px"><span class="pk l"></span><span class="pd">20</span><span class="pk"></span></div><div class="cv dv " data-id="d2" style="left:450px;top:50px"><span class="pk l"></span><span class="pd">30</span><span class="pk"></span></div><svg class="ar" width="1150" height="170" viewBox="0 0 1150 170"><path d="M158.0,67.2 L235.0,67.2" class="a "/><circle cx="158.0" cy="67.2" r="5" class="a "/><path d="M253.0,86.4 L176.0,86.4" class="a "/><circle cx="253.0" cy="86.4" r="5" class="a "/><path d="M373.0,67.2 L450.0,67.2" class="a "/><circle cx="373.0" cy="67.2" r="5" class="a "/><path d="M468.0,86.4 L391.0,86.4" class="a "/><circle cx="468.0" cy="86.4" r="5" class="a "/></svg></div>
+
+`pocetak_` i `kraj_` čuvamo u listi. Posledica: **posebni slučajevi** — prazna lista, umetanje na početak, umetanje na kraj, brisanje jedinog čvora. Svaki traži svoj `if`.
+
+---
+
+<!-- [168] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+Čvor dvostruke liste:
+
+```cpp
+struct Cvor { int podatak; Cvor* prethodni; Cvor* sledeci; };
+```
+
+Koliko bajtova zauzima `sizeof(Cvor)` na 64-bitnom sistemu?
+
+<ul class="opcije">
+<li><b>A</b>12 B</li>
+<li><b>B</b>16 B</li>
+<li><b>C</b>20 B</li>
+<li><b>D</b>24 B</li>
+</ul>
+
+---
+
+<!-- [169] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">D</span> — 24 B.
+
+$4 + 8 + 8 = 20$, a poravnanje (iza `int`-a ostaje 4 B praznine) daje 24. Čvor dvostruke liste je za polovinu veći od čvora jednostruke.
+
+---
+
+<!-- [170] Sentinel -->
+## Rešenje: sentinel-čvor (eng. *sentinel*)
+
+<div class="lst" data-id="D" style="width:1150px;height:270px"><div class="cv dv sen" data-id="S" style="left:20px;top:95px"><span class="pk l"></span><span class="pd">—</span><span class="pk"></span></div><div class="cv dv " data-id="d0" style="left:235px;top:95px"><span class="pk l"></span><span class="pd">10</span><span class="pk"></span></div><div class="cv dv " data-id="d1" style="left:450px;top:95px"><span class="pk l"></span><span class="pd">20</span><span class="pk"></span></div><div class="cv dv " data-id="d2" style="left:665px;top:95px"><span class="pk l"></span><span class="pd">30</span><span class="pk"></span></div><svg class="ar" width="1150" height="270" viewBox="0 0 1150 270"><path d="M158.0,112.2 L235.0,112.2" class="a "/><circle cx="158.0" cy="112.2" r="5" class="a "/><path d="M253.0,131.4 L176.0,131.4" class="a "/><circle cx="253.0" cy="131.4" r="5" class="a "/><path d="M373.0,112.2 L450.0,112.2" class="a "/><circle cx="373.0" cy="112.2" r="5" class="a "/><path d="M468.0,131.4 L391.0,131.4" class="a "/><circle cx="468.0" cy="131.4" r="5" class="a "/><path d="M588.0,112.2 L665.0,112.2" class="a "/><circle cx="588.0" cy="112.2" r="5" class="a "/><path d="M683.0,131.4 L606.0,131.4" class="a "/><circle cx="683.0" cy="131.4" r="5" class="a "/><path d="M803.0,112.2 C803.0,20.0 137.0,20.0 137.0,95.0" class="a "/><circle cx="803.0" cy="112.2" r="5" class="a "/><path d="M38.0,131.4 C38.0,227.0 743.0,227.0 743.0,147.0" class="a "/><circle cx="38.0" cy="131.4" r="5" class="a "/></svg></div>
+
+- Jedan **dodatni** čvor bez podatka, koji zatvara listu u krug.
+- `sentinel->sledeci` je prvi čvor, `sentinel->prethodni` je poslednji.
+- **Nijedan pokazivač nikada nije `nullptr`.**
+
+---
+
+<!-- [171] Prazna lista i invarijanta -->
+## Prazna lista i invarijanta
+
+<div class="lst" data-id="P" style="width:700px;height:210px"><div class="cv dv sen" data-id="S" style="left:260px;top:75px"><span class="pk l"></span><span class="pd">—</span><span class="pk"></span></div><svg class="ar" width="700" height="210" viewBox="0 0 700 210"><path d="M398.0,92.2 C428.0,0.0 369.2,0.0 369.2,75.0" class="a "/><circle cx="398.0" cy="92.2" r="5" class="a "/><path d="M278.0,111.4 C248.0,202.0 306.8,202.0 306.8,127.0" class="a "/><circle cx="278.0" cy="111.4" r="5" class="a "/></svg></div>
+
+- Prazna lista: sentinel pokazuje **sam na sebe**. Zato je `prazna()` samo `sentinel->sledeci == sentinel`.
+- Invarijanta, za **svaki** čvor `c` (i sentinel): `c->sledeci->prethodni == c` i `c->prethodni->sledeci == c`.
+- Prvi i poslednji čvor više nisu poseban slučaj.
+
+---
+
+<!-- [172] umetni_ispred: korak 0 -->
+<!-- .slide: data-auto-animate -->
+## `umetni_ispred(c, x)`
+
+<div class="lst" data-id="U" style="width:900px;height:300px"><div class="cv dv " data-id="a" style="left:60px;top:70px"><span class="pk l"></span><span class="pd">10</span><span class="pk"></span></div><div class="cv dv " data-id="c" style="left:320px;top:70px"><span class="pk l"></span><span class="pd">30</span><span class="pk"></span></div><div class="cv dv " data-id="e" style="left:580px;top:70px"><span class="pk l"></span><span class="pd">40</span><span class="pk"></span></div><div class="lb mono" style="left:14px;top:76px;width:40px">…</div><div class="lb mono" style="left:776px;top:76px;width:40px">…</div><div class="mk  gore" data-id="mc" style="left:358px;top:22px;width:80px">c</div><svg class="ar" width="900" height="300" viewBox="0 0 900 300"><path d="M198.0,87.2 L320.0,87.2" class="a "/><circle cx="198.0" cy="87.2" r="5" class="a "/><path d="M338.0,106.4 L216.0,106.4" class="a "/><circle cx="338.0" cy="106.4" r="5" class="a "/><path d="M458.0,87.2 L580.0,87.2" class="a "/><circle cx="458.0" cy="87.2" r="5" class="a "/><path d="M598.0,106.4 L476.0,106.4" class="a "/><circle cx="598.0" cy="106.4" r="5" class="a "/></svg></div>
+
+Umećemo `20` **ispred** čvora `c`. Pokazivač `c` je zadat — kao i kod `std::list::insert(it, x)`.
+
+---
+
+<!-- [173] umetni_ispred: korak 1 -->
+<!-- .slide: data-auto-animate -->
+## `umetni_ispred(c, x)`
+
+<div class="lst" data-id="U" style="width:900px;height:300px"><div class="cv dv " data-id="a" style="left:60px;top:70px"><span class="pk l"></span><span class="pd">10</span><span class="pk"></span></div><div class="cv dv " data-id="c" style="left:320px;top:70px"><span class="pk l"></span><span class="pd">30</span><span class="pk"></span></div><div class="cv dv " data-id="e" style="left:580px;top:70px"><span class="pk l"></span><span class="pd">40</span><span class="pk"></span></div><div class="lb mono" style="left:14px;top:76px;width:40px">…</div><div class="lb mono" style="left:776px;top:76px;width:40px">…</div><div class="mk  gore" data-id="mc" style="left:358px;top:22px;width:80px">c</div><div class="cv dv novi" data-id="nv" style="left:190px;top:210px"><span class="pk l"></span><span class="pd">20</span><span class="pk"></span></div><svg class="ar" width="900" height="300" viewBox="0 0 900 300"><path d="M198.0,87.2 L320.0,87.2" class="a "/><circle cx="198.0" cy="87.2" r="5" class="a "/><path d="M338.0,106.4 L216.0,106.4" class="a "/><circle cx="338.0" cy="106.4" r="5" class="a "/><path d="M458.0,87.2 L580.0,87.2" class="a "/><circle cx="458.0" cy="87.2" r="5" class="a "/><path d="M598.0,106.4 L476.0,106.4" class="a "/><circle cx="598.0" cy="106.4" r="5" class="a "/><path d="M208.0,246.4 L106.8,122.0" class="a nv"/><circle cx="208.0" cy="246.4" r="5" class="a nv"/><path d="M328.0,227.2 L429.2,122.0" class="a nv"/><circle cx="328.0" cy="227.2" r="5" class="a nv"/></svg></div>
+
+`Cvor* novi = new Cvor(x, c->prethodni, c);` — novi čvor dobija oba pokazivača. U listi se još ništa nije promenilo.
+
+---
+
+<!-- [174] umetni_ispred: korak 2 -->
+<!-- .slide: data-auto-animate -->
+## `umetni_ispred(c, x)`
+
+<div class="lst" data-id="U" style="width:900px;height:300px"><div class="cv dv " data-id="a" style="left:60px;top:70px"><span class="pk l"></span><span class="pd">10</span><span class="pk"></span></div><div class="cv dv " data-id="c" style="left:320px;top:70px"><span class="pk l"></span><span class="pd">30</span><span class="pk"></span></div><div class="cv dv " data-id="e" style="left:580px;top:70px"><span class="pk l"></span><span class="pd">40</span><span class="pk"></span></div><div class="lb mono" style="left:14px;top:76px;width:40px">…</div><div class="lb mono" style="left:776px;top:76px;width:40px">…</div><div class="mk  gore" data-id="mc" style="left:358px;top:22px;width:80px">c</div><div class="cv dv novi" data-id="nv" style="left:190px;top:210px"><span class="pk l"></span><span class="pd">20</span><span class="pk"></span></div><svg class="ar" width="900" height="300" viewBox="0 0 900 300"><path d="M198.0,87.2 L320.0,87.2" class="a st"/><circle cx="198.0" cy="87.2" r="5" class="a st"/><path d="M338.0,106.4 L216.0,106.4" class="a "/><circle cx="338.0" cy="106.4" r="5" class="a "/><path d="M458.0,87.2 L580.0,87.2" class="a "/><circle cx="458.0" cy="87.2" r="5" class="a "/><path d="M598.0,106.4 L476.0,106.4" class="a "/><circle cx="598.0" cy="106.4" r="5" class="a "/><path d="M208.0,246.4 L106.8,122.0" class="a nv"/><circle cx="208.0" cy="246.4" r="5" class="a nv"/><path d="M328.0,227.2 L429.2,122.0" class="a nv"/><circle cx="328.0" cy="227.2" r="5" class="a nv"/><path d="M198.0,87.2 L236.8,210.0" class="a nv"/><circle cx="198.0" cy="87.2" r="5" class="a nv"/></svg></div>
+
+`c->prethodni->sledeci = novi;` — prethodnik čvora `c` sada vodi u novi čvor.
+
+---
+
+<!-- [175] umetni_ispred: korak 3 -->
+<!-- .slide: data-auto-animate -->
+## `umetni_ispred(c, x)`
+
+<div class="lst" data-id="U" style="width:900px;height:300px"><div class="cv dv " data-id="a" style="left:60px;top:70px"><span class="pk l"></span><span class="pd">10</span><span class="pk"></span></div><div class="cv dv " data-id="c" style="left:320px;top:70px"><span class="pk l"></span><span class="pd">30</span><span class="pk"></span></div><div class="cv dv " data-id="e" style="left:580px;top:70px"><span class="pk l"></span><span class="pd">40</span><span class="pk"></span></div><div class="lb mono" style="left:14px;top:76px;width:40px">…</div><div class="lb mono" style="left:776px;top:76px;width:40px">…</div><div class="mk  gore" data-id="mc" style="left:358px;top:22px;width:80px">c</div><div class="cv dv novi" data-id="nv" style="left:190px;top:210px"><span class="pk l"></span><span class="pd">20</span><span class="pk"></span></div><svg class="ar" width="900" height="300" viewBox="0 0 900 300"><path d="M198.0,87.2 L320.0,87.2" class="a st"/><circle cx="198.0" cy="87.2" r="5" class="a st"/><path d="M338.0,106.4 L216.0,106.4" class="a st"/><circle cx="338.0" cy="106.4" r="5" class="a st"/><path d="M458.0,87.2 L580.0,87.2" class="a "/><circle cx="458.0" cy="87.2" r="5" class="a "/><path d="M598.0,106.4 L476.0,106.4" class="a "/><circle cx="598.0" cy="106.4" r="5" class="a "/><path d="M208.0,246.4 L106.8,122.0" class="a nv"/><circle cx="208.0" cy="246.4" r="5" class="a nv"/><path d="M328.0,227.2 L429.2,122.0" class="a nv"/><circle cx="328.0" cy="227.2" r="5" class="a nv"/><path d="M198.0,87.2 L236.8,210.0" class="a nv"/><circle cx="198.0" cy="87.2" r="5" class="a nv"/><path d="M338.0,106.4 L299.2,210.0" class="a nv"/><circle cx="338.0" cy="106.4" r="5" class="a nv"/></svg></div>
+
+`c->prethodni = novi;` — i `c` se vraća u novi čvor. Invarijanta važi ponovo.
+
+---
+
+<!-- [176] umetni_ispred: kod -->
+<!-- .slide: class="mali" -->
+## `umetni_ispred`
+
+```cpp [4|5|6|7]
+template <typename T>
+void DvostrukaLista<T>::umetni_ispred(Cvor* c, const T&amp; x)
+{
+   Cvor* novi = new Cvor(x, c->prethodni, c);
+   c->prethodni->sledeci = novi;
+   c->prethodni = novi;
+   ++velicina_;
+}
+```
+
+- Nema `if`-ova: radi i na početku (`c` je prvi) i na kraju (`c` je sentinel).
+- `dodaj_na_pocetak(x)` je `umetni_ispred(prvi(), x)`, a `dodaj_na_kraj(x)` je `umetni_ispred(kraj(), x)`.
+
+---
+
+<!-- [177] Pišemo zajedno: umetni_ispred -->
+<span class="oznaka p">Pišemo zajedno</span>
+
+## `demo_04.cpp`: `umetni_ispred`
+
+Klasa `DvostrukaLista` je gotova, telo funkcije je prazno. Pišemo ga redom sa slika: **tri** koraka i brojač.
+
+Posle toga `main` proverava listu obilaskom **unapred** i **unazad**.
+
+---
+
+<!-- [178] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+Kolega je napisao `umetni_ispred` sa zamenjenim redosledom druge dve dodele:
+
+```cpp
+Cvor* novi = new Cvor(x, c->prethodni, c);
+c->prethodni = novi;
+c->prethodni->sledeci = novi;
+```
+
+Lista je `10 ⇄ 30`, umećemo `20` ispred `30`. Šta ispisuju obilazak unapred i unazad?
+
+<ul class="opcije">
+<li><b>A</b>unapred <code>10 20 30</code>, unazad <code>30 20 10</code></li>
+<li><b>B</b>unapred <code>10 30</code>, unazad <code>30 20 10</code></li>
+<li><b>C</b>unapred <code>10 20 30</code>, unazad <code>30 10</code></li>
+<li><b>D</b>unapred <code>10 30</code>, unazad <code>30 10</code></li>
+</ul>
+
+---
+
+<!-- [179] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">B</span>
+
+```text
+unapred: 10 30
+unazad:  30 20 10
+```
+
+Posle `c->prethodni = novi` izraz `c->prethodni->sledeci` više znači `novi->sledeci`: čvoru `10` niko ne menja `sledeci`, a novi čvor pokazuje na samog sebe. Obilazak unapred **preskače** `20`.
+
+---
+
+<!-- [180] obrisi: korak 0 -->
+<!-- .slide: data-auto-animate -->
+## `obrisi(c)`
+
+<div class="lst" data-id="B" style="width:900px;height:300px"><div class="cv dv " data-id="a" style="left:60px;top:140px"><span class="pk l"></span><span class="pd">10</span><span class="pk"></span></div><div class="cv dv " data-id="c" style="left:320px;top:140px"><span class="pk l"></span><span class="pd">20</span><span class="pk"></span></div><div class="cv dv " data-id="e" style="left:580px;top:140px"><span class="pk l"></span><span class="pd">30</span><span class="pk"></span></div><div class="lb mono" style="left:14px;top:146px;width:40px">…</div><div class="lb mono" style="left:776px;top:146px;width:40px">…</div><div class="mk  gore" data-id="mc" style="left:358px;top:92px;width:80px">c</div><svg class="ar" width="900" height="300" viewBox="0 0 900 300"><path d="M198.0,157.2 L320.0,157.2" class="a "/><circle cx="198.0" cy="157.2" r="5" class="a "/><path d="M338.0,176.4 L216.0,176.4" class="a "/><circle cx="338.0" cy="176.4" r="5" class="a "/><path d="M458.0,157.2 L580.0,157.2" class="a "/><circle cx="458.0" cy="157.2" r="5" class="a "/><path d="M598.0,176.4 L476.0,176.4" class="a "/><circle cx="598.0" cy="176.4" r="5" class="a "/></svg></div>
+
+Brišemo čvor `c` (`20`) na koji pokazuje `c`.
+
+---
+
+<!-- [181] obrisi: korak 1 -->
+<!-- .slide: data-auto-animate -->
+## `obrisi(c)`
+
+<div class="lst" data-id="B" style="width:900px;height:300px"><div class="cv dv " data-id="a" style="left:60px;top:140px"><span class="pk l"></span><span class="pd">10</span><span class="pk"></span></div><div class="cv dv " data-id="c" style="left:320px;top:140px"><span class="pk l"></span><span class="pd">20</span><span class="pk"></span></div><div class="cv dv " data-id="e" style="left:580px;top:140px"><span class="pk l"></span><span class="pd">30</span><span class="pk"></span></div><div class="lb mono" style="left:14px;top:146px;width:40px">…</div><div class="lb mono" style="left:776px;top:146px;width:40px">…</div><div class="mk  gore" data-id="mc" style="left:358px;top:92px;width:80px">c</div><svg class="ar" width="900" height="300" viewBox="0 0 900 300"><path d="M198.0,157.2 L320.0,157.2" class="a st"/><circle cx="198.0" cy="157.2" r="5" class="a st"/><path d="M338.0,176.4 L216.0,176.4" class="a "/><circle cx="338.0" cy="176.4" r="5" class="a "/><path d="M458.0,157.2 L580.0,157.2" class="a "/><circle cx="458.0" cy="157.2" r="5" class="a "/><path d="M598.0,176.4 L476.0,176.4" class="a "/><circle cx="598.0" cy="176.4" r="5" class="a "/><path d="M198.0,157.2 C198.0,30.0 626.8,30.0 626.8,140.0" class="a nv"/><circle cx="198.0" cy="157.2" r="5" class="a nv"/></svg></div>
+
+`c->prethodni->sledeci = c->sledeci;` — prethodnik preskače `c`.
+
+---
+
+<!-- [182] obrisi: korak 2 -->
+<!-- .slide: data-auto-animate -->
+## `obrisi(c)`
+
+<div class="lst" data-id="B" style="width:900px;height:300px"><div class="cv dv " data-id="a" style="left:60px;top:140px"><span class="pk l"></span><span class="pd">10</span><span class="pk"></span></div><div class="cv dv " data-id="c" style="left:320px;top:140px"><span class="pk l"></span><span class="pd">20</span><span class="pk"></span></div><div class="cv dv " data-id="e" style="left:580px;top:140px"><span class="pk l"></span><span class="pd">30</span><span class="pk"></span></div><div class="lb mono" style="left:14px;top:146px;width:40px">…</div><div class="lb mono" style="left:776px;top:146px;width:40px">…</div><div class="mk  gore" data-id="mc" style="left:358px;top:92px;width:80px">c</div><svg class="ar" width="900" height="300" viewBox="0 0 900 300"><path d="M198.0,157.2 L320.0,157.2" class="a st"/><circle cx="198.0" cy="157.2" r="5" class="a st"/><path d="M338.0,176.4 L216.0,176.4" class="a st"/><circle cx="338.0" cy="176.4" r="5" class="a st"/><path d="M458.0,157.2 L580.0,157.2" class="a st"/><circle cx="458.0" cy="157.2" r="5" class="a st"/><path d="M598.0,176.4 L476.0,176.4" class="a st"/><circle cx="598.0" cy="176.4" r="5" class="a st"/><path d="M198.0,157.2 C198.0,30.0 626.8,30.0 626.8,140.0" class="a nv"/><circle cx="198.0" cy="157.2" r="5" class="a nv"/><path d="M598.0,176.4 C598.0,282.0 169.2,282.0 169.2,192.0" class="a nv"/><circle cx="598.0" cy="176.4" r="5" class="a nv"/></svg></div>
+
+`c->sledeci->prethodni = c->prethodni;` — sledbenik se vraća na prethodnika. Nijedan čvor više ne pokazuje na `c`.
+
+---
+
+<!-- [183] obrisi: korak 3 -->
+<!-- .slide: data-auto-animate -->
+## `obrisi(c)`
+
+<div class="lst" data-id="B" style="width:900px;height:300px"><div class="cv dv " data-id="a" style="left:60px;top:140px"><span class="pk l"></span><span class="pd">10</span><span class="pk"></span></div><div class="cv dv mrtav" data-id="c" style="left:320px;top:140px"><span class="pk l"></span><span class="pd">20</span><span class="pk"></span></div><div class="cv dv " data-id="e" style="left:580px;top:140px"><span class="pk l"></span><span class="pd">30</span><span class="pk"></span></div><div class="lb mono" style="left:14px;top:146px;width:40px">…</div><div class="lb mono" style="left:776px;top:146px;width:40px">…</div><div class="mk  gore" data-id="mc" style="left:358px;top:92px;width:80px">c</div><svg class="ar" width="900" height="300" viewBox="0 0 900 300"><path d="M198.0,157.2 L320.0,157.2" class="a st"/><circle cx="198.0" cy="157.2" r="5" class="a st"/><path d="M338.0,176.4 L216.0,176.4" class="a st"/><circle cx="338.0" cy="176.4" r="5" class="a st"/><path d="M458.0,157.2 L580.0,157.2" class="a st"/><circle cx="458.0" cy="157.2" r="5" class="a st"/><path d="M598.0,176.4 L476.0,176.4" class="a st"/><circle cx="598.0" cy="176.4" r="5" class="a st"/><path d="M198.0,157.2 C198.0,30.0 626.8,30.0 626.8,140.0" class="a nv"/><circle cx="198.0" cy="157.2" r="5" class="a nv"/><path d="M598.0,176.4 C598.0,282.0 169.2,282.0 169.2,192.0" class="a nv"/><circle cx="598.0" cy="176.4" r="5" class="a nv"/></svg></div>
+
+`delete c;` — tek sada oslobađamo čvor.
+
+---
+
+<!-- [184] obrisi: kod -->
+<!-- .slide: class="mali" -->
+## `obrisi`
+
+```cpp [4|5|6|7|8]
+template <typename T>
+void DvostrukaLista<T>::obrisi(Cvor* c)
+{
+   assert(c != sentinel);
+   c->prethodni->sledeci = c->sledeci;
+   c->sledeci->prethodni = c->prethodni;
+   delete c;
+   --velicina_;
+}
+```
+
+- Radi bez ijednog `if`-a, i za prvi i za poslednji čvor.
+- `assert` čuva sentinel: njega ne smemo da brišemo.
+
+---
+
+<!-- [185] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+Koji je problem u ovoj verziji `obrisi`?
+
+```cpp
+assert(c != sentinel);
+delete c;
+c->prethodni->sledeci = c->sledeci;
+c->sledeci->prethodni = c->prethodni;
+--velicina_;
+```
+
+<ul class="opcije">
+<li><b>A</b>nikakav, redosled naredbi nije bitan</li>
+<li><b>B</b>čitamo polja čvora koji je već oslobođen</li>
+<li><b>C</b><code>velicina_</code> se ne smanjuje</li>
+<li><b>D</b>curi memorija, jer čvor nije obrisan</li>
+</ul>
+
+---
+
+<!-- [186] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">B</span>
+
+Posle `delete c` pokazivač `c` je **viseći** (eng. *dangling*): čitanje `c->prethodni` je nedefinisano ponašanje. Pokazivače prepravljamo dok čvor još postoji, a `delete` ide **poslednji**.
+
+---
+
+<!-- [187] Šta smo dobili -->
+## Dvostruka lista sa sentinelom: operacije
+
+| operacija | složenost |
+| --- | --- |
+| `umetni_ispred(c, x)`, `umetni_iza(c, x)` | $O(1)$ |
+| `obrisi(c)` | $O(1)$ |
+| `dodaj_na_pocetak`, `dodaj_na_kraj` | $O(1)$ |
+| `obrisi_sa_pocetka`, `obrisi_sa_kraja` | $O(1)$ |
+| `pronadji(x)` | $O(n)$ |
+| obilazak unapred i unazad | $O(n)$ |
+
+Cena: 24 B po čvoru za `int` i još jedan čvor (sentinel) po listi.
+
+---
+
+<!-- [188] Iterator -->
+<!-- .slide: class="mali" -->
+## Iterator: obilazak bez pokazivača
+
+```cpp
+for (int x : lista)
+    std::cout << x << ' ';
+```
+
+Petlja `for` po opsegu traži `begin()`, `end()`, `*`, `++` i `!=`. **`end()` je sentinel**, kao kod `std::list`.
+
+```cpp
+class Iterator {
+public:
+    T&amp; operator*() const { return trenutni->podatak; }
+    Iterator&amp; operator++() { trenutni = trenutni->sledeci; return *this; }
+    Iterator&amp; operator--() { trenutni = trenutni->prethodni; return *this; }
+    bool operator!=(const Iterator&amp; d) const { return trenutni != d.trenutni; }
+private:
+    Cvor* trenutni;
+};
+```
+
+<p class="sitno">Skraćeno: korisnik nikad ne vidi pokazivač na čvor.</p>
+
+---
+
+<!-- [189] STL: list i forward_list -->
+## Liste u standardnoj biblioteci
+
+| | `std::forward_list` | `std::list` |
+| --- | --- | --- |
+| vrsta | jednostruka | dvostruka |
+| `push_front`, `pop_front` | $O(1)$ | $O(1)$ |
+| `push_back`, `pop_back` | — | $O(1)$ |
+| `insert(it, x)` | `insert_after(it, x)` | ispred `it` |
+| `erase(it)` | `erase_after(it)` | $O(1)$ |
+| `size()` | nema | $O(1)$ |
+| obilazak unazad | ne | da (`--it`) |
+
+Ni jedna nema `l[i]`: pristup po indeksu bi bio $O(n)$.
+
+Ono što smo sad napisali je u suštini `std::list`.
+
+---
+
+<!-- [190] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+```cpp
+std::list<int> l = {1, 2, 3};
+auto a = l.begin();            // pokazuje na 1
+auto b = std::next(a);         // pokazuje na 2
+l.erase(b);
+l.push_front(0);
+std::cout << *a;
+```
+
+Šta ispisuje poslednja naredba?
+
+<ul class="opcije">
+<li><b>A</b><code>0</code></li>
+<li><b>B</b><code>1</code></li>
+<li><b>C</b><code>2</code></li>
+<li><b>D</b>nedefinisano ponašanje, jer je lista menjana</li>
+</ul>
+
+---
+
+<!-- [191] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">B</span>
+
+`erase(b)` poništava samo iterator `b`, a `push_front` ne poništava nijedan. Čvorovi se **ne premeštaju** — zato ni iteratori ne gube važenje.
+
+<div class="okvir">Kod <code>std::vector</code> bi isti niz operacija poništio <code>a</code> (premeštanje elemenata, možda i nova memorija). Prednost liste.</div>
+
+---
+
+<!-- [192] Zamka: brisanje u petlji -->
+## Zamka: `erase` unutar petlje
+
+```cpp
+for (auto it = l.begin(); it != l.end(); ++it)
+    if (*it % 2 == 0)
+        l.erase(it);          // ++it se izvršava nad obrisanim iteratorom
+```
+
+`erase` vraća iterator na **sledeći** element. Ispravno:
+
+```cpp
+for (auto it = l.begin(); it != l.end(); ) {
+    if (*it % 2 == 0)
+        it = l.erase(it);
+    else
+        ++it;
+}
+```
+
+---
+
+<!-- [193] Linijski editor -->
+## Primer: linijski editor
+
+Linija teksta je lista karaktera, a **kursor je pozicija u listi**: pokazuje na karakter desno od kursora, na kraju linije na sentinel.
+
+| komanda | značenje | operacija |
+| --- | --- | --- |
+| `iX` | umetni `X` | `umetni_ispred(kursor, X)` |
+| `<`, `>` | kursor levo, desno | `prethodni`, `sledeci` |
+| `b` | briši levo od kursora | `obrisi(kursor->prethodni)` |
+| `d` | briši desno od kursora | `obrisi(kursor)` + pomeranje |
+
+Sve komande su $O(1)$ — bez obzira na dužinu linije.
+
+---
+
+<!-- [194] Pokrećemo: linijski_editor -->
+<span class="oznaka p">Pokrećemo</span>
+
+## `linijski_editor.cpp`
+
+Isti editor napisan dva puta: nad `std::list` i nad našom `DvostrukaLista`.
+
+```text
+echo "iAiB<biC" | ./linijski_editor
+```
+
+Ručno: `A`, `AB`, kursor levo (`A|B`), `b` briše `A`, a `iC` umeće ispred `B`.
+
+---
+
+<!-- [195] Rezultat: editor -->
+<div class="izlaz">
+
+```text
+Komande:              iAiB<biC
+std::list:            CB
+DvostrukaLista:       CB
+```
+
+</div>
+
+Obe implementacije daju isto. Razlika je u kursoru: iterator kod `std::list`, pokazivač na čvor kod nas.
+
+Pri `d` pamtimo sledbenika **pre** brisanja — ista zamka kao malopre.
+
+---
+
+<!-- [196] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+Linija je prazna, kursor na kraju. Komande: `iXiY<iZ>b`
+
+Koji tekst ostaje u liniji?
+
+<ul class="opcije">
+<li><b>A</b><code>XYZ</code></li>
+<li><b>B</b><code>XZY</code></li>
+<li><b>C</b><code>XZ</code></li>
+<li><b>D</b><code>XY</code></li>
+</ul>
+
+---
+
+<!-- [197] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">C</span>
+
+| komanda | `iX` | `iY` | `<` | `iZ` | `>` | `b` |
+| --- | --- | --- | --- | --- | --- | --- |
+| linija | `X\|` | `XY\|` | `X\|Y` | `XZ\|Y` | `XZY\|` | `XZ\|` |
+
+Znak `|` je kursor. Poslednje `b` briše znak **levo** od kursora, a to je `Y`.
+
+---
+
+<!-- [198] Izbor strukture -->
+## Kako birati
+
+| ako je najvažnije | struktura |
+| --- | --- |
+| pristup po indeksu, obilazak, mali elementi | dinamički niz (`std::vector`) |
+| umetanje i brisanje na početku, malo memorije | jednostruka lista |
+| umetanje i brisanje na **poznatoj** poziciji, obilazak u oba smera | dvostruka lista |
+| kružni obilazak | kružna lista |
+
+Pre izbora: koje operacije su **česte** i da li je pozicija već poznata? Ako nije jasno, **izmeri**.
+
+---
+
+<!-- [199] Pitanje — izbor strukture -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje — izbor strukture</span>
+
+Program čuva **dugačku liniju** (milion karaktera). Kursor se pomera za po jedno mesto levo i desno, a umeće i briše se baš na kursoru. Koja struktura je najprirodnija?
+
+<ul class="opcije">
+<li><b>A</b>dinamički niz</li>
+<li><b>B</b>jednostruka lista</li>
+<li><b>C</b>dvostruka lista</li>
+<li><b>D</b>kružna lista</li>
+</ul>
+
+---
+
+<!-- [200] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">C</span>
+
+- Niz: svako umetanje pomera sve iza kursora, $O(n)$.
+- Jednostruka: kretanje **ulevo** i `b` traže prethodnika — $O(n)$.
+- Dvostruka: sve operacije su $O(1)$.
+- Kružna nema ništa što ovde treba.
+
+---
+
+<!-- [201] Pogled unapred -->
+## Pogled unapred
+
+<span class="oznaka p">Pogled unapred</span>
+
+- **Stek** (glava 5): dodavanje i uzimanje samo na jednom kraju — dovoljna je jednostruka lista i `dodaj_na_pocetak`.
+- **Red** (glava 6): dodaje se na jednom, uzima na drugom kraju — dvostruka lista ili niz u krugu.
+
+Lista je graditeljski blok za strukture koje slede.
+
+---
+
+<!-- [202] Blok 5 — ukratko -->
+## Blok 5 — ukratko
+
+- **Dvostruka lista**: čvor ima `prethodni` i `sledeci`; 24 B po čvoru.
+- **Sentinel** zatvara listu u krug: nema `nullptr`, nema posebnih slučajeva; `umetni_ispred` su tri dodele, `obrisi` takođe.
+- **Redosled** je važan: kod umetanja nov čvor prvo dobije oba pokazivača; kod brisanja `delete` ide poslednji.
+- **Iterator** sakriva čvor; `end()` je sentinel. `std::list` je dvostruka lista, `std::forward_list` jednostruka.
+- Biramo prema operacijama koje su česte, i merimo.
+
+---
+
+<!-- [203] Glava 4 — šta ponesti -->
+## Glava 4 — šta ponesti
+
+- Lista je niz **čvorova povezanih pokazivačima**; invarijanta: lanac se završava sa `nullptr` (ili se zatvara u krug).
+- Operacije sa pozicijom su $O(1)$, ali do pozicije se stiže u $O(n)$.
+- Crtaj sliku i **menjaj pokazivače u pravom redosledu**.
+- Niz ima keš lokalnost; lista nema.
+- Granični slučajevi: prazna lista, jedan čvor, prvi i poslednji čvor.
+
+</textarea>
+</section>
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/markdown/markdown.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/math/math.js"></script>
+<script>
+Reveal.initialize({
+  width: 1280,
+  height: 760,
+  margin: 0.05,
+  hash: true,
+  slideNumber: "c/t",
+  transition: "fade",
+  autoAnimateDuration: 0.8,
+  plugins: [RevealMarkdown, RevealHighlight, RevealMath.KaTeX]
+});
+</script>
+</body>
+</html>

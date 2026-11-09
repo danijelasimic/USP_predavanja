@@ -2637,33 +2637,6 @@ Cvor<T>* pocetak_ciklusa(Cvor<T>* pocetak)
 
 ---
 
-<!-- [159] Pokrećemo: ciklus.cpp -->
-<span class="oznaka p">Pokrećemo</span>
-
-## `ciklus.cpp`
-
-Liste od 8 čvorova, napravljene ručno (klasa `Lista` ne dozvoljava ciklus). Poslednji čvor pokazuje na čvor 3, 0, 7; zatim lista bez ciklusa i lista od jednog čvora.
-
----
-
-<!-- [160] Rezultat: ciklus.cpp -->
-<div class="izlaz">
-
-```text
-8 cvorova, bez ciklusa: ciklus nije pronadjen
-8 cvorova, poslednji pokazuje na cvor 3: ciklus pocinje u cvoru 3
-8 cvorova, poslednji pokazuje na cvor 0: ciklus pocinje u cvoru 0
-8 cvorova, poslednji pokazuje na cvor 7: ciklus pocinje u cvoru 7
-1 cvorova, bez ciklusa: ciklus nije pronadjen
-1 cvorova, poslednji pokazuje na cvor 0: ciklus pocinje u cvoru 0
-```
-
-</div>
-
-Poslednji red: lista od **jednog** čvora koji pokazuje na samog sebe — ciklus dužine 1.
-
----
-
 <!-- [161] Pitanje -->
 <!-- .slide: data-background-color="#fdf3dc" -->
 <span class="oznaka p">Pitanje</span>
@@ -2864,17 +2837,6 @@ void DvostrukaLista<T>::umetni_ispred(Cvor* c, const T&amp; x)
 
 - Nema `if`-ova: radi i na početku (`c` je prvi) i na kraju (`c` je sentinel).
 - `dodaj_na_pocetak(x)` je `umetni_ispred(prvi(), x)`, a `dodaj_na_kraj(x)` je `umetni_ispred(kraj(), x)`.
-
----
-
-<!-- [177] Pišemo zajedno: umetni_ispred -->
-<span class="oznaka p">Pišemo zajedno</span>
-
-## `demo_04.cpp`: `umetni_ispred`
-
-Klasa `DvostrukaLista` je gotova, telo funkcije je prazno. Pišemo ga redom sa slika: **tri** koraka i brojač.
-
-Posle toga `main` proverava listu obilaskom **unapred** i **unazad**.
 
 ---
 
@@ -3128,84 +3090,6 @@ for (auto it = l.begin(); it != l.end(); ) {
 }
 ```
 
----
-
-<!-- [193] Linijski editor -->
-## Primer: linijski editor
-
-Linija teksta je lista karaktera, a **kursor je pozicija u listi**: pokazuje na karakter desno od kursora, na kraju linije na sentinel.
-
-| komanda | značenje | operacija |
-| --- | --- | --- |
-| `iX` | umetni `X` | `umetni_ispred(kursor, X)` |
-| `<`, `>` | kursor levo, desno | `prethodni`, `sledeci` |
-| `b` | briši levo od kursora | `obrisi(kursor->prethodni)` |
-| `d` | briši desno od kursora | `obrisi(kursor)` + pomeranje |
-
-Sve komande su $O(1)$ — bez obzira na dužinu linije.
-
----
-
-<!-- [194] Pokrećemo: linijski_editor -->
-<span class="oznaka p">Pokrećemo</span>
-
-## `linijski_editor.cpp`
-
-Isti editor napisan dva puta: nad `std::list` i nad našom `DvostrukaLista`.
-
-```text
-echo "iAiB<biC" | ./linijski_editor
-```
-
-Ručno: `A`, `AB`, kursor levo (`A|B`), `b` briše `A`, a `iC` umeće ispred `B`.
-
----
-
-<!-- [195] Rezultat: editor -->
-<div class="izlaz">
-
-```text
-Komande:              iAiB<biC
-std::list:            CB
-DvostrukaLista:       CB
-```
-
-</div>
-
-Obe implementacije daju isto. Razlika je u kursoru: iterator kod `std::list`, pokazivač na čvor kod nas.
-
-Pri `d` pamtimo sledbenika **pre** brisanja — ista zamka kao malopre.
-
----
-
-<!-- [196] Pitanje -->
-<!-- .slide: data-background-color="#fdf3dc" -->
-<span class="oznaka p">Pitanje</span>
-
-Linija je prazna, kursor na kraju. Komande: `iXiY<iZ>b`
-
-Koji tekst ostaje u liniji?
-
-<ul class="opcije">
-<li><b>A</b><code>XYZ</code></li>
-<li><b>B</b><code>XZY</code></li>
-<li><b>C</b><code>XZ</code></li>
-<li><b>D</b><code>XY</code></li>
-</ul>
-
----
-
-<!-- [197] Odgovor -->
-<!-- .slide: data-background-color="#e6f3ea" -->
-<span class="oznaka o">Odgovor</span>
-
-<span class="tacno">C</span>
-
-| komanda | `iX` | `iY` | `<` | `iZ` | `>` | `b` |
-| --- | --- | --- | --- | --- | --- | --- |
-| linija | `X\|` | `XY\|` | `X\|Y` | `XZ\|Y` | `XZY\|` | `XZ\|` |
-
-Znak `|` je kursor. Poslednje `b` briše znak **levo** od kursora, a to je `Y`.
 
 ---
 

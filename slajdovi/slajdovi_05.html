@@ -1,0 +1,2008 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stek</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap&subset=latin-ext" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/theme/white.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/github.min.css">
+<style>
+
+:root {
+  --tekst: #1f2328;
+  --blago: #5b6470;
+  --akcenat: #1d5fa8;
+  --element: #dbe8f7;
+  --rezerva: #eef0f3;
+  --novo: #ffe2a8;
+  --lose: #c0392b;
+  --dobro: #1f7a3f;
+  --pitanje-bg: #fdf3dc;
+  --odgovor-bg: #e6f3ea;
+  --r-main-font: "Source Sans 3", system-ui, sans-serif;
+  --r-heading-font: "Source Sans 3", system-ui, sans-serif;
+  --r-code-font: "JetBrains Mono", ui-monospace, monospace;
+  --r-main-color: var(--tekst);
+  --r-heading-color: var(--tekst);
+  --r-link-color: var(--akcenat);
+  --r-main-font-size: 34px;
+}
+body { background: #fff; }
+.reveal h1, .reveal h2, .reveal h3 { text-transform: none; font-weight: 700; letter-spacing: 0; }
+.reveal h2 { font-size: 1.45em; margin-bottom: 0.6em; }
+.reveal h3 { font-size: 1.05em; color: var(--blago); }
+.reveal p, .reveal li { line-height: 1.35; }
+.reveal .slides section { text-align: left; }
+.reveal .centar { text-align: center; }
+.reveal pre { width: 100%; font-size: 0.74em; box-shadow: none; border: 1px solid #d8dde3; border-radius: 6px; }
+.reveal pre code { background: #fff; max-height: 560px; padding: 14px 18px; line-height: 1.45; }
+.reveal code { font-family: var(--r-code-font); }
+.reveal :not(pre) > code { background: #eef1f5; padding: 0 0.2em; border-radius: 4px; font-size: 0.9em; white-space: nowrap; }
+.reveal .hljs-ln-numbers { color: #aab; padding-right: 0.8em !important; }
+.reveal pre table, .reveal table.hljs-ln { font-size: 1em !important; margin: 0 !important; }
+.reveal pre table td { padding: 0 !important; border: 0 !important; }
+.reveal .mali pre { font-size: 0.6em; }
+.reveal .hljs.has-highlights tr:not(.highlight-line) { opacity: 0.22 !important; }
+.reveal .hljs.has-highlights tr.highlight-line td.hljs-ln-code { background: #fff1bf; }
+.reveal .mali pre code { line-height: 1.3; max-height: 600px; }
+.reveal h2 code { background: none !important; padding: 0 !important; font-size: 0.95em; }
+.reveal .sitno { font-size: 0.7em; color: var(--blago); }
+.reveal .oznaka { display: inline-block; font-size: 0.55em; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 0.15em 0.6em; border-radius: 999px; margin-bottom: 0.4em; }
+.reveal .oznaka.p { background: #f5d48a; color: #5a3d00; }
+.reveal .oznaka.o { background: #a9dbb9; color: #0f4424; }
+.reveal .opcije { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4em 1.2em; list-style: none; margin: 0.6em 0 0; padding: 0; }
+.reveal .opcije li { background: #fff; border: 2px solid #e2c98f; border-radius: 8px; padding: 0.3em 0.6em; font-size: 0.85em; }
+.reveal .opcije li b { color: var(--akcenat); margin-right: 0.4em; }
+.reveal .tacno { color: var(--dobro); font-weight: 700; }
+.reveal .netacno { color: var(--lose); font-weight: 700; }
+.reveal .okvir { border-left: 6px solid var(--akcenat); background: #f3f7fc; padding: 0.5em 0.8em; border-radius: 0 8px 8px 0; }
+.reveal .dve { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; align-items: start; }
+.reveal .f { font-size: 0.9em; }
+.reveal table { font-size: 0.85em; margin: 0.4em 0; }
+.reveal table th { border-bottom: 2px solid #bbb; }
+.reveal table td, .reveal table th { padding: 0.25em 0.8em; }
+
+/* mapa casa */
+.reveal .mapa { list-style: none; padding: 0; margin: 0.4em 0 0; }
+.reveal .mapa li { padding: 0.35em 0.7em; margin: 0.25em 0; border-radius: 8px; color: #9aa1a9; border: 2px solid transparent; }
+.reveal .mapa li.sad { color: var(--tekst); border-color: var(--akcenat); background: #f3f7fc; font-weight: 600; }
+.reveal .mapa li.gotovo { color: var(--blago); }
+.reveal .mapa li.gotovo::before { content: "\2713  "; color: var(--dobro); }
+
+/* niz kao kutije */
+.reveal .niz { display: flex; gap: 0; margin: 0.3em 0 1.1em; align-items: flex-end; }
+.reveal .niz .ime { font-family: var(--r-code-font); font-size: 0.6em; color: var(--blago); width: 6.5em; align-self: center; }
+.reveal .c { position: relative; width: 74px; height: 64px; border: 2px solid #3d4650; margin-left: -2px;
+  display: flex; align-items: center; justify-content: center; font-family: var(--r-code-font); font-size: 0.72em;
+  background: var(--element); }
+.reveal .c[data-i]::after { content: attr(data-i); position: absolute; bottom: -1.5em; font-size: 0.6em; color: var(--blago); }
+.reveal .c.r { background: repeating-linear-gradient(45deg, var(--rezerva), var(--rezerva) 6px, #e1e4e8 6px, #e1e4e8 12px); color: #9aa1a9; }
+.reveal .c.n { background: var(--novo); }
+.reveal .c.x { background: #fff; border-style: dashed; color: #c3c8ce; }
+.reveal .c.prazno { background: #fff; }
+.reveal .niz.gore { margin-top: 1.6em; margin-bottom: 1.6em; }
+.reveal .c[data-g]::before { content: attr(data-g) " \25BE"; position: absolute; top: -1.6em; font-size: 0.72em; font-weight: 600; color: var(--akcenat); white-space: nowrap; }
+
+/* izlaz programa */
+.reveal .izlaz pre { font-size: 0.66em; }
+.reveal .tab-mali table { font-size: 0.72em; }
+.reveal .tab-mali td, .reveal .tab-mali th { padding: 0.2em 0.55em; text-align: center; }
+.reveal .tab-mali td:first-child, .reveal .tab-mali th:first-child { text-align: left; }
+.reveal .mono-izlaz { font-family: var(--r-code-font); font-size: 0.8em; }
+
+/* ---- stek, uspravno ---- */
+.reveal .stk { display: flex; flex-direction: column-reverse; align-items: flex-start; margin: 0.3em 0; }
+.reveal .stk .pod { width: 170px; height: 8px; background: #3d4650; border-radius: 2px; }
+.reveal .stk .e { position: relative; box-sizing: border-box; width: 170px; height: 54px; border: 2px solid #3d4650;
+  margin-bottom: -2px; background: var(--element); display: flex; align-items: center; justify-content: center;
+  font-family: var(--r-code-font); font-size: 0.72em; }
+.reveal .stk .e.n { background: var(--novo); }
+.reveal .stk .e.vrh::after, .reveal .stk .e.dno::before { position: absolute; left: calc(100% + 14px); top: 50%;
+  transform: translateY(-50%); font-family: var(--r-main-font); font-size: 0.85em; font-weight: 600; white-space: nowrap; }
+.reveal .stk .e.vrh::after { content: "\2190  vrh"; color: var(--akcenat); }
+.reveal .stk .e.dno::before { content: "\2190  dno"; color: var(--blago); }
+.reveal .stk .e.vrh.dno::after { content: "\2190  vrh i dno"; }
+.reveal .stk .e.vrh.dno::before { content: none; }
+.reveal .stk .prazno-t { font-size: 0.6em; color: var(--blago); margin-bottom: 0.4em; }
+.reveal .stk.sirok .e, .reveal .stk.sirok .pod { width: 360px; }
+.reveal .stk.sirok .e { font-family: var(--r-main-font); font-size: 0.68em; }
+.reveal .stk.mali .e, .reveal .stk.mali .pod { width: 104px; }
+.reveal .stk.mali .e { height: 32px; font-size: 0.5em; }
+.reveal .stk.mali .pod { height: 5px; }
+
+/* ---- mapa za pretragu ---- */
+.reveal .mreza { display: grid; grid-template-columns: repeat(5, 58px); grid-auto-rows: 58px; border: 2px solid #3d4650; width: max-content; margin: 0.3em 0; }
+.reveal .mreza span { box-sizing: border-box; border: 1px solid #9aa1a9; display: flex; align-items: center; justify-content: center;
+  font-family: var(--r-code-font); font-size: 0.6em; background: #fff; }
+.reveal .mreza span.z { background: #3d4650; border-color: #3d4650; }
+.reveal .mreza span.s { background: var(--element); }
+.reveal .mreza span.v { background: var(--novo); font-weight: 700; }
+.reveal .mreza span.i { background: #c8cdd4; }
+.reveal .mreza span.cilj { box-shadow: inset 0 0 0 4px #1f7a3f; }
+.reveal .uz3 { display: grid; grid-template-columns: auto auto 1fr; gap: 1.1em; align-items: start; }
+.reveal .uz3 p, .reveal .uz3 li { font-size: 0.9em; }
+
+/* ---- dijagrami povezanih lista (kao u glavi 4) ---- */
+.reveal .lst { position: relative; font-family: var(--r-code-font); font-size: 24px; margin: 0.2em 0 0.3em; }
+.reveal .lst .ar { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+.reveal .lst .ar path.a { fill: none; stroke: #1d5fa8; stroke-width: 2.5; marker-end: url(#vh); }
+.reveal .lst .ar circle.a { fill: #1d5fa8; stroke: none; }
+.reveal .lst .ar path.nv { stroke: #d9822b; marker-end: url(#vho); }
+.reveal .lst .ar circle.nv { fill: #d9822b; }
+.reveal .lst .cv { position: absolute; width: 108px; height: 52px; display: flex; box-sizing: border-box;
+  border: 2px solid #3d4650; background: var(--element); }
+.reveal .lst .cv .pd { flex: 1; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+.reveal .lst .cv .pk { width: 42px; border-left: 2px solid #3d4650; background: #eef0f3; position: relative; }
+.reveal .lst .cv .pk.nul::after { content: ""; position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+  background: linear-gradient(to top right, transparent calc(50% - 1.5px), #3d4650 calc(50% - 1.5px), #3d4650 calc(50% + 1.5px), transparent calc(50% + 1.5px)); }
+.reveal .lst .cv.novi { background: var(--novo); }
+.reveal .lst .cv.novi .pd { background: var(--novo); }
+.reveal .lst .cv.mrtav { border-color: #9aa1a9; border-style: dashed; background: #fff; color: #9aa1a9; }
+.reveal .lst .cv.mrtav .pd, .reveal .lst .cv.mrtav .pk { background: #fff; }
+.reveal .lst .vr { position: absolute; width: 52px; height: 52px; }
+.reveal .lst .vr .vn { position: absolute; left: -30px; right: -30px; top: -1.45em; text-align: center; color: #1d5fa8; font-size: 0.8em; white-space: nowrap; }
+.reveal .lst .vr .vc { position: absolute; left: 0; top: 0; right: 0; bottom: 0; box-sizing: border-box; border: 2px solid #1d5fa8; background: #f3f7fc; }
+.reveal .lst .mk { position: absolute; width: 80px; text-align: center; font-size: 0.8em; font-weight: 600; color: #1d5fa8; line-height: 1.1; }
+.reveal .lst .mk::before { content: "\25B2"; display: block; font-size: 0.8em; }
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="vh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d5fa8"/></marker>
+<marker id="vho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d9822b"/></marker>
+</defs></svg>
+<div class="reveal"><div class="slides">
+<section data-markdown data-separator="^\n---\n$" data-separator-vertical="^\n--\n$">
+<textarea data-template>
+
+<!-- [1] Stek -->
+<!-- .slide: class="centar" -->
+# Stek
+
+### Uvod u strukture podataka · Glava 5
+
+---
+
+<!-- [2] Plan -->
+## Plan
+
+<ol class="mapa">
+<li class="sad">1. Stek kao apstraktni tip, stek nad nizom</li>
+<li>2. Stek nad listom, <code>std::stack</code>, programski stek</li>
+<li>3. Primene: zagrade i pretraga u dubinu</li>
+</ol>
+
+---
+
+<!-- [3] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+Koristili ste `std::stack`:
+
+```cpp
+std::stack<int> s;
+s.push(4);
+s.push(7);
+s.push(2);
+int x = s.pop();
+std::cout << x;
+```
+
+<ul class="opcije">
+<li><b>A</b><code>2</code></li>
+<li><b>B</b><code>4</code></li>
+<li><b>C</b>greška pri prevođenju</li>
+<li><b>D</b>nedefinisano ponašanje</li>
+</ul>
+
+---
+
+<!-- [4] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">C</span> — `pop()` ne vraća ništa (`void`):
+
+```text
+error: void value not ignored as it ought to be
+```
+
+Čitanje vrha i uklanjanje vrha su **dve** operacije: `top()`, pa `pop()`.
+
+<div class="okvir">Danas: šta je stek, kako se pravi od struktura koje već imamo, i gde se krije u programima koje pišete.</div>
+
+---
+
+<!-- [5] Dugme Nazad -->
+## Dugme „Nazad“
+
+<div class="dve">
+<div>
+
+<div class="stk"><div class="pod" data-id="pod"></div><div class="e dno" data-id="pa">A</div><div class="e vrh" data-id="pb">B</div></div>
+
+<p class="sitno">zapamćene stranice; trenutno smo na C</p>
+
+</div>
+<div>
+
+- Otvorili smo redom A, B, C.
+- Pri prelasku na novu stranicu **pamtimo** onu koju napuštamo.
+- „Nazad“: uzimamo **poslednju** zapamćenu — B, pa A.
+- Ostale zapamćene stranice nas u tom trenutku ne zanimaju.
+
+</div>
+</div>
+
+Isto pravilo: poništavanje izmena (eng. *undo*) u editoru, odlaganje posla zbog onog koji se pojavio kasnije.
+
+---
+
+<!-- [6] Stek i LIFO -->
+## Stek (eng. *stack*)
+
+<div class="dve">
+<div>
+
+<div class="stk"><div class="pod" data-id="pod"></div><div class="e dno" data-id="s0">a<sub>0</sub></div><div class="e" data-id="s1">a<sub>1</sub></div><div class="e" data-id="s2">…</div><div class="e vrh" data-id="s3">a<sub>n−1</sub></div></div>
+
+</div>
+<div>
+
+- Elementi se dodaju, uklanjaju i čitaju **samo na jednom kraju** — na *vrhu* (eng. *top*).
+- Suprotan kraj je *dno* (eng. *bottom*).
+- Kao gomila tanjira: novi ide na vrh, uzima se onaj sa vrha.
+
+<div class="okvir"><b>LIFO</b> (eng. <i>last in, first out</i>): poslednji ubačen — prvi izbačen.</div>
+
+</div>
+</div>
+
+---
+
+<!-- [7] Zapis stanja -->
+## Stek kao apstraktni tip podatka
+
+Stanje steka sa $n$ elemenata zapisujemo od **dna ka vrhu**:
+
+<div class="f">
+$$S = \langle a_0, a_1, \dots, a_{n-1} \rangle$$
+</div>
+
+- Element $a_0$ je na dnu, element $a_{n-1}$ na vrhu. Prazan stek: $\langle\rangle$.
+- Primer: $\langle 4, 7, 2 \rangle$ — dno je 4, vrh je 2.
+- Zapis govori o **redosledu**, a ne o rasporedu u memoriji. Stek može biti nad nizom, nad listom, nad nečim trećim — korisniku je dovoljno da zna operacije.
+
+---
+
+<!-- [8] Namerno sužen interfejs -->
+## Šta stek **ne** ume — namerno
+
+U odnosu na `std::vector` i `std::list`, interfejs steka je sužen:
+
+- nema pristupa elementu na proizvoljnoj poziciji (`s[i]`),
+- nema umetanja i brisanja u sredini,
+- nema obilaska.
+
+Element koji nije na vrhu postaje dostupan tek kad se uklone svi elementi iznad njega.
+
+<div class="okvir">Ograničenje nije mana: ono izražava <b>način upotrebe</b>. Ko vidi <code>Stek</code> u kodu, zna kojim redom se elementi obrađuju.</div>
+
+---
+
+<!-- [9] Operacije -->
+## Operacije
+
+| operacija | značenje | preduslov | STL |
+| --- | --- | --- | --- |
+| `ubaci(x)` | dodaje `x` na vrh | nema | `push` |
+| `izbaci()` | uklanja element sa vrha, **ne vraća** ga | stek nije prazan | `pop` |
+| `vrh()` | daje element na vrhu, ne uklanja ga | stek nije prazan | `top` |
+| `prazan()` | da li je $n = 0$ | nema | `empty` |
+| `velicina()` | broj elemenata $n$ | nema | `size` |
+
+Konstruktor daje prazan stek, a destruktor oslobađa memoriju — to nisu operacije apstraktnog tipa.
+
+---
+
+<!-- [10] Ubaci i izbaci -->
+<!-- .slide: data-auto-animate -->
+## `ubaci` i `izbaci`
+
+<div class="dve">
+<div style="min-height:330px">
+
+<div class="stk"><div class="pod" data-id="pod"></div><div class="e n vrh dno" data-id="e4">4</div></div>
+
+</div>
+<div>
+
+```cpp [1]
+stek.ubaci(4);
+stek.ubaci(7);
+stek.ubaci(2);
+stek.izbaci();
+```
+
+$\langle 4 \rangle$ — jedini element je i dno i vrh
+
+</div>
+</div>
+
+---
+
+<!-- [11] Ubaci i izbaci -->
+<!-- .slide: data-auto-animate -->
+## `ubaci` i `izbaci`
+
+<div class="dve">
+<div style="min-height:330px">
+
+<div class="stk"><div class="pod" data-id="pod"></div><div class="e dno" data-id="e4">4</div><div class="e n vrh" data-id="e7">7</div></div>
+
+</div>
+<div>
+
+```cpp [2]
+stek.ubaci(4);
+stek.ubaci(7);
+stek.ubaci(2);
+stek.izbaci();
+```
+
+$\langle 4, 7 \rangle$
+
+</div>
+</div>
+
+---
+
+<!-- [12] Ubaci i izbaci -->
+<!-- .slide: data-auto-animate -->
+## `ubaci` i `izbaci`
+
+<div class="dve">
+<div style="min-height:330px">
+
+<div class="stk"><div class="pod" data-id="pod"></div><div class="e dno" data-id="e4">4</div><div class="e" data-id="e7">7</div><div class="e n vrh" data-id="e2">2</div></div>
+
+</div>
+<div>
+
+```cpp [3]
+stek.ubaci(4);
+stek.ubaci(7);
+stek.ubaci(2);
+stek.izbaci();
+```
+
+$\langle 4, 7, 2 \rangle$ — vrh je 2
+
+</div>
+</div>
+
+---
+
+<!-- [13] Ubaci i izbaci -->
+<!-- .slide: data-auto-animate -->
+## `ubaci` i `izbaci`
+
+<div class="dve">
+<div style="min-height:330px">
+
+<div class="stk"><div class="pod" data-id="pod"></div><div class="e dno" data-id="e4">4</div><div class="e vrh" data-id="e7">7</div></div>
+
+</div>
+<div>
+
+```cpp [4]
+stek.ubaci(4);
+stek.ubaci(7);
+stek.ubaci(2);
+stek.izbaci();
+```
+
+$\langle 4, 7 \rangle$ — vrh je opet 7; 4 je dostupna tek posle još jednog izbacivanja
+
+</div>
+</div>
+
+---
+
+<!-- [14] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+Prazan stek; redom:
+
+```cpp
+s.ubaci(1);  s.ubaci(2);  s.izbaci();
+s.ubaci(3);  s.ubaci(4);  s.izbaci();
+s.ubaci(5);
+```
+
+Koje je stanje steka (zapis od dna ka vrhu)?
+
+<ul class="opcije">
+<li><b>A</b>$\langle 1, 3, 5 \rangle$</li>
+<li><b>B</b>$\langle 5, 3, 1 \rangle$</li>
+<li><b>C</b>$\langle 3, 4, 5 \rangle$</li>
+<li><b>D</b>$\langle 1, 3, 4, 5 \rangle$</li>
+</ul>
+
+---
+
+<!-- [15] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">A</span> — $\langle 1, 3, 5 \rangle$, vrh je 5.
+
+<div class="tab-mali">
+
+| operacija | `u(1)` | `u(2)` | `i()` | `u(3)` | `u(4)` | `i()` | `u(5)` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| stanje | 1 | 1 2 | 1 | 1 3 | 1 3 4 | 1 3 | 1 3 5 |
+
+</div>
+
+- B je isti stek, zapisan od vrha — u našem zapisu dno je levo.
+- C se dobija kad `izbaci` uklanja **najstariji** element. Takva struktura postoji — red, glava 6.
+
+---
+
+<!-- [16] Čitanje i uklanjanje -->
+## Vrednost sa vrha: prvo pročitaj, pa izbaci
+
+```cpp
+int x = stek.vrh();
+stek.izbaci();
+```
+
+- `izbaci` i `vrh` imaju **preduslov**: stek nije prazan.
+- Proveravamo ga kao i do sada: `assert(!prazan());`
+- `assert` se pri prevođenju može isključiti (`-DNDEBUG`). Ako prazan stek može da nastane i u ispravnom programu, korisnik pita `prazan()` **pre** pristupa vrhu.
+
+---
+
+<!-- [17] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+Stek je $\langle 4, 7, 2 \rangle$. Neko je zamenio redosled dve naredbe u petlji:
+
+```cpp
+while (!stek.prazan()) {
+    stek.izbaci();
+    std::cout << stek.vrh() << ' ';
+}
+```
+
+Šta se dešava?
+
+<ul class="opcije">
+<li><b>A</b>ispisuje <code>2 7 4</code></li>
+<li><b>B</b>ispisuje <code>7 4</code></li>
+<li><b>C</b>program se prekida na <code>assert</code></li>
+<li><b>D</b>beskonačna petlja</li>
+</ul>
+
+---
+
+<!-- [18] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">C</span> — posle izbacivanja broja 4 stek je prazan, a petlja još poziva `vrh()`.
+
+```text
+program: stek.hpp:32: T&amp; Stek<T>::vrh() [with T = int]:
+      Assertion `!prazan()' failed.
+Aborted (core dumped)
+```
+
+<div class="okvir">Uslov petlje štiti oba poziva samo ako se <code>vrh()</code> poziva <b>pre</b> <code>izbaci()</code>.</div>
+
+---
+
+<!-- [19] Invarijanta steka -->
+## Invarijanta steka
+
+<div class="okvir">
+
+**Invarijanta.** Stek sadrži tačno one elemente koji su ubačeni, a nisu izbačeni, u redosledu ubacivanja: najranije ubačen među njima je na dnu, poslednji ubačen na vrhu.
+
+</div>
+
+- Prazan stek je ispunjava. `ubaci` dodaje iza svih — novi postaje vrh. `izbaci` uklanja baš poslednjeg. Ostale operacije ne menjaju stek.
+- Iz nje sledi LIFO: element izlazi tek pošto izađu svi ubačeni posle njega.
+- Ne zavisi od načina čuvanja elemenata. Svaka implementacija ima i **svoju** invarijantu.
+
+Apstraktni tip kaže **šta** operacije rade, a ne koliko koštaju.
+
+---
+
+<!-- [20] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+Pravimo stek od dinamičkog niza (glava 3). Koji element niza proglašavamo vrhom?
+
+<ul class="opcije">
+<li><b>A</b>onaj na poziciji <code>0</code></li>
+<li><b>B</b>onaj na poziciji <code>velicina() - 1</code></li>
+<li><b>C</b>svejedno, sve operacije su ionako $O(1)$</li>
+<li><b>D</b>srednji, da bi oba kraja bila blizu</li>
+</ul>
+
+---
+
+<!-- [21] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">B</span> — **kraj** niza.
+
+<div class="niz gore"><span class="ime">podaci</span><span class="c " data-i="0">4</span><span class="c " data-i="1">7</span><span class="c " data-i="2" data-g="vrh">2</span><span class="c r" data-i="3"></span><span class="c r" data-i="4"></span></div>
+
+- Vrh na kraju: `ubaci` je `dodaj`, `izbaci` je brisanje poslednjeg — ništa se ne pomera.
+- Vrh na početku: `umetni(0, x)` i `obrisi(0)` pomeraju **sve** elemente — $O(n)$.
+
+---
+
+<!-- [22] Stek nad nizom -->
+<!-- .slide: data-auto-animate -->
+## Stek nad dinamičkim nizom
+
+<div class="niz gore"><span class="ime">podaci</span><span class="c " data-i="0" data-id="a0">4</span><span class="c " data-i="1" data-g="vrh" data-id="a1">7</span><span class="c r" data-i="2" data-id="a2"></span><span class="c r" data-i="3" data-id="a3"></span></div>
+
+```cpp 
+stek.ubaci(2);
+stek.izbaci();
+```
+
+Stanje $\langle 4, 7 \rangle$, kapacitet 4. Šrafirana polja su slobodan kapacitet i **ne pripadaju** steku.
+
+---
+
+<!-- [23] Stek nad nizom -->
+<!-- .slide: data-auto-animate -->
+## Stek nad dinamičkim nizom
+
+<div class="niz gore"><span class="ime">podaci</span><span class="c " data-i="0" data-id="a0">4</span><span class="c " data-i="1" data-id="a1">7</span><span class="c n" data-i="2" data-g="vrh" data-id="a2">2</span><span class="c r" data-i="3" data-id="a3"></span></div>
+
+```cpp [1]
+stek.ubaci(2);
+stek.izbaci();
+```
+
+`ubaci(2)` je `podaci.dodaj(2)`: upis na prvo slobodno mesto. Vrh se pomera.
+
+---
+
+<!-- [24] Stek nad nizom -->
+<!-- .slide: data-auto-animate -->
+## Stek nad dinamičkim nizom
+
+<div class="niz gore"><span class="ime">podaci</span><span class="c " data-i="0" data-id="a0">4</span><span class="c " data-i="1" data-g="vrh" data-id="a1">7</span><span class="c r" data-i="2" data-id="a2">2</span><span class="c r" data-i="3" data-id="a3"></span></div>
+
+```cpp [2]
+stek.ubaci(2);
+stek.izbaci();
+```
+
+`izbaci()` je `podaci.obrisi(velicina() - 1)`: veličina se smanji. Vrednost 2 je još u memoriji, ali više ne pripada steku.
+
+---
+
+<!-- [25] Invarijanta steka nad nizom -->
+## Invarijanta steka nad nizom
+
+<div class="okvir">
+
+Ako je $n$ = `podaci.velicina()`, stek ima $n$ elemenata na pozicijama $0, 1, \dots, n-1$ niza `podaci`. Pozicija $0$ je dno, pozicija $n-1$ vrh. Pri tome važi i invarijanta dinamičkog niza.
+
+</div>
+
+- Pozicija vrha se **ne čuva** posebno: računa se iz veličine niza. Ni broj elemenata steka ne čuvamo posebno.
+- Nema dva podatka koja opisuju isto stanje, pa nema ni šta da se usklađuje.
+
+---
+
+<!-- [26] Klasa Stek -->
+<!-- .slide: class="mali" -->
+## Klasa `Stek<T>`
+
+```cpp [16-17|8|10-14|4-6]
+template <typename T>
+class Stek {
+public:
+    Stek() = default;
+    Stek(const Stek&amp;) = delete;
+    Stek&amp; operator=(const Stek&amp;) = delete;
+
+    void ubaci(const T&amp; vrednost) { podaci.dodaj(vrednost); }
+
+    void izbaci()
+    {
+        assert(!prazan());
+        podaci.obrisi(podaci.velicina() - 1);
+    }
+    // vrh, prazan, velicina: sledeći slajd
+private:
+    DinamickiNiz<T> podaci;
+};
+```
+
+<p class="sitno">Stek ne čuva elemente sam: sve radi <code>DinamickiNiz</code>, uključujući proširivanje kapaciteta.</p>
+
+---
+
+<!-- [27] vrh, prazan, velicina -->
+## `vrh`, `prazan`, `velicina`
+
+```cpp [1-5|7-11|13-14]
+T&amp; vrh()
+{
+    assert(!prazan());
+    return podaci[podaci.velicina() - 1];
+}
+
+const T&amp; vrh() const
+{
+    assert(!prazan());
+    return podaci[podaci.velicina() - 1];
+}
+
+bool prazan() const { return podaci.velicina() == 0; }
+std::size_t velicina() const { return podaci.velicina(); }
+```
+
+`stek.vrh() = 9;` je dozvoljeno: menja se vrednost, ne redosled. Nad `const` stekom vrh se samo čita, bez kopiranja.
+
+---
+
+<!-- [28] Adapter -->
+## Prilagođavanje interfejsa (adapter)
+
+| `Stek<T>` — javno | `DinamickiNiz<T> podaci` — privatno |
+| --- | --- |
+| `ubaci(x)` | `dodaj(x)` |
+| `izbaci()` | `obrisi(velicina() - 1)` |
+| `vrh()` | `operator[](velicina() - 1)` |
+| `prazan()`, `velicina()` | `velicina()` |
+| — | `umetni(i, x)`, `obrisi(i)`, `operator[](i)` |
+
+- Dinamički niz ume više; stek izlaže **samo** ono što odgovara LIFO pravilu.
+- Član `podaci` je privatan, pa korisnik ne može da „zaobiđe“ stek.
+- Isti postupak koristi i standardna biblioteka: `std::stack` je adapter.
+
+---
+
+<!-- [29] Konstruktor, destruktor, kopiranje -->
+## `= default`, bez destruktora, `= delete`
+
+- `Stek() = default;` — prevodilac pravi konstruktor koji pravi prazan `podaci`. Stek počinje prazan.
+- Destruktor **ne pišemo**: kad stek prestane da postoji, poziva se destruktor člana `podaci`, koji oslobađa blok.
+- To je RAII: klasa koja memoriju drži preko člana, ne mora sama da je oslobađa.
+- Kopiranje je zabranjeno, ali se može proširiti (vežbe).
+
+---
+
+<!-- [30] Zamka -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Zamka</span>
+
+Obrišemo red `Stek() = default;` iz klase. Šta se dešava sa
+
+```cpp
+Stek<int> s;
+s.ubaci(1);
+```
+
+<ul class="opcije">
+<li><b>A</b>radi isto kao ranije</li>
+<li><b>B</b>greška pri prevođenju</li>
+<li><b>C</b>prevodi se, ali <code>s</code> nije prazan</li>
+<li><b>D</b>curi memorija</li>
+</ul>
+
+---
+
+<!-- [31] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">B</span>
+
+```text
+error: no matching function for call to 'Stek<int>::Stek()'
+```
+
+Klasa koja deklariše **bilo koji** konstruktor — pa i obrisani konstruktor kopije — više nema podrazumevani konstruktor.
+
+Zato ga tražimo izričito: `Stek() = default;`.
+
+---
+
+<!-- [32] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+Stek je nad nizom početnog kapaciteta 4.
+
+```cpp
+Stek<int> s;
+s.ubaci(1);  s.ubaci(2);  s.ubaci(3);  s.ubaci(4);
+int&amp; v = s.vrh();
+s.ubaci(5);
+std::cout << v;
+```
+
+<ul class="opcije">
+<li><b>A</b><code>4</code></li>
+<li><b>B</b><code>5</code></li>
+<li><b>C</b>nedefinisano ponašanje</li>
+<li><b>D</b>greška pri prevođenju</li>
+</ul>
+
+---
+
+<!-- [33] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">C</span> — `v` je referenca na element **unutrašnjeg niza**.
+
+- Peto `ubaci` zatiče pun niz: realokacija. Elementi prelaze u novi blok, stari se oslobađa.
+- `v` sada visi. Kod nas, bez sanitajzera: svaki put drugi broj (npr. `-1076666204`). Sa sanitajzerom: `heap-use-after-free`.
+
+<div class="okvir">Ako vrednost sa vrha treba i posle izmene steka, sačuvaj <b>kopiju</b>: <code>int v = s.vrh();</code></div>
+
+---
+
+<!-- [34] Složenost -->
+## Koliko koštaju operacije
+
+| operacija | složenost | zašto |
+| --- | --- | --- |
+| `ubaci` | amortizovano $O(1)$ | $O(n)$ samo pri realokaciji (glava 3) |
+| `izbaci` | $O(1)$ | briše se poslednji: ništa se ne pomera, kapacitet se ne smanjuje |
+| `vrh`, `prazan`, `velicina` | $O(1)$ | jedno čitanje |
+
+```cpp
+while (!stek.prazan()) {          // stek <4, 7, 2>
+    std::cout << stek.vrh() << ' ';
+    stek.izbaci();
+}                                 // ispis: 2 7 4
+```
+
+---
+
+<!-- [35] Blok 1 — ukratko -->
+## Blok 1 — ukratko
+
+- **Stek**: dodaje se, uklanja i čita samo na vrhu — LIFO. Zapis $\langle a_0, \dots \rangle$ ide od dna ka vrhu.
+- Interfejs je namerno sužen: `ubaci`, `izbaci`, `vrh`, `prazan`, `velicina`.
+- `izbaci` ne vraća vrednost; `izbaci` i `vrh` traže neprazan stek (`assert`).
+- **Nad nizom**: vrh je kraj niza; `Stek<T>` je **adapter** oko `DinamickiNiz<T>`; bez destruktora (RAII).
+- Referenca na vrh važi samo do sledeće izmene steka.
+
+<p class="sitno">U knjizi: odeljci „Stek kao apstraktni tip podatka“ i „Stek nad dinamičkim nizom“.</p>
+
+---
+
+<!-- [36] Plan -->
+## Plan
+
+<ol class="mapa">
+<li class="gotovo">1. Stek kao apstraktni tip, stek nad nizom</li>
+<li class="sad">2. Stek nad listom, <code>std::stack</code>, programski stek</li>
+<li>3. Primene: zagrade i pretraga u dubinu</li>
+</ol>
+
+---
+
+<!-- [37] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+Pravimo stek od jednostruko povezane liste. Gde je vrh?
+
+<ul class="opcije">
+<li><b>A</b>na početku liste</li>
+<li><b>B</b>na kraju liste</li>
+<li><b>C</b>svejedno</li>
+<li><b>D</b>na kraju, ako lista čuva i pokazivač na poslednji čvor</li>
+</ul>
+
+---
+
+<!-- [38] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">A</span> — na **početku**: `dodaj_na_pocetak` i `obrisi_sa_pocetka` su $O(1)$.
+
+- Na kraju: ubacivanje bi i moglo u $O(1)$ (uz pokazivač na poslednji čvor), ali **brisanje** poslednjeg čvora traži njegovog prethodnika — obilazak, $O(n)$.
+- Zato je D zamka: pokazivač na poslednji čvor ne pomaže pri izbacivanju.
+
+---
+
+<!-- [39] Stek nad listom -->
+## Stek $\langle 4, 7, 2 \rangle$ nad listom
+
+<div class="lst" data-id="L" style="width:1150px;height:150px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv " data-id="n2" style="left:96px;top:44px"><span class="pd">2</span><span class="pk"></span></div><div class="mk" data-id="mn2" style="left:110px;top:102px;width:80px">vrh</div><div class="cv " data-id="n7" style="left:256px;top:44px"><span class="pd">7</span><span class="pk"></span></div><div class="cv " data-id="n4" style="left:416px;top:44px"><span class="pd">4</span><span class="pk nul"></span></div><div class="mk" data-id="mn4" style="left:430px;top:102px;width:80px">dno</div><svg class="ar" width="1150" height="150" viewBox="0 0 1150 150"><path d="M26,70 L96,70" class="a "/><circle cx="26" cy="70" r="5" class="a "/><path d="M183,70 L256,70" class="a "/><circle cx="183" cy="70" r="5" class="a "/><path d="M343,70 L416,70" class="a "/><circle cx="343" cy="70" r="5" class="a "/></svg></div>
+
+<div class="okvir">
+
+**Invarijanta.** Ako stek ima $n$ elemenata, lista `podaci` ima $n$ čvorova; prvi čvor je vrh, poslednji je dno. Pri tome važi i invarijanta liste.
+
+</div>
+
+Redosled je obrnut u odnosu na zapis: lista od početka sadrži $a_{n-1}, \dots, a_0$.
+
+---
+
+<!-- [40] Ubaci i izbaci nad listom -->
+<!-- .slide: data-auto-animate -->
+## `ubaci` i `izbaci` nad listom
+
+<div class="lst" data-id="L" style="width:1150px;height:170px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv " data-id="n2" style="left:96px;top:44px"><span class="pd">2</span><span class="pk"></span></div><div class="mk" data-id="mn2" style="left:110px;top:102px;width:80px">vrh</div><div class="cv " data-id="n7" style="left:256px;top:44px"><span class="pd">7</span><span class="pk"></span></div><div class="cv " data-id="n4" style="left:416px;top:44px"><span class="pd">4</span><span class="pk nul"></span></div><svg class="ar" width="1150" height="170" viewBox="0 0 1150 170"><path d="M26,70 L96,70" class="a "/><circle cx="26" cy="70" r="5" class="a "/><path d="M183,70 L256,70" class="a "/><circle cx="183" cy="70" r="5" class="a "/><path d="M343,70 L416,70" class="a "/><circle cx="343" cy="70" r="5" class="a "/></svg></div>
+
+```cpp 
+stek.ubaci(9);     // podaci.dodaj_na_pocetak(9)
+stek.izbaci();     // podaci.obrisi_sa_pocetka()
+```
+
+Stek $\langle 4, 7, 2 \rangle$.
+
+---
+
+<!-- [41] Ubaci i izbaci nad listom -->
+<!-- .slide: data-auto-animate -->
+## `ubaci` i `izbaci` nad listom
+
+<div class="lst" data-id="L" style="width:1150px;height:170px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv novi" data-id="n9" style="left:96px;top:44px"><span class="pd">9</span><span class="pk"></span></div><div class="mk" data-id="mn9" style="left:110px;top:102px;width:80px">vrh</div><div class="cv " data-id="n2" style="left:256px;top:44px"><span class="pd">2</span><span class="pk"></span></div><div class="cv " data-id="n7" style="left:416px;top:44px"><span class="pd">7</span><span class="pk"></span></div><div class="cv " data-id="n4" style="left:576px;top:44px"><span class="pd">4</span><span class="pk nul"></span></div><svg class="ar" width="1150" height="170" viewBox="0 0 1150 170"><path d="M26,70 L96,70" class="a nv"/><circle cx="26" cy="70" r="5" class="a nv"/><path d="M183,70 L256,70" class="a nv"/><circle cx="183" cy="70" r="5" class="a nv"/><path d="M343,70 L416,70" class="a "/><circle cx="343" cy="70" r="5" class="a "/><path d="M503,70 L576,70" class="a "/><circle cx="503" cy="70" r="5" class="a "/></svg></div>
+
+```cpp [1]
+stek.ubaci(9);     // podaci.dodaj_na_pocetak(9)
+stek.izbaci();     // podaci.obrisi_sa_pocetka()
+```
+
+Novi čvor pokazuje na stari vrh, a `pocetak_` na novi čvor. Ostali čvorovi se ne pomeraju.
+
+---
+
+<!-- [42] Ubaci i izbaci nad listom -->
+<!-- .slide: data-auto-animate -->
+## `ubaci` i `izbaci` nad listom
+
+<div class="lst" data-id="L" style="width:1150px;height:170px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv mrtav" data-id="n9" style="left:96px;top:44px"><span class="pd">9</span><span class="pk"></span></div><div class="cv " data-id="n2" style="left:256px;top:44px"><span class="pd">2</span><span class="pk"></span></div><div class="mk" data-id="mn2" style="left:270px;top:102px;width:80px">vrh</div><div class="cv " data-id="n7" style="left:416px;top:44px"><span class="pd">7</span><span class="pk"></span></div><div class="cv " data-id="n4" style="left:576px;top:44px"><span class="pd">4</span><span class="pk nul"></span></div><svg class="ar" width="1150" height="170" viewBox="0 0 1150 170"><path d="M183,70 L256,70" class="a "/><circle cx="183" cy="70" r="5" class="a "/><path d="M343,70 L416,70" class="a "/><circle cx="343" cy="70" r="5" class="a "/><path d="M503,70 L576,70" class="a "/><circle cx="503" cy="70" r="5" class="a "/><path d="M26,70 C26,165 201,165 256,70" class="a nv"/><circle cx="26" cy="70" r="5" class="a nv"/></svg></div>
+
+```cpp [2]
+stek.ubaci(9);     // podaci.dodaj_na_pocetak(9)
+stek.izbaci();     // podaci.obrisi_sa_pocetka()
+```
+
+`pocetak_` prelazi na sledbenika, a stari prvi čvor se oslobađa.
+
+---
+
+<!-- [43] Ubaci i izbaci nad listom -->
+<!-- .slide: data-auto-animate -->
+## `ubaci` i `izbaci` nad listom
+
+<div class="lst" data-id="L" style="width:1150px;height:170px"><div class="vr " data-id="vr" style="left:0px;top:44px"><span class="vn">pocetak_</span><span class="vc"></span></div><div class="cv " data-id="n2" style="left:96px;top:44px"><span class="pd">2</span><span class="pk"></span></div><div class="mk" data-id="mn2" style="left:110px;top:102px;width:80px">vrh</div><div class="cv " data-id="n7" style="left:256px;top:44px"><span class="pd">7</span><span class="pk"></span></div><div class="cv " data-id="n4" style="left:416px;top:44px"><span class="pd">4</span><span class="pk nul"></span></div><svg class="ar" width="1150" height="170" viewBox="0 0 1150 170"><path d="M26,70 L96,70" class="a "/><circle cx="26" cy="70" r="5" class="a "/><path d="M183,70 L256,70" class="a "/><circle cx="183" cy="70" r="5" class="a "/><path d="M343,70 L416,70" class="a "/><circle cx="343" cy="70" r="5" class="a "/></svg></div>
+
+```cpp 
+stek.ubaci(9);     // podaci.dodaj_na_pocetak(9)
+stek.izbaci();     // podaci.obrisi_sa_pocetka()
+```
+
+Ponovo $\langle 4, 7, 2 \rangle$. Obe operacije menjaju samo početak liste: $O(1)$.
+
+---
+
+<!-- [44] Kod steka nad listom -->
+## Stek nad listom: šta se menja
+
+Privatni član je `Lista<T> podaci`. Javni interfejs je **isti**; menjaju se samo tela:
+
+```cpp
+void ubaci(const T&amp; vrednost) { podaci.dodaj_na_pocetak(vrednost); }
+
+void izbaci()
+{
+    assert(!prazan());
+    podaci.obrisi_sa_pocetka();
+}
+
+T&amp; vrh()
+{
+    assert(!prazan());
+    return podaci.pocetak()->podatak;
+}
+```
+
+Ni ovde nema destruktora: čvorove pravi i oslobađa `Lista<T>`.
+
+---
+
+<!-- [45] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+Isto kao u bloku 1, ali je stek sada **nad listom**:
+
+```cpp
+s.ubaci(1);  s.ubaci(2);  s.ubaci(3);
+int&amp; v = s.vrh();
+s.ubaci(4);
+std::cout << v;
+```
+
+<ul class="opcije">
+<li><b>A</b><code>3</code></li>
+<li><b>B</b><code>4</code></li>
+<li><b>C</b>nedefinisano ponašanje</li>
+<li><b>D</b>greška pri prevođenju</li>
+</ul>
+
+---
+
+<!-- [46] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">A</span> — `3`. Pri `ubaci` se postojeći čvorovi **ne premeštaju**, pa `v` i dalje pokazuje na čvor sa 3.
+
+Ali posle `s.izbaci(); s.izbaci();` čvor sa 3 je obrisan i `v` visi: `heap-use-after-free`.
+
+| | `ubaci` | `izbaci` |
+| --- | --- | --- |
+| nad nizom | može da poništi referencu (realokacija) | poništava referencu na vrh |
+| nad listom | ne poništava | poništava referencu na vrh |
+
+---
+
+<!-- [47] Poređenje -->
+## Niz ili lista ispod steka?
+
+| | nad dinamičkim nizom | nad povezanom listom |
+| --- | --- | --- |
+| `ubaci` | amortizovano $O(1)$, najgore $O(n)$ | $O(1)$ |
+| `izbaci`, `vrh`, `prazan`, `velicina` | $O(1)$ | $O(1)$ |
+| dodatna memorija | neiskorišćen kapacitet | pokazivač u svakom čvoru |
+| alokacija | povremeno, jedan veći blok | pri **svakom** ubacivanju |
+
+Program koji koristi samo operacije steka ne zavisi od izbora: jedna implementacija se menja drugom bez izmene programa.
+
+Asimptotski su iste. Odluku donosi ono što složenost ne meri.
+
+---
+
+<!-- [48] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+Ubacujemo $10^7$ brojeva, pa ih sve izbacujemo (`g++ -O2`). Stek nad nizom ili nad listom?
+
+<ul class="opcije">
+<li><b>A</b>isto vreme — sve operacije su $O(1)$</li>
+<li><b>B</b>stek nad nizom je oko 3 puta brži</li>
+<li><b>C</b>stek nad listom je brži — nema realokacija</li>
+<li><b>D</b>stek nad nizom je oko 1000 puta brži</li>
+</ul>
+
+---
+
+<!-- [49] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">B</span> — izmereno kod nas:
+
+```text
+niz     85–110 ms
+lista  255–355 ms
+```
+
+- Lista: po jedna alokacija za svaki element, i pokazivač uz svaki podatak.
+- Niz: realokacije su retke, a elementi su jedni uz druge — keš (glava 4).
+
+<div class="okvir">Za stek je dinamički niz u većini slučajeva bolji izbor: obično brži, a za male elemente i štedljiviji.</div>
+
+---
+
+<!-- [50] std::stack -->
+## `std::stack` — zaglavlje `<stack>`
+
+Isto kao naš `Stek<T>`: **adapter** oko drugog kontejnera.
+
+```cpp
+template <class T, class Container = std::deque<T>>
+class stack;
+```
+
+- Podrazumevano je ispod `std::deque` — dek, glava 6: efikasno dodavanje i uklanjanje na oba kraja.
+- Stek koristi samo jedan kraj: `push`, `pop`, `top` pozivaju `push_back`, `pop_back`, `back`.
+
+---
+
+<!-- [51] Naša klasa i std::stack -->
+## Naša klasa i `std::stack`
+
+| `Stek<T>` | `std::stack<T>` | značenje |
+| --- | --- | --- |
+| `ubaci(x)` | `push(x)` | dodaje na vrh |
+| `izbaci()` | `pop()` | uklanja sa vrha, vraća `void` |
+| `vrh()` | `top()` | referenca na vrh |
+| `prazan()` | `empty()` | da li je prazan |
+| `velicina()` | `size()` | broj elemenata |
+
+Jedna razlika: naš stek preduslov proverava sa `assert`, a `std::stack` **ne proverava** ništa.
+
+---
+
+<!-- [52] Izbor kontejnera -->
+## Kontejner ispod `std::stack` se bira
+
+```cpp
+std::stack<int> s1;                    // std::deque<int>
+std::stack<int, std::vector<int>> s2;  // dinamički niz
+std::stack<int, std::list<int>> s3;    // dvostruko povezana lista
+```
+
+- `s2` odgovara našem steku nad nizom; `s3` kao vrh koristi **poslednji** čvor dvostruke liste.
+- Sve operacije su $O(1)$; kod `std::vector` je `push` amortizovano $O(1)$.
+- Nema indeksiranja ni iteratora: elementu se pristupa samo preko vrha.
+
+<p class="sitno">Za <code>s2</code> i <code>s3</code> treba uključiti i <code>&amp;lt;vector&amp;gt;</code>, odnosno <code>&amp;lt;list&amp;gt;</code>.</p>
+
+---
+
+<!-- [53] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+```cpp
+std::stack<int> s;
+s.push(1);
+s.pop();
+s.pop();                  // stek je već prazan
+std::cout << s.size();
+```
+
+<ul class="opcije">
+<li><b>A</b><code>0</code> — <code>pop</code> na praznom ne radi ništa</li>
+<li><b>B</b>program se prekida porukom, kao kod <code>assert</code></li>
+<li><b>C</b>nedefinisano ponašanje</li>
+<li><b>D</b>greška pri prevođenju</li>
+</ul>
+
+---
+
+<!-- [54] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">C</span> — `pop()` i `top()` na praznom `std::stack` su **nedefinisano ponašanje**.
+
+Standardna biblioteka ne plaća proveru koju ionako može da uradi korisnik: `if (!s.empty())`.
+
+---
+
+<!-- [57] Programski stek -->
+## Programski stek (eng. *call stack*)
+
+U glavi 2: lokalni objekti su „na steku“. Taj stek poštuje **isto** LIFO pravilo.
+
+- Svaki poziv funkcije dobija *stek okvir* (eng. *stack frame*): parametri, lokalne promenljive i *adresa povratka* (eng. *return address*).
+- Pri pozivu se okvir ubacuje na vrh, pri povratku izbacuje.
+- Održavaju ga prevodilac i procesor, a ne biblioteka.
+
+<div class="okvir">LIFO je ovde neophodan: pozivalac ne može da nastavi dok se pozvana funkcija ne završi, pa se uvek prvo završava <b>poslednja</b> pozvana.</div>
+
+---
+
+<!-- [58] Rekurzivni ispis unazad -->
+## Lista unazad, rekurzijom
+
+```cpp [5|6]
+void ispisi_obrnuto_rekurzivno(Cvor<int>* p)
+{
+    if (p == nullptr)
+        return;
+    ispisi_obrnuto_rekurzivno(p->sledeci);
+    std::cout << p->podatak << ' ';
+}
+```
+
+- Prvo poziv za ostatak liste, **pa** ispis tekućeg čvora.
+- Nijedan poziv ne može da se završi pre poziva za sledeći čvor.
+
+Pratimo programski stek za listu `4 → 7 → 2`.
+
+---
+
+<!-- [59] Programski stek -->
+<!-- .slide: data-auto-animate -->
+## Programski stek: `4 → 7 → 2`
+
+<div class="dve" style="grid-template-columns: 560px 1fr">
+<div style="min-height:330px">
+
+<div class="stk sirok"><div class="pod" data-id="pod"></div><div class="e n vrh dno" data-id="f4">poziv za čvor 4</div></div>
+
+</div>
+<div>
+
+Poziv sa `lista.pocetak()`: okvir za čvor 4.
+
+<p class="mono-izlaz">ispis: </p>
+
+</div>
+</div>
+
+---
+
+<!-- [60] Programski stek -->
+<!-- .slide: data-auto-animate -->
+## Programski stek: `4 → 7 → 2`
+
+<div class="dve" style="grid-template-columns: 560px 1fr">
+<div style="min-height:330px">
+
+<div class="stk sirok"><div class="pod" data-id="pod"></div><div class="e dno" data-id="f4">poziv za čvor 4</div><div class="e n vrh" data-id="f7">poziv za čvor 7</div></div>
+
+</div>
+<div>
+
+Pre ispisa poziva se funkcija za sledbenika. Okvir za 4 čeka.
+
+<p class="mono-izlaz">ispis: </p>
+
+</div>
+</div>
+
+---
+
+<!-- [61] Programski stek -->
+<!-- .slide: data-auto-animate -->
+## Programski stek: `4 → 7 → 2`
+
+<div class="dve" style="grid-template-columns: 560px 1fr">
+<div style="min-height:330px">
+
+<div class="stk sirok"><div class="pod" data-id="pod"></div><div class="e dno" data-id="f4">poziv za čvor 4</div><div class="e" data-id="f7">poziv za čvor 7</div><div class="e n vrh" data-id="f2">poziv za čvor 2</div></div>
+
+</div>
+<div>
+
+Još jedan okvir. Ništa još nije ispisano.
+
+<p class="mono-izlaz">ispis: </p>
+
+</div>
+</div>
+
+---
+
+<!-- [62] Programski stek -->
+<!-- .slide: data-auto-animate -->
+## Programski stek: `4 → 7 → 2`
+
+<div class="dve" style="grid-template-columns: 560px 1fr">
+<div style="min-height:330px">
+
+<div class="stk sirok"><div class="pod" data-id="pod"></div><div class="e dno" data-id="f4">poziv za čvor 4</div><div class="e" data-id="f7">poziv za čvor 7</div><div class="e" data-id="f2">poziv za čvor 2</div><div class="e n vrh" data-id="f0">poziv za <code>nullptr</code></div></div>
+
+</div>
+<div>
+
+**Najdublji trenutak**: četiri okvira odjednom. Poziv za `nullptr` je na vrhu i prvi vraća kontrolu.
+
+<p class="mono-izlaz">ispis: </p>
+
+</div>
+</div>
+
+---
+
+<!-- [63] Programski stek -->
+<!-- .slide: data-auto-animate -->
+## Programski stek: `4 → 7 → 2`
+
+<div class="dve" style="grid-template-columns: 560px 1fr">
+<div style="min-height:330px">
+
+<div class="stk sirok"><div class="pod" data-id="pod"></div><div class="e dno" data-id="f4">poziv za čvor 4</div><div class="e vrh" data-id="f7">poziv za čvor 7</div></div>
+
+</div>
+<div>
+
+Okvir za `nullptr` je izbačen; poziv za čvor 2 nastavlja posle svog rekurzivnog poziva: ispisuje 2 i završava se.
+
+<p class="mono-izlaz">ispis: 2</p>
+
+</div>
+</div>
+
+---
+
+<!-- [64] Programski stek -->
+<!-- .slide: data-auto-animate -->
+## Programski stek: `4 → 7 → 2`
+
+<div class="dve" style="grid-template-columns: 560px 1fr">
+<div style="min-height:330px">
+
+<div class="stk sirok"><div class="pod" data-id="pod"></div><div class="prazno-t">programski stek je prazan</div></div>
+
+</div>
+<div>
+
+Okviri se izbacuju jedan po jedan, od poslednjeg čvora ka prvom — pa je i ispis obrnut.
+
+<p class="mono-izlaz">ispis: 2 7 4</p>
+
+</div>
+</div>
+
+---
+
+<!-- [65] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+Lista ima $n$ čvorova. Koliko okvira funkcije `ispisi_obrnuto_rekurzivno` je istovremeno na programskom steku u najdubljem trenutku?
+
+<ul class="opcije">
+<li><b>A</b>$1$</li>
+<li><b>B</b>$n$</li>
+<li><b>C</b>$n + 1$</li>
+<li><b>D</b>$2n$</li>
+</ul>
+
+---
+
+<!-- [66] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">C</span> — $n + 1$: po jedan za svaki čvor i jedan za `nullptr`.
+
+- To je $O(n)$ memorije na **programskom steku**, iako su čvorovi u dinamičkoj memoriji.
+- Programski stek je mali i unapred određen: obično nekoliko MB (kod nas 8 MiB).
+- Jedan poziv ove funkcije zauzima oko 32 B, pa staje oko 260 000 poziva: lista od 300 000 elemenata ruši program.
+
+Kad se programski stek popuni: *prekoračenje steka* (eng. *stack overflow*), najčešće `Segmentation fault`. Tu grešku ne možemo da obradimo i nastavimo.
+
+---
+
+<!-- [67] Pitanje — pokrećemo -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje — pokrećemo</span>
+
+Pokrećemo `primer_05_2.cpp` (bez `-O2`):
+
+```cpp
+void dubina(int d)
+{
+    if (d % 10000 == 0)
+        std::cout << d << ' ' << std::flush;
+    dubina(d + 1);
+}
+```
+
+Poziv `dubina(1)`. Koliko poziva stane pre pada?
+
+<ul class="opcije">
+<li><b>A</b>oko 1 000</li>
+<li><b>B</b>oko 260 000</li>
+<li><b>C</b>oko 10 miliona</li>
+<li><b>D</b>neograničeno — dok ima memorije</li>
+</ul>
+
+---
+
+<!-- [68] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">B</span>
+
+<div class="izlaz">
+
+```text
+10000 20000 30000 ... 240000 250000 260000 Segmentation fault
+```
+
+</div>
+
+Prevodilac je i upozorio: `warning: infinite recursion detected`.
+
+<span class="oznaka p">Dopisujemo</span> na početak funkcije `int niz[100];` i `niz[0] = d;`
+
+<div class="izlaz fragment">
+
+```text
+10000 Segmentation fault
+```
+
+</div>
+
+<p class="fragment">Sada staje samo oko 17 000 poziva: okvir je narastao sa oko 32 B na oko 460 B.</p>
+
+---
+
+<!-- [69] Pišemo zajedno: ispisi_obrnuto -->
+<span class="oznaka p">Pišemo zajedno</span>
+
+## `ispisi_obrnuto` bez rekurzije (`demo_05.cpp`)
+
+Obrtanje redosleda ne traži programski stek — dovoljan je **naš**, u dinamičkoj memoriji.
+
+```cpp
+void ispisi_obrnuto(const Lista<int>&amp; lista)
+{
+    // TODO uzivo
+}
+```
+
+Šta ide na stek? Kojim redom ga praznimo?
+
+---
+
+<!-- [70] ispisi_obrnuto: gotov kod -->
+## `ispisi_obrnuto`: gotov kod
+
+```cpp [3-5|7-10]
+void ispisi_obrnuto(const Lista<int>&amp; lista)
+{
+    Stek<Cvor<int>*> stek;
+    for (Cvor<int>* p = lista.pocetak(); p != nullptr; p = p->sledeci)
+        stek.ubaci(p);
+
+    while (!stek.prazan()) {
+        std::cout << stek.vrh()->podatak << ' ';
+        stek.izbaci();
+    }
+}
+```
+
+- Radi za listu **proizvoljne** dužine (u `demo_05`: milion elemenata).
+- Po čvoru čuva jedan pokazivač, a ne ceo okvir — i to u dinamičkoj memoriji.
+- Rekurzija je u redu kad je dubina mala, npr. $\log n$ kod balansiranih stabala (glava 10).
+
+---
+
+<!-- [71] Blok 2 — ukratko -->
+## Blok 2 — ukratko
+
+- **Nad listom**: vrh je **početak** liste; ubaci i izbaci su $O(1)$; isti javni interfejs.
+- Iste asimptotske ocene; u praksi je stek nad nizom obično brži (alokacija, keš).
+- **`std::stack`**: adapter, podrazumevano nad `std::deque`; `pop` vraća `void`; prazan stek se **ne proverava**.
+- **Programski stek**: okvir po pozivu, LIFO; dubina rekurzije troši ga srazmerno dubini.
+- Stek koji sami pravimo je u dinamičkoj memoriji: ograničava ga raspoloživa memorija, a ne nekoliko MB.
+
+<p class="sitno">U knjizi: odeljci „Stek nad povezanom listom“, „Stek u standardnoj biblioteci“ i „Programski stek i rekurzija“.</p>
+
+---
+
+<!-- [72] Plan -->
+## Plan
+
+<ol class="mapa">
+<li class="gotovo">1. Stek kao apstraktni tip, stek nad nizom</li>
+<li class="gotovo">2. Stek nad listom, <code>std::stack</code>, programski stek</li>
+<li class="sad">3. Primene: zagrade i pretraga u dubinu</li>
+</ol>
+
+---
+
+<!-- [73] Kada stek -->
+## Gde se stek prirodno pojavljuje
+
+Kad **poslednju započetu** obradu treba završiti pre prethodnih.
+
+- **Uparenost zagrada**: svaka zatvorena zagrada odgovara poslednjoj otvorenoj koja još nije zatvorena.
+- **Izrazi**: odloženi operatori, vrednosti izračunatih podizraza.
+- **Povratak na prethodnu odluku**: pretraga sa vraćanjem — glavni primer danas.
+
+Algoritmi zavise samo od LIFO redosleda, a ne od toga da li je stek nad nizom ili listom.
+
+---
+
+<!-- [74] Zagrade -->
+## Zagrade: otvorene čekaju na steku
+
+Otvorena zagrada → `ubaci`. Zatvorena → mora da odgovara **vrhu**, pa `izbaci`.
+
+<div class="tab-mali">
+
+| znak | `(` | `[` | `]` | `{` | `}` | `)` |
+| --- | --- | --- | --- | --- | --- | --- |
+| stek posle | `(` | `( [` | `(` | `( {` | `(` | prazan |
+
+</div>
+
+Na kraju stek mora biti prazan.
+
+<div class="okvir">Brojač nije dovoljan: <code>([)]</code> ima po jednu otvorenu i zatvorenu zagradu svake vrste, a nije ispravno.</div>
+
+---
+
+<!-- [75] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+Proveravamo `{[(])}` znak po znak. Na kom znaku se otkriva greška?
+
+<ul class="opcije">
+<li><b>A</b>na 3. znaku, <code>(</code></li>
+<li><b>B</b>na 4. znaku, <code>]</code></li>
+<li><b>C</b>na 5. znaku, <code>)</code></li>
+<li><b>D</b>tek na kraju: stek nije prazan</li>
+</ul>
+
+---
+
+<!-- [76] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">B</span>
+
+<div class="tab-mali">
+
+| znak | `{` | `[` | `(` | `]` |
+| --- | --- | --- | --- | --- |
+| stek posle | `{` | `{ [` | `{ [ (` | vrh je `(`, a stiže `]` — greška |
+
+</div>
+
+Zatvorena zagrada se poredi samo sa **vrhom**. To što ispod vrha postoji `[` ne pomaže: ona mora da sačeka da se `(` zatvori.
+
+---
+
+<!-- [77] Mapa -->
+## Postoji li put na mapi?
+
+<div class="dve">
+<div>
+
+<div class="mreza"><span class=""></span><span class=""></span><span class="z"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class="z"></span><span class=""></span><span class="z"></span><span class=""></span><span class=""></span><span class=""></span><span class="z"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class="z"></span><span class="z"></span><span class=""></span><span class="cilj"></span></div>
+
+</div>
+<div>
+
+- Mapa $m \times n$; crno polje je prepreka.
+- Korak: na susedno polje gore, dole, levo ili desno.
+- Da li postoji put od $(0, 0)$ (gore levo) do $(m-1, n-1)$ (zeleni okvir)?
+
+Ideja je poznata iz bektrekinga. Danas je pišemo **stekom**, bez rekurzije.
+
+</div>
+</div>
+
+---
+
+<!-- [78] Ideja -->
+## Ideja: idi dok možeš, pa se vrati
+
+- Pratimo izabrani put dok možemo da pređemo na neko **još neposećeno** prolazno polje.
+- Kad ne možemo dalje, vraćamo se na prethodno polje i probamo drugi pravac.
+- Vraćamo se uvek na **poslednje** polje sa koga smo krenuli dalje.
+
+<div class="okvir">Na steku su polja trenutnog puta; tekuće polje je vrh.</div>
+
+1. Početno polje: označi kao posećeno i ubaci.
+2. Dok stek nije prazan, gledaj vrh. Ako je to cilj — put postoji.
+3. Ako vrh ima neposećenog prolaznog suseda: označi ga i ubaci.
+4. Inače izbaci vrh (vrati se). Prazan stek: put ne postoji.
+
+---
+
+<!-- [79] Pretraga korak po korak -->
+<!-- .slide: data-auto-animate -->
+## Pretraga korak po korak
+
+<div class="uz3">
+<div>
+
+<div class="mreza"><span class="v">0</span><span class=""></span><span class="z"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class="z"></span><span class=""></span><span class="z"></span><span class=""></span><span class=""></span><span class=""></span><span class="z"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class="z"></span><span class="z"></span><span class=""></span><span class="cilj"></span></div>
+
+</div>
+<div>
+
+<div class="stk mali"><div class="pod" data-id="pod"></div><div class="e" data-id="p00">(0,0)</div></div>
+
+</div>
+<div>
+
+Početak: $(0,0)$ je označeno i na steku. Smerovi se probaju redom: gore, dole, levo, desno.
+
+<p class="sitno">na steku: 1 polja</p>
+
+</div>
+</div>
+
+---
+
+<!-- [80] Pretraga korak po korak -->
+<!-- .slide: data-auto-animate -->
+## Pretraga korak po korak
+
+<div class="uz3">
+<div>
+
+<div class="mreza"><span class="s">0</span><span class=""></span><span class="z"></span><span class=""></span><span class=""></span><span class="s">1</span><span class=""></span><span class="z"></span><span class=""></span><span class="z"></span><span class="s">2</span><span class=""></span><span class=""></span><span class="z"></span><span class=""></span><span class="s">3</span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class="v">4</span><span class="z"></span><span class="z"></span><span class=""></span><span class="cilj"></span></div>
+
+</div>
+<div>
+
+<div class="stk mali"><div class="pod" data-id="pod"></div><div class="e" data-id="p00">(0,0)</div><div class="e" data-id="p10">(1,0)</div><div class="e" data-id="p20">(2,0)</div><div class="e" data-id="p30">(3,0)</div><div class="e" data-id="p40">(4,0)</div></div>
+
+</div>
+<div>
+
+Gore i levo ne može, pa uvek dole. Stek je put od pet polja.
+
+<p class="sitno">na steku: 5 polja</p>
+
+</div>
+</div>
+
+---
+
+<!-- [81] Pretraga korak po korak -->
+<!-- .slide: data-auto-animate -->
+## Pretraga korak po korak
+
+<div class="uz3">
+<div>
+
+<div class="mreza"><span class="s">0</span><span class=""></span><span class="z"></span><span class=""></span><span class=""></span><span class="s">1</span><span class=""></span><span class="z"></span><span class=""></span><span class="z"></span><span class="s">2</span><span class=""></span><span class=""></span><span class="z"></span><span class=""></span><span class="v">3</span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class="i"></span><span class="z"></span><span class="z"></span><span class=""></span><span class="cilj"></span></div>
+
+</div>
+<div>
+
+<div class="stk mali"><div class="pod" data-id="pod"></div><div class="e" data-id="p00">(0,0)</div><div class="e" data-id="p10">(1,0)</div><div class="e" data-id="p20">(2,0)</div><div class="e" data-id="p30">(3,0)</div></div>
+
+</div>
+<div>
+
+$(4,0)$ je ćorsokak: nema neposećenog suseda — izbacujemo ga. Oznaka posećenosti **ostaje** (sivo).
+
+<p class="sitno">na steku: 4 polja</p>
+
+</div>
+</div>
+
+---
+
+<!-- [82] Pretraga korak po korak -->
+<!-- .slide: data-auto-animate -->
+## Pretraga korak po korak
+
+<div class="uz3">
+<div>
+
+<div class="mreza"><span class="s">0</span><span class="v">7</span><span class="z"></span><span class=""></span><span class=""></span><span class="s">1</span><span class="s">6</span><span class="z"></span><span class=""></span><span class="z"></span><span class="s">2</span><span class="s">5</span><span class=""></span><span class="z"></span><span class=""></span><span class="s">3</span><span class="s">4</span><span class=""></span><span class=""></span><span class=""></span><span class="i"></span><span class="z"></span><span class="z"></span><span class=""></span><span class="cilj"></span></div>
+
+</div>
+<div>
+
+<div class="stk mali"><div class="pod" data-id="pod"></div><div class="e" data-id="p00">(0,0)</div><div class="e" data-id="p10">(1,0)</div><div class="e" data-id="p20">(2,0)</div><div class="e" data-id="p30">(3,0)</div><div class="e" data-id="p31">(3,1)</div><div class="e" data-id="p21">(2,1)</div><div class="e" data-id="p11">(1,1)</div><div class="e" data-id="p01">(0,1)</div></div>
+
+</div>
+<div>
+
+Sa $(3,0)$ desno, pa se penjemo: gore je prvi smer koji se proba.
+
+<p class="sitno">na steku: 8 polja</p>
+
+</div>
+</div>
+
+---
+
+<!-- [83] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+<div class="uz3">
+<div>
+
+<div class="mreza"><span class="s">0</span><span class="v">7</span><span class="z"></span><span class=""></span><span class=""></span><span class="s">1</span><span class="s">6</span><span class="z"></span><span class=""></span><span class="z"></span><span class="s">2</span><span class="s">5</span><span class=""></span><span class="z"></span><span class=""></span><span class="s">3</span><span class="s">4</span><span class=""></span><span class=""></span><span class=""></span><span class="i"></span><span class="z"></span><span class="z"></span><span class=""></span><span class="cilj"></span></div>
+
+</div>
+<div>
+
+Vrh je $(0, 1)$. Šta se dešava u sledećem koraku?
+
+</div>
+</div>
+
+<ul class="opcije">
+<li><b>A</b>ubacuje se $(0, 0)$</li>
+<li><b>B</b>izbacuje se $(0, 1)$</li>
+<li><b>C</b>ubacuje se $(1, 1)$</li>
+<li><b>D</b>pretraga se završava: puta nema</li>
+</ul>
+
+---
+
+<!-- [84] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">B</span> — gore je van mape, dole $(1,1)$ i levo $(0,0)$ su već posećeni, desno je prepreka.
+
+<div class="uz3">
+<div>
+
+<div class="mreza"><span class="s">0</span><span class="i"></span><span class="z"></span><span class=""></span><span class=""></span><span class="s">1</span><span class="i"></span><span class="z"></span><span class=""></span><span class="z"></span><span class="s">2</span><span class="v">5</span><span class=""></span><span class="z"></span><span class=""></span><span class="s">3</span><span class="s">4</span><span class=""></span><span class=""></span><span class=""></span><span class="i"></span><span class="z"></span><span class="z"></span><span class=""></span><span class="cilj"></span></div>
+
+</div>
+<div>
+
+Posle $(0,1)$ izbacuje se i $(1,1)$: ni on nema neposećenog suseda. Vrh je ponovo $(2,1)$.
+
+</div>
+</div>
+
+---
+
+<!-- [85] Pretraga korak po korak -->
+<!-- .slide: data-auto-animate -->
+## Pretraga korak po korak
+
+<div class="uz3">
+<div>
+
+<div class="mreza"><span class="s">0</span><span class="i"></span><span class="z"></span><span class=""></span><span class=""></span><span class="s">1</span><span class="i"></span><span class="z"></span><span class=""></span><span class="z"></span><span class="s">2</span><span class="s">5</span><span class="s">6</span><span class="z"></span><span class=""></span><span class="s">3</span><span class="s">4</span><span class="s">7</span><span class="v">8</span><span class=""></span><span class="i"></span><span class="z"></span><span class="z"></span><span class=""></span><span class="cilj"></span></div>
+
+</div>
+<div>
+
+<div class="stk mali"><div class="pod" data-id="pod"></div><div class="e" data-id="p00">(0,0)</div><div class="e" data-id="p10">(1,0)</div><div class="e" data-id="p20">(2,0)</div><div class="e" data-id="p30">(3,0)</div><div class="e" data-id="p31">(3,1)</div><div class="e" data-id="p21">(2,1)</div><div class="e" data-id="p22">(2,2)</div><div class="e" data-id="p32">(3,2)</div><div class="e" data-id="p33">(3,3)</div></div>
+
+</div>
+<div>
+
+Sa $(2,1)$ desno na $(2,2)$, pa dole i desno.
+
+<p class="sitno">na steku: 9 polja</p>
+
+</div>
+</div>
+
+---
+
+<!-- [86] Pretraga korak po korak -->
+<!-- .slide: data-auto-animate -->
+## Pretraga korak po korak
+
+<div class="uz3">
+<div>
+
+<div class="mreza"><span class="s">0</span><span class="i"></span><span class="z"></span><span class=""></span><span class=""></span><span class="s">1</span><span class="i"></span><span class="z"></span><span class=""></span><span class="z"></span><span class="s">2</span><span class="s">5</span><span class="s">6</span><span class="z"></span><span class=""></span><span class="s">3</span><span class="s">4</span><span class="s">7</span><span class="s">8</span><span class=""></span><span class="i"></span><span class="z"></span><span class="z"></span><span class="s">9</span><span class="v cilj">10</span></div>
+
+</div>
+<div>
+
+<div class="stk mali"><div class="pod" data-id="pod"></div><div class="e" data-id="p00">(0,0)</div><div class="e" data-id="p10">(1,0)</div><div class="e" data-id="p20">(2,0)</div><div class="e" data-id="p30">(3,0)</div><div class="e" data-id="p31">(3,1)</div><div class="e" data-id="p21">(2,1)</div><div class="e" data-id="p22">(2,2)</div><div class="e" data-id="p32">(3,2)</div><div class="e" data-id="p33">(3,3)</div><div class="e" data-id="p43">(4,3)</div><div class="e" data-id="p44">(4,4)</div></div>
+
+</div>
+<div>
+
+**Cilj je na vrhu** — put postoji. Stek je upravo taj put: 11 polja.
+
+<p class="sitno">na steku: 11 polja</p>
+
+</div>
+</div>
+
+---
+
+<!-- [87] Invarijanta pretrage -->
+## Šta je na steku, a šta je označeno
+
+<div class="okvir">
+
+**Invarijanta.** Stek u svakom trenutku sadrži jedan put od početnog do tekućeg polja, bez ponavljanja polja, i sva polja na steku su označena kao posećena.
+
+</div>
+
+- Oznake **ostaju** i posle izbacivanja: sprečavaju ponovno istraživanje i kruženje po mapi.
+- Dve različite uloge: **stek** opisuje trenutni put, **evidencija** beleži sva do sada otkrivena polja.
+- Polje se označava u trenutku **ubacivanja**.
+
+---
+
+<!-- [88] Polje i smerovi -->
+<!-- .slide: class="mali" -->
+## Polje i smerovi
+
+```cpp
+struct Polje {
+    int vrsta, kolona;
+
+    bool operator==(const Polje&amp; drugo) const
+    {
+        return vrsta == drugo.vrsta &amp;&amp; kolona == drugo.kolona;
+    }
+};
+
+const int smer[4][2] = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
+```
+
+- `operator==` nam treba za `polje == cilj`.
+- `smer`: pomeraji redom gore, dole, levo, desno.
+- `moze_se_preci_na(prepreke, poseceno, sused)`: polje je u mapi, nije prepreka i nije posećeno.
+
+<p class="sitno">Mapa je <code>std::vector&amp;lt;std::vector&amp;lt;int&amp;gt;&amp;gt; prepreke</code>; početno i ciljno polje su prolazna.</p>
+
+---
+
+<!-- [89] postoji_put: priprema -->
+<!-- .slide: class="mali" -->
+## `postoji_put`: priprema
+
+```cpp [6|8-9|11-12|14-17]
+bool postoji_put(const std::vector<std::vector<int>>&amp; prepreke,
+                 Stek<Polje>&amp; put)
+{
+    int m = static_cast<int>(prepreke.size());
+    int n = static_cast<int>(prepreke[0].size());
+    std::vector<std::vector<bool>> poseceno(m, std::vector<bool>(n, false));
+
+    Polje pocetak{0, 0};
+    Polje cilj{m - 1, n - 1};
+
+    poseceno[pocetak.vrsta][pocetak.kolona] = true;
+    put.ubaci(pocetak);
+
+    while (!put.prazan()) {
+        // sledi
+    }
+    return false;
+}
+```
+
+<p class="sitno">Stek je argument: posle poziva u njemu ostaje pronađeni put.</p>
+
+---
+
+<!-- [90] Pišemo zajedno: petlja -->
+<span class="oznaka p">Pišemo zajedno</span>
+
+## Petlja u `postoji_put` (`demo_05.cpp`)
+
+Sve do petlje je gotovo. Pišemo telo petlje, korak po korak sa slike:
+
+1. pogledaj vrh; ako je cilj — `return true`;
+2. probaj četiri smera; prvi prolazni neposećeni sused: označi, ubaci, **stani**;
+3. ako takvog nema — izbaci vrh.
+
+`main` proverava mapu sa slike (11 polja na steku), mapu bez puta i mapu $1 \times 1$.
+
+---
+
+<!-- [91] Petlja: gotov kod -->
+<!-- .slide: class="mali" -->
+## Petlja: gotov kod
+
+```cpp [2-4|6-9|10-13|16-17]
+while (!put.prazan()) {
+    Polje polje = put.vrh();
+    if (polje == cilj)
+        return true;
+
+    bool napredovali = false;
+    for (int i = 0; i < 4; ++i) {
+        Polje sused{polje.vrsta + smer[i][0], polje.kolona + smer[i][1]};
+        if (moze_se_preci_na(prepreke, poseceno, sused)) {
+            poseceno[sused.vrsta][sused.kolona] = true;
+            put.ubaci(sused);
+            napredovali = true;
+            break;
+        }
+    }
+    if (!napredovali)
+        put.izbaci();
+}
+```
+
+<p class="sitno"><code>Polje polje = put.vrh();</code> je kopija, a ne referenca — stek se u nastavku menja.</p>
+
+---
+
+<!-- [92] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+Mapa je $m \times n$. Kolika je složenost funkcije `postoji_put` u najgorem slučaju?
+
+<ul class="opcije">
+<li><b>A</b>$O(m + n)$</li>
+<li><b>B</b>$O(mn)$</li>
+<li><b>C</b>$O(4^{mn})$</li>
+<li><b>D</b>$O((mn)^2)$</li>
+</ul>
+
+---
+
+<!-- [93] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">B</span> — $O(mn)$.
+
+- Svako polje se ubacuje **najviše jednom**: označava se čim se ubaci.
+- Na vrhu se nalazi konstantan broj puta, i svaki put proverava samo četiri suseda.
+
+Bez evidencije posećenosti pretraga se ne bi ni završila: dva susedna polja bi se naizmenično ubacivala na stek.
+
+---
+
+<!-- [94] Put je na steku -->
+## Put je već na steku
+
+Kad `postoji_put` vrati `true`, stek `put` **jeste** traženi put, sa ciljem na vrhu.
+
+```cpp
+while (!put.prazan()) {
+    mapa[put.vrh().vrsta][put.vrh().kolona] = '*';
+    put.izbaci();
+}
+```
+
+- Pražnjenjem dobijamo polja od **cilja ka početku**.
+- Ako ih želimo od početka ka cilju: prebacimo ih na pomoćni stek — redosled se obrne još jednom.
+
+---
+
+<!-- [97] Pretraga u dubinu -->
+## Pretraga u dubinu (eng. *depth-first search*, DFS)
+
+Najpre idemo **duboko** duž jednog puta; drugim mogućnostima se vraćamo tek kad je taj nastavak iscrpljen.
+
+- Pronađeni put **ne mora** biti najkraći — i zavisi od redosleda smerova.
+- Najkraći put (kad svi koraci imaju istu cenu): pretraga u širinu, sa redom — glava 6.
+- Rekurzivni zapis čuva informacije za povratak u okvirima. Put može imati $mn$ polja: mapa $1000 \times 1000$ — do milion okvira, a staje ih oko 260 000. Zato eksplicitni stek.
+
+---
+
+<!-- [98] Za razmišljanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Za razmišljanje</span>
+
+Neko izmeni pretragu: pri **izbacivanju** polja skida mu oznaku posećenosti.
+
+Da li `postoji_put` i dalje daje tačan odgovor? Koliko traje?
+
+<ul class="opcije">
+<li><b>A</b>tačan je, i i dalje $O(mn)$</li>
+<li><b>B</b>tačan je, ali u najgorem slučaju eksponencijalno dugo</li>
+<li><b>C</b>netačan je: može da vrati <code>true</code> kad puta nema</li>
+<li><b>D</b>nikad se ne završava</li>
+</ul>
+
+---
+
+<!-- [99] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">D</span> — sa ovim kodom pretraga se vrti u krug.
+
+- $(4,0)$ je ćorsokak: izbacujemo ga i skidamo mu oznaku.
+- Vrh je opet $(3,0)$. Petlja po smerovima kreće **ispočetka**, a „dole“ je $(4,0)$ — ponovo neoznačen. Ubaci, izbaci, ubaci… Program se ne završava.
+- Stek ne pamti koje je smerove polje već probalo; to pamti samo trajna oznaka.
+
+<div class="okvir">Ako uz polje na steku pamtimo i <b>sledeći smer</b> koji treba probati, skidanje oznake ima smisla: tako se nabrajaju <b>svi</b> putevi (bektreking) — ali vreme postaje eksponencijalno.</div>
+
+---
+
+<!-- [100] Kada stek jeste, a kada nije -->
+## Kada stek jeste, a kada nije dobar izbor
+
+Presudno je pravilo po kome se bira **sledeći element za obradu**:
+
+| sledeći je | struktura |
+| --- | --- |
+| poslednji sačuvani (LIFO) | **stek** |
+| najraniji sačuvani (FIFO) | red — glava 6 |
+| bilo koji, po poziciji | niz |
+| onaj sa najvećim prioritetom | red sa prioritetom — glava 7 |
+
+Efikasno dodavanje i uklanjanje na jednom kraju **nije** dovoljan razlog za stek ako problem ne prati LIFO redosled.
+
+---
+
+<!-- [101] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+U kom scenariju je stek prava struktura?
+
+<ul class="opcije">
+<li><b>A</b>štampač štampa dokumente redom kojim su stigli</li>
+<li><b>B</b>editor poništava izmene, poslednju prvu</li>
+<li><b>C</b>čitalac skače na stranicu sa zadatim brojem</li>
+<li><b>D</b>hitni pacijenti se primaju pre ostalih</li>
+</ul>
+
+---
+
+<!-- [102] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+<span class="tacno">B</span>
+
+| scenario | sledeći je | struktura |
+| --- | --- | --- |
+| štampač | najraniji | red |
+| poništavanje izmena | poslednji | **stek** |
+| stranica po broju | po poziciji | niz |
+| hitni pacijenti | po prioritetu | red sa prioritetom |
+
+---
+
+<!-- [103] Blok 3 — ukratko -->
+## Blok 3 — ukratko
+
+- Stek odgovara problemima u kojima se poslednja započeta obrada završava prva: zagrade, izrazi, povratak na prethodnu odluku.
+- **Pretraga u dubinu** na mapi, $O(mn)$: stek je trenutni put, a oznake posećenosti ostaju.
+- Pronađeni put nije nužno najkraći; zavisi od redosleda smerova.
+- Eksplicitni stek umesto rekurzije: dubina može biti velika.
+- Stek biramo po pravilu izbora sledećeg elementa, ne po tome što je jeftin.
+
+<p class="sitno">U knjizi: odeljci „Primene steka“ i „Kada stek jeste, a kada nije dobar izbor“.</p>
+
+---
+
+<!-- [104] Glava 5 — šta poneti -->
+## Glava 5 — šta poneti
+
+1. Stek je **LIFO**; interfejs je namerno sužen: `ubaci`, `izbaci`, `vrh`, `prazan`, `velicina`.
+2. Stek je **adapter**: nad nizom vrh je kraj, nad listom početak. Sve $O(1)$; niz je u praksi obično brži.
+3. `izbaci` ne vraća vrednost; prazan stek je preduslov koji `std::stack` ne proverava.
+4. Programski stek je mali — duboka rekurzija ga prepuni; sopstveni stek nema to ograničenje.
+5. Pretraga u dubinu: stek je put, evidencija posećenosti je zasebna i trajna.
+
+<p class="sitno">Sledeće: red i dek — kada je sledeći element <b>najstariji</b>.</p>
+
+</textarea>
+</section>
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/markdown/markdown.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/math/math.js"></script>
+<script>
+Reveal.initialize({
+  width: 1280,
+  height: 760,
+  margin: 0.05,
+  hash: true,
+  slideNumber: "c/t",
+  transition: "fade",
+  autoAnimateDuration: 0.8,
+  plugins: [RevealMarkdown, RevealHighlight, RevealMath.KaTeX]
+});
+</script>
+</body>
+</html>

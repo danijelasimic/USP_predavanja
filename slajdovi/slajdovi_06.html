@@ -1,0 +1,2559 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red i dek</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap&subset=latin-ext" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/theme/white.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/github.min.css">
+<style>
+:root {
+  --tekst: #1f2328;
+  --blago: #5b6470;
+  --akcenat: #1d5fa8;
+  --element: #dbe8f7;
+  --rezerva: #eef0f3;
+  --novo: #ffe2a8;
+  --lose: #c0392b;
+  --dobro: #1f7a3f;
+  --pitanje-bg: #fdf3dc;
+  --odgovor-bg: #e6f3ea;
+  --r-main-font: "Source Sans 3", system-ui, sans-serif;
+  --r-heading-font: "Source Sans 3", system-ui, sans-serif;
+  --r-code-font: "JetBrains Mono", ui-monospace, monospace;
+  --r-main-color: var(--tekst);
+  --r-heading-color: var(--tekst);
+  --r-link-color: var(--akcenat);
+  --r-main-font-size: 34px;
+}
+body { background: #fff; }
+.reveal h1, .reveal h2, .reveal h3 { text-transform: none; font-weight: 700; letter-spacing: 0; }
+.reveal h2 { font-size: 1.45em; margin-bottom: 0.6em; }
+.reveal h3 { font-size: 1.05em; color: var(--blago); }
+.reveal p, .reveal li { line-height: 1.35; }
+.reveal .slides section { text-align: left; }
+.reveal .centar { text-align: center; }
+.reveal pre { width: 100%; font-size: 0.74em; box-shadow: none; border: 1px solid #d8dde3; border-radius: 6px; }
+.reveal pre code { background: #fff; max-height: 560px; padding: 14px 18px; line-height: 1.45; }
+.reveal code { font-family: var(--r-code-font); font-variant-ligatures: none; }
+.reveal :not(pre) > code { background: #eef1f5; padding: 0 0.2em; border-radius: 4px; font-size: 0.9em; white-space: nowrap; }
+.reveal .hljs-ln-numbers { color: #aab; padding-right: 0.8em !important; }
+.reveal pre table, .reveal table.hljs-ln { font-size: 1em !important; margin: 0 !important; }
+.reveal pre table td { padding: 0 !important; border: 0 !important; }
+.reveal .mali pre { font-size: 0.6em; }
+.reveal .hljs.has-highlights tr:not(.highlight-line) { opacity: 0.22 !important; }
+.reveal .hljs.has-highlights tr.highlight-line td.hljs-ln-code { background: #fff1bf; }
+.reveal .mali pre code { line-height: 1.3; max-height: 600px; }
+.reveal h2 code { background: none !important; padding: 0 !important; font-size: 0.95em; }
+.reveal .sitno { font-size: 0.7em; color: var(--blago); }
+.reveal .oznaka { display: inline-block; font-size: 0.55em; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 0.15em 0.6em; border-radius: 999px; margin-bottom: 0.4em; }
+.reveal .oznaka.p { background: #f5d48a; color: #5a3d00; }
+.reveal .oznaka.o { background: #a9dbb9; color: #0f4424; }
+.reveal .opcije { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4em 1.2em; list-style: none; margin: 0.6em 0 0; padding: 0; }
+.reveal .opcije li { background: #fff; border: 2px solid #e2c98f; border-radius: 8px; padding: 0.3em 0.6em; font-size: 0.85em; }
+.reveal .opcije li b { color: var(--akcenat); margin-right: 0.4em; }
+.reveal .tacno { color: var(--dobro); font-weight: 700; }
+.reveal .netacno { color: var(--lose); font-weight: 700; }
+.reveal .okvir { border-left: 6px solid var(--akcenat); background: #f3f7fc; padding: 0.5em 0.8em; border-radius: 0 8px 8px 0; }
+.reveal .dve { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; align-items: start; }
+.reveal .f { font-size: 0.9em; }
+.reveal table { font-size: 0.85em; margin: 0.4em 0; }
+.reveal table th { border-bottom: 2px solid #bbb; }
+.reveal table td, .reveal table th { padding: 0.25em 0.8em; }
+.reveal .tab-mali table { font-size: 0.72em; }
+.reveal .izlaz pre { font-size: 0.66em; }
+
+/* mapa casa */
+.reveal .mapa { list-style: none; padding: 0; margin: 0.4em 0 0; }
+.reveal .mapa li { padding: 0.35em 0.7em; margin: 0.25em 0; border-radius: 8px; color: #9aa1a9; border: 2px solid transparent; }
+.reveal .mapa li.sad { color: var(--tekst); border-color: var(--akcenat); background: #f3f7fc; font-weight: 600; }
+.reveal .mapa li.gotovo { color: var(--blago); }
+.reveal .mapa li.gotovo::before { content: "\2713  "; color: var(--dobro); }
+
+/* niz kao kutije */
+.reveal .niz { display: flex; gap: 0; margin: 0.3em 0 1.1em; align-items: flex-end; }
+.reveal .niz .ime { font-family: var(--r-code-font); font-size: 0.6em; color: var(--blago); width: 6.5em; align-self: center; }
+.reveal .c { position: relative; width: 74px; height: 64px; border: 2px solid #3d4650; margin-left: -2px;
+  display: flex; align-items: center; justify-content: center; font-family: var(--r-code-font); font-size: 0.72em;
+  background: var(--element); }
+.reveal .c[data-i]::after { content: attr(data-i); position: absolute; bottom: -1.5em; font-size: 0.6em; color: var(--blago); }
+.reveal .c.r { background: repeating-linear-gradient(45deg, var(--rezerva), var(--rezerva) 6px, #e1e4e8 6px, #e1e4e8 12px); color: #9aa1a9; }
+.reveal .c.n { background: var(--novo); }
+.reveal .c.x { background: #fff; border-style: dashed; color: #c3c8ce; }
+.reveal .c.z { background: #3d4650; color: #fff; }
+.reveal .c.prazno { background: #fff; }
+.reveal .c.hi { background: #fff1bf; outline: 3px solid #d9822b; outline-offset: -5px; }
+.reveal .c.s { width: 104px; }
+.reveal .niz.gore { margin-top: 1.5em; margin-bottom: 1.6em; }
+.reveal .c[data-g]::before { content: attr(data-g); position: absolute; top: -1.55em; font-size: 0.72em; color: var(--akcenat); white-space: nowrap; }
+.reveal .opis { font-size: 0.7em; color: var(--blago); margin-top: -0.4em; }
+
+/* stek kao casa */
+.reveal .stekovi { display: flex; gap: 70px; align-items: flex-end; margin: 0.2em 0 0.4em; }
+.reveal .stk { display: flex; flex-direction: column-reverse; justify-content: flex-start; align-items: center;
+  width: 92px; height: 300px; border: 3px solid #3d4650; border-top: none; padding: 6px 0; box-sizing: border-box; }
+.reveal .stk .c { margin-left: 0; margin-top: -2px; }
+.reveal .stk .c.vrh { border: 4px solid var(--akcenat); }
+.reveal .stkime { font-family: var(--r-code-font); font-size: 0.6em; color: var(--blago); text-align: center; margin-top: 0.3em; }
+.reveal .stkwrap { display: flex; flex-direction: column; align-items: center; }
+.reveal .logicki { font-family: var(--r-code-font); font-size: 0.75em; align-self: center; }
+
+/* mapa (mreza polja) */
+.reveal .mreza { display: grid; gap: 0; }
+.reveal .mreza .p { width: 62px; height: 62px; border: 1px solid #9aa1a9; margin: -1px 0 0 -1px; display: flex;
+  align-items: center; justify-content: center; font-family: var(--r-code-font); font-size: 0.7em; background: #fff; position: relative; }
+.reveal .mreza .p.zid { background: #3d4650; }
+.reveal .mreza .p.o { background: var(--element); }
+.reveal .mreza .p.o2 { background: #c3d7ef; }
+.reveal .mreza .p.u { background: var(--novo); }
+.reveal .mreza .p.t { background: #f5b7ae; }
+.reveal .mreza .p.put { background: #cfe9d7; font-weight: 700; }
+.reveal .mreza .p.sp::after, .reveal .mreza .p.cp::after { position: absolute; top: 1px; left: 4px; font-size: 0.75em; color: var(--akcenat); font-family: var(--r-main-font); font-weight: 700; }
+.reveal .mreza .p.sp::after { content: "S"; }
+.reveal .mreza .p.cp::after { content: "C"; }
+.reveal .mrezauz { display: grid; grid-template-columns: auto 1fr; gap: 1.4em; align-items: start; }
+.reveal .mrezauz .desno { font-size: 0.85em; }
+
+/* povezane liste i dek (apsolutno pozicioniranje) */
+.reveal .lst { position: relative; font-family: var(--r-code-font); font-size: 24px; margin: 0.2em 0 0.3em; }
+.reveal .lst .ar { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+.reveal .lst .ar path.a { fill: none; stroke: #1d5fa8; stroke-width: 2.5; marker-end: url(#vh); }
+.reveal .lst .ar circle.a { fill: #1d5fa8; stroke: none; }
+.reveal .lst .ar path.nv { stroke: #d9822b; marker-end: url(#vho); }
+.reveal .lst .ar circle.nv { fill: #d9822b; }
+.reveal .lst .ar path.st { stroke: #9aa1a9; stroke-dasharray: 7 5; marker-end: url(#vhg); }
+.reveal .lst .ar circle.st { fill: #9aa1a9; }
+.reveal .lst .ar path.rd { stroke: #c0392b; marker-end: url(#vhr); }
+.reveal .lst .ar circle.rd { fill: #c0392b; }
+.reveal .lst .cv { position: absolute; width: 108px; height: 52px; display: flex; box-sizing: border-box;
+  border: 2px solid #3d4650; background: var(--element); }
+.reveal .lst .cv .pd { flex: 1; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+.reveal .lst .cv .pk { width: 42px; border-left: 2px solid #3d4650; background: #eef0f3; position: relative; }
+.reveal .lst .cv .pk.nul::after, .reveal .lst .vr .vc.nul::after, .reveal .lst .ps.nul::after { content: ""; position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+  background: linear-gradient(to top right, transparent calc(50% - 1.5px), #3d4650 calc(50% - 1.5px), #3d4650 calc(50% + 1.5px), transparent calc(50% + 1.5px)); }
+.reveal .lst .cv.novi, .reveal .lst .cv.novi .pd { background: var(--novo); }
+.reveal .lst .cv.mrtav { border-color: #9aa1a9; border-style: dashed; background: #fff; color: #9aa1a9; }
+.reveal .lst .cv.mrtav .pd, .reveal .lst .cv.mrtav .pk { background: #fff; }
+.reveal .lst .cv.hi, .reveal .lst .cv.hi .pd { background: #fff1bf; }
+.reveal .lst .vr { position: absolute; width: 52px; height: 52px; }
+.reveal .lst .vr .vn { position: absolute; left: -40px; right: -40px; top: -1.45em; text-align: center; color: #1d5fa8; font-size: 0.8em; white-space: nowrap; }
+.reveal .lst .vr .vn.dole { top: auto; bottom: -1.45em; }
+.reveal .lst .vr .vc { position: absolute; left: 0; top: 0; right: 0; bottom: 0; box-sizing: border-box; border: 2px solid #1d5fa8; background: #f3f7fc; }
+.reveal .lst .lb { position: absolute; font-family: var(--r-main-font); font-size: 0.72em; color: var(--blago); line-height: 1.2; white-space: nowrap; }
+.reveal .lst .lb.mono { font-family: var(--r-code-font); }
+.reveal .lst .lb.b { color: #1d5fa8; }
+.reveal .lst .lb.r { color: #c0392b; }
+.reveal .lst .lb.ctr { text-align: center; }
+/* dek: niz pokazivaca i segmenti */
+.reveal .lst .ps { position: absolute; width: 82px; height: 48px; box-sizing: border-box; border: 2px solid #1d5fa8; background: #f3f7fc; margin-left: 0; }
+.reveal .lst .ps.st { border-color: #9aa1a9; border-style: dashed; background: #fff; }
+.reveal .lst .ps.nov { background: #fff5e3; border-color: #d9822b; }
+.reveal .lst .sg { position: absolute; width: 64px; height: 46px; box-sizing: border-box; border: 2px solid #3d4650; background: var(--element);
+  display: flex; align-items: center; justify-content: center; font-size: 0.8em; }
+.reveal .lst .sg.r { background: repeating-linear-gradient(45deg, var(--rezerva), var(--rezerva) 6px, #e1e4e8 6px, #e1e4e8 12px); }
+.reveal .lst .sg.n { background: var(--novo); }
+.reveal .lst .sg.hi { background: #fff1bf; border: 4px solid #d9822b; }
+.reveal .lst .sg.x { background: #fff; border-style: dashed; border-color: #9aa1a9; color: #9aa1a9; }
+.reveal .lst .sgb { position: absolute; width: 74px; height: 40px; box-sizing: border-box; border: 2px solid #3d4650; background: var(--element);
+  display: flex; align-items: center; justify-content: center; font-family: var(--r-main-font); font-size: 0.75em; }
+.reveal .lst .ix { position: absolute; width: 64px; text-align: center; font-size: 0.65em; color: var(--blago); }
+
+/* krug */
+.reveal svg.krug text { font: 20px "JetBrains Mono", monospace; fill: #1f2328; }
+.reveal svg.krug .cel { fill: #dbe8f7; stroke: #3d4650; stroke-width: 2; }
+.reveal svg.krug .rez { fill: #eef0f3; stroke: #3d4650; stroke-width: 2; }
+.reveal svg.krug .idx { font-size: 15px; fill: #5b6470; }
+.reveal svg.krug .ozn { font: 600 18px "Source Sans 3", sans-serif; fill: #1d5fa8; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="vh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d5fa8"/></marker>
+<marker id="vho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d9822b"/></marker>
+<marker id="vhg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa1a9"/></marker>
+<marker id="vhr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+</defs></svg>
+<div class="reveal"><div class="slides">
+<section data-markdown data-separator="^\n---\n$" data-separator-vertical="^\n--\n$">
+<textarea data-template>
+
+<!-- [1] Red i dek -->
+<!-- .slide: class="centar" -->
+# Red i dek
+
+### Uvod u strukture podataka · Glava 6
+
+---
+
+<!-- [2] Plan -->
+## Plan
+
+<ol class="mapa">
+<li class="sad">1. Red i kružni bafer</li>
+<li>2. Red nad listom i nad dva steka, pretraga u širinu</li>
+<li>3. Dek</li>
+</ol>
+
+---
+
+<!-- [3] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+Zahtevi stižu redom, a obrađuje se uvek najstariji:
+
+```cpp
+std::vector<int> v;
+for (int i = 0; i < 100000; ++i)
+    v.push_back(i);              // stigao zahtev
+while (!v.empty())
+    v.erase(v.begin());          // obrađen najstariji
+```
+
+Koliko se elemenata ukupno pomeri u memoriji?
+
+<ul class="opcije">
+<li><b>A</b>oko 100 000</li>
+<li><b>B</b>oko 200 000</li>
+<li><b>C</b>oko 5 milijardi</li>
+<li><b>D</b>oko 10 milijardi</li>
+</ul>
+
+---
+
+<!-- [4] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">C</span> — oko **5 milijardi**.
+
+Svako `erase(v.begin())` pomera **sve** preostale elemente za jedno mesto ulevo:
+
+<div class="f">$$99\,999 + 99\,998 + \dots + 1 \approx \frac{n^2}{2} = 5 \cdot 10^9$$</div>
+
+<div class="okvir">Danas: struktura u kojoj je <b>svaka</b> operacija $O(1)$. Na kraju bloka merimo razliku.</div>
+
+---
+
+<!-- [5] Red -->
+## Red (eng. *queue*)
+
+Zahtevi se obrađuju **redom kojim su stigli**: štampač, server, red na kasi.
+
+Princip *FIFO* (eng. *first in, first out*): prvi dodat — prvi uklonjen.
+
+<div class="dve">
+<div>
+
+**Stek** (glava 5)
+
+<div class="niz gore"><span class="c">4</span><span class="c">7</span><span class="c" data-g="vrh">2</span></div>
+
+<p class="sitno">dodaje i uklanja na istom kraju — vrhu</p>
+
+</div>
+<div>
+
+**Red**
+
+<div class="niz gore"><span class="c" data-g="početak">4</span><span class="c">7</span><span class="c" data-g="kraj">2</span></div>
+
+<p class="sitno">dodaje na kraj, uklanja sa početka</p>
+
+</div>
+</div>
+
+---
+
+<!-- [6] Operacije reda -->
+## Operacije reda
+
+| naša klasa | `std::queue` | značenje |
+| --- | --- | --- |
+| `dodaj(x)` | `push(x)` | dodaje `x` na kraj |
+| `izbaci()` | `pop()` | uklanja element sa početka |
+| `prednji()` | `front()` | vraća element sa početka, ne uklanja ga |
+| `prazan()`, `velicina()` | `empty()`, `size()` | |
+
+- `izbaci` i `prednji` — samo za **neprazan** red.
+- `izbaci` ne vraća vrednost: prvo `prednji`, pa `izbaci` — kao `vrh` i `izbaci` kod steka.
+- Nema pristupa po indeksu. Cilj: **sve operacije $O(1)$**.
+
+---
+
+<!-- [7] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+Red je na početku prazan.
+
+```cpp
+r.dodaj(1);
+r.dodaj(2);
+r.izbaci();
+r.dodaj(3);
+r.dodaj(4);
+r.izbaci();
+```
+
+Kako izgleda red (početak levo) i šta vraća `r.prednji()`?
+
+<ul class="opcije">
+<li><b>A</b>$(3, 4)$, prednji je 3</li>
+<li><b>B</b>$(1, 3)$, prednji je 1</li>
+<li><b>C</b>$(4, 3)$, prednji je 4</li>
+<li><b>D</b>$(2, 3, 4)$, prednji je 2</li>
+</ul>
+
+---
+
+<!-- [8] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">A</span> — $(3, 4)$, prednji je `3`.
+
+$$() \to (1) \to (1, 2) \to (2) \to (2, 3) \to (2, 3, 4) \to (3, 4)$$
+
+- B je ponašanje **steka**: uklanja se poslednji dodat.
+- C je isti red zapisan obrnuto. D: preskočeno poslednje `izbaci`.
+
+---
+
+<!-- [9] Red u nizu: početak na nuli -->
+<!-- .slide: data-auto-animate -->
+
+## Red u nizu: početak uvek na poziciji 0
+
+<div class="niz" data-id="z"><span class="c" data-i="0" data-id="zA">A</span><span class="c" data-i="1" data-id="zB">B</span><span class="c" data-i="2" data-id="zC">C</span><span class="c" data-i="3" data-id="zD">D</span><span class="c r" data-i="4" data-id="z4"></span><span class="c r" data-i="5" data-id="z5"></span></div>
+
+```cpp
+izbaci();    // ukloni A
+```
+
+Dodavanje na kraj je lako: `elementi[broj] = x`. A uklanjanje?
+
+---
+
+<!-- [10] Red u nizu: početak na nuli -->
+<!-- .slide: data-auto-animate -->
+
+## Red u nizu: početak uvek na poziciji 0
+
+<div class="niz" data-id="z"><span class="c" data-i="0" data-id="zB">B</span><span class="c" data-i="1" data-id="zC">C</span><span class="c" data-i="2" data-id="zD">D</span><span class="c r" data-i="3" data-id="zA"></span><span class="c r" data-i="4" data-id="z4"></span><span class="c r" data-i="5" data-id="z5"></span></div>
+
+```cpp
+izbaci();    // ukloni A
+```
+
+Svi preostali se pomeraju za jedno mesto ulevo: **$O(n)$** po uklanjanju — kao `erase(v.begin())`.
+
+---
+
+<!-- [11] Kružni bafer -->
+<!-- .slide: data-auto-animate -->
+
+## Ideja: pamtimo gde je početak
+
+<div class="niz gore" data-id="kb"><span class="c" data-i="0" data-g="pocetak" data-id="kb0">A</span><span class="c" data-i="1" data-id="kb1">B</span><span class="c" data-i="2" data-id="kb2">C</span><span class="c" data-i="3" data-id="kb3">D</span><span class="c r" data-i="4" data-id="kb4"></span><span class="c r" data-i="5" data-id="kb5"></span></div>
+
+Kapacitet 6, dodati A, B, C, D: `pocetak = 0`, `broj = 4`.
+
+---
+
+<!-- [12] Kružni bafer -->
+<!-- .slide: data-auto-animate -->
+
+## Ideja: pamtimo gde je početak
+
+<div class="niz gore" data-id="kb"><span class="c r" data-i="0" data-id="kb0">A</span><span class="c r" data-i="1" data-id="kb1">B</span><span class="c" data-i="2" data-g="pocetak" data-id="kb2">C</span><span class="c" data-i="3" data-id="kb3">D</span><span class="c r" data-i="4" data-id="kb4"></span><span class="c r" data-i="5" data-id="kb5"></span></div>
+
+Dva puta `izbaci()`: `pocetak = 2`, `broj = 2`. **Ništa se ne pomera** — samo `pocetak` ide napred.
+
+<p class="sitno">A i B su još zapisani u nizu, ali više ne pripadaju redu (osenčeno).</p>
+
+---
+
+<!-- [13] Kružni bafer -->
+<!-- .slide: data-auto-animate -->
+
+## Ideja: pamtimo gde je početak
+
+<div class="niz gore" data-id="kb"><span class="c r" data-i="0" data-id="kb0">A</span><span class="c r" data-i="1" data-id="kb1">B</span><span class="c" data-i="2" data-g="pocetak" data-id="kb2">C</span><span class="c" data-i="3" data-id="kb3">D</span><span class="c n" data-i="4" data-id="kb4">E</span><span class="c n" data-i="5" data-id="kb5">F</span></div>
+
+`dodaj(E)`, `dodaj(F)`: stigli smo do kraja niza — a na početku ima mesta.
+
+---
+
+<!-- [14] Kružni bafer -->
+<!-- .slide: data-auto-animate -->
+
+## Ideja: pamtimo gde je početak
+
+<div class="niz gore" data-id="kb"><span class="c n" data-i="0" data-id="kb0">G</span><span class="c r" data-i="1" data-id="kb1">B</span><span class="c" data-i="2" data-g="pocetak" data-id="kb2">C</span><span class="c" data-i="3" data-id="kb3">D</span><span class="c" data-i="4" data-id="kb4">E</span><span class="c" data-i="5" data-id="kb5">F</span></div>
+
+`dodaj(G)`: posle poslednje pozicije nastavljamo od nule.
+
+Takav niz je **kružni bafer** (eng. *circular buffer*).
+
+---
+
+<!-- [15] Krug je samo u glavi -->
+## Krug je samo u glavi
+
+<div class="dve">
+<div>
+
+<svg viewBox="0 0 420 380" width="420" class="krug" role="img" aria-label="Kruzni bafer"><circle cx="210" cy="190" r="130" fill="none" stroke="#d8dde3" stroke-width="2" stroke-dasharray="6 6"/><rect x="174" y="31" width="72" height="58" class="cel"/><text x="210" y="67" text-anchor="middle">G</text><text x="210" y="13" text-anchor="middle" class="idx">0</text><rect x="287" y="96" width="72" height="58" class="rez"/><text x="323" y="132" text-anchor="middle" style="fill:#9aa1a9">B</text><text x="368" y="104" text-anchor="middle" class="idx">1</text><rect x="287" y="226" width="72" height="58" class="cel"/><text x="323" y="262" text-anchor="middle">C</text><text x="368" y="286" text-anchor="middle" class="idx">2</text><rect x="174" y="291" width="72" height="58" class="cel"/><text x="210" y="327" text-anchor="middle">D</text><text x="210" y="377" text-anchor="middle" class="idx">3</text><rect x="61" y="226" width="72" height="58" class="cel"/><text x="97" y="262" text-anchor="middle">E</text><text x="52" y="286" text-anchor="middle" class="idx">4</text><rect x="61" y="96" width="72" height="58" class="cel"/><text x="97" y="132" text-anchor="middle">F</text><text x="52" y="104" text-anchor="middle" class="idx">5</text><path d="M248,132 A70,70 0 0 1 278,200" fill="none" stroke="#1d5fa8" stroke-width="2.5" marker-end="url(#vh)"/><text x="210" y="198" text-anchor="middle" class="ozn">redom</text></svg>
+
+</div>
+<div>
+
+Red: ⟨C, D, E, F, G⟩
+
+U memoriji je to i dalje **običan niz** uzastopnih elemenata.
+
+„Krug" je samo pravilo za indekse: posle pozicije 5 dolazi 0 — ostatak pri deljenju, `%`.
+
+</div>
+</div>
+
+---
+
+<!-- [16] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+Kružni bafer kapaciteta 6, `pocetak = 4`, `broj = 3`.
+
+Na koju poziciju u nizu se upisuje sledeći dodat element?
+
+<ul class="opcije">
+<li><b>A</b>7</li>
+<li><b>B</b>1</li>
+<li><b>C</b>0</li>
+<li><b>D</b>3</li>
+</ul>
+
+---
+
+<!-- [17] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">B</span> — elementi su na pozicijama 4, 5, 0, pa je sledeće mesto 1.
+
+<div class="niz gore" data-id="kb"><span class="c" data-i="0" data-id="kb0">x</span><span class="c r" data-i="1" data-g="kraj" data-id="kb1"></span><span class="c r" data-i="2" data-id="kb2"></span><span class="c r" data-i="3" data-id="kb3"></span><span class="c" data-i="4" data-g="pocetak" data-id="kb4">v</span><span class="c" data-i="5" data-id="kb5">w</span></div>
+
+<div class="okvir">Element sa logičkom pozicijom $i$ (od početka reda) nalazi se na mestu $(\texttt{pocetak} + i) \bmod \texttt{kapacitet}$. Sledeći dodat: $i = \texttt{broj}$.</div>
+
+<p class="sitno">A: zaboravljen ostatak — mesto 7 je van niza. C: mesto 0 je zauzeto.</p>
+
+---
+
+<!-- [18] Invarijanta -->
+## Invarijanta kružnog bafera
+
+Čuvamo niz `elementi`, `pocetak`, `broj` i `kapacitet`.
+
+<div class="okvir">
+
+Kapacitet je pozitivan, $0 \le$ `pocetak` $<$ `kapacitet` i $0 \le$ `broj` $\le$ `kapacitet`.
+
+Element sa logičkom pozicijom $i$, $0 \le i <$ `broj`, nalazi se na mestu $(\texttt{pocetak} + i) \bmod \texttt{kapacitet}$.
+
+</div>
+
+- Indeks kraja **ne čuvamo**: računa se iz `pocetak` i `broj`.
+- Red je prazan kad je `broj == 0`, pun kad je `broj == kapacitet`.
+
+---
+
+<!-- [19] Prazan i pun -->
+## Prazan i pun red
+
+<div class="niz gore" data-id="pr"><span class="c r" data-i="0" data-id="pr0"></span><span class="c r" data-i="1" data-id="pr1"></span><span class="c r" data-i="2" data-g="pocetak = kraj" data-id="pr2"></span><span class="c r" data-i="3" data-id="pr3"></span><span class="c r" data-i="4" data-id="pr4"></span><span class="c r" data-i="5" data-id="pr5"></span></div>
+<p class="opis">prazan: <code>pocetak = 2</code>, <code>broj = 0</code></p>
+
+<div class="niz gore" data-id="pu"><span class="c" data-i="0" data-id="pu0">A</span><span class="c" data-i="1" data-id="pu1">B</span><span class="c" data-i="2" data-g="pocetak = kraj" data-id="pu2">C</span><span class="c" data-i="3" data-id="pu3">D</span><span class="c" data-i="4" data-id="pu4">E</span><span class="c" data-i="5" data-id="pu5">F</span></div>
+<p class="opis">pun: <code>pocetak = 2</code>, <code>broj = 6</code></p>
+
+U oba slučaja je mesto sledećeg upisa $(2 + \texttt{broj}) \bmod 6 = 2$. Razlikuje ih **samo `broj`**.
+
+<p class="sitno">U praznom redu <code>pocetak</code> ne mora biti 0: to je mesto na koje ide sledeći element.</p>
+
+---
+
+<!-- [20] Za razmišljanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Za razmišljanje</span>
+
+
+Umesto `broj` čuvamo **dva indeksa**: `pocetak` i `kraj` (mesto sledećeg upisa).
+
+Kako tada razlikovati prazan red od punog?
+
+---
+
+<!-- [21] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+U oba slučaja važi `pocetak == kraj` — po indeksima se ne razlikuju.
+
+Dva uobičajena rešenja:
+
+1. pamti se i broj elemenata (ili zastavica „pun") — kao u našoj klasi;
+2. jedno mesto se **uvek ostavlja prazno**: red je pun kad je `(kraj + 1) % kapacitet == pocetak`. Staje `kapacitet - 1` elemenata.
+
+<p class="sitno">Drugo rešenje se koristi kad upisuje jedan deo programa, a čita drugi, istovremeno (niti): svaki menja samo svoj indeks. Niti ne radimo.</p>
+
+---
+
+<!-- [22] Klasa Red -->
+<!-- .slide: class="mali" -->
+## Klasa `Red<T>`
+
+```cpp [15-18|4-8|9|11-12]
+template <typename T>
+class Red {
+public:
+    Red(std::size_t pocetni_kapacitet)
+        : elementi(new T[pocetni_kapacitet]),
+          kapacitet(pocetni_kapacitet) {
+        assert(pocetni_kapacitet > 0);
+    }
+    ~Red() { delete[] elementi; }
+
+    Red(const Red&amp;) = delete;
+    Red&amp; operator=(const Red&amp;) = delete;
+
+private:
+    T* elementi;
+    std::size_t pocetak = 0;
+    std::size_t broj = 0;
+    std::size_t kapacitet;
+};
+```
+
+<p class="sitno"><code>= 0</code> uz član: početna vrednost. Kopiranje je zabranjeno — inače bi dva reda delila isti niz (glava 3).</p>
+
+---
+
+<!-- [23] Pišemo zajedno: dodaj i izbaci -->
+<span class="oznaka p">Pišemo zajedno</span>
+
+## `dodaj` i `izbaci` (fajl `demo_06.cpp`)
+
+```cpp
+void dodaj(const T&amp; vrednost) {
+    // TODO uzivo
+}
+
+void izbaci() {
+    // TODO uzivo
+}
+```
+
+Preduslov, mesto upisa, brojač. Šta se menja pri uklanjanju?
+
+---
+
+<!-- [24] dodaj i izbaci: gotov kod -->
+## `dodaj` i `izbaci`
+
+```cpp [2-5|8-10]
+void dodaj(const T&amp; vrednost) {
+    assert(broj < kapacitet);
+    const std::size_t kraj = (pocetak + broj) % kapacitet;
+    elementi[kraj] = vrednost;
+    ++broj;
+}
+
+void izbaci() {
+    assert(broj > 0);
+    pocetak = (pocetak + 1) % kapacitet;
+    --broj;
+}
+```
+
+- `izbaci` ništa ne briše: stara vrednost ostaje u nizu, ali više ne pripada redu.
+- Konstantan broj koraka: **$O(1)$**.
+
+---
+
+<!-- [25] prednji, prazan, velicina -->
+## `prednji`, `prazan`, `velicina`
+
+```cpp
+T&amp; prednji() {
+    assert(broj > 0);
+    return elementi[pocetak];
+}
+
+const T&amp; prednji() const {
+    assert(broj > 0);
+    return elementi[pocetak];
+}
+
+bool prazan() const { return broj == 0; }
+std::size_t velicina() const { return broj; }
+```
+
+- Dve verzije `prednji`, kao `vrh` kod steka: obična i za konstantan red.
+- `assert` izražava preduslov — on je obaveza **pozivaoca**, a ne obrada greške.
+
+---
+
+<!-- [26] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+```cpp
+Red<int> r(3);
+r.dodaj(1); r.dodaj(2); r.dodaj(3);
+r.izbaci();
+r.dodaj(4);
+r.izbaci();
+r.dodaj(5);
+while (!r.prazan()) {
+    std::cout << r.prednji() << ' ';
+    r.izbaci();
+}
+```
+
+<ul class="opcije">
+<li><b>A</b><code>3 4 5</code></li>
+<li><b>B</b><code>4 5 3</code></li>
+<li><b>C</b><code>3 4</code>, pa pada na <code>assert</code></li>
+<li><b>D</b><code>5 4 3</code></li>
+</ul>
+
+---
+
+<!-- [27] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">A</span> — `3 4 5`
+
+<div class="niz gore" data-id="od"><span class="c" data-i="0" data-id="od0">4</span><span class="c" data-i="1" data-id="od1">5</span><span class="c" data-i="2" data-g="pocetak" data-id="od2">3</span></div>
+
+- `4 5 3` je redosled u **memoriji** (odgovor B). Red se čita od `pocetak`.
+- C: pri svakom `dodaj` u redu ima mesta — prethodi mu `izbaci`.
+
+---
+
+<!-- [28] Pitanje — nađi grešku -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje — nađi grešku</span>
+
+
+Kolega je u `dodaj` izostavio ostatak:
+
+```cpp
+const std::size_t kraj = pocetak + broj;     // bez % kapacitet
+```
+
+Isti program kao malopre (`Red<int> r(3)`, …). Šta se dešava?
+
+<ul class="opcije">
+<li><b>A</b>ispisuje <code>3 4 5</code>, kao i pre</li>
+<li><b>B</b>greška pri prevođenju</li>
+<li><b>C</b><code>assert</code> prekida program</li>
+<li><b>D</b>upis van niza, ispis je pogrešan</li>
+</ul>
+
+---
+
+<!-- [29] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">D</span> — `4` i `5` se upisuju na mesta 3 i 4, **iza** niza od tri elementa.
+
+<div class="dve izlaz">
+<div>
+
+bez sanitajzera, kod nas:
+
+```text
+3 1 2
+```
+
+</div>
+<div>
+
+`-fsanitize=address`:
+
+```text
+ERROR: AddressSanitizer:
+heap-buffer-overflow
+WRITE of size 4
+```
+
+</div>
+</div>
+
+`prednji` čita stare vrednosti 1 i 2. Nijedan `assert` ne reaguje: `broj` je ispravan.
+
+<div class="okvir">Greška se ne vidi dok red ne pređe kraj niza. Testirajte i <b>kružni prelazak</b>.</div>
+
+---
+
+<!-- [30] Pokrećemo: primer_06_1 -->
+<span class="oznaka p">Pokrećemo</span>
+
+## `primer_06_1.cpp`
+
+```cpp
+std::vector<int> v;
+for (int i = 0; i < n; ++i)
+    v.push_back(i);
+while (!v.empty()) {
+    zbir += v.front();
+    v.erase(v.begin());
+}
+```
+
+Uvodni primer za `n = 200 000`, sa `-O2`. Zatim dopisujemo isto sa `Red<int> r(n)`.
+
+---
+
+<!-- [31] Rezultat primer_06_1 -->
+<div class="izlaz">
+
+```text
+std::vector: 2018.25 ms
+Red:         0.967832 ms
+zbir: 39999800000
+```
+
+</div>
+
+- Isti posao, oko **2000 puta** brže.
+- `vector` za $n$ = 200 000 pomera oko $n^2/2 = 2 \cdot 10^{10}$ elemenata; red ne pomera nijedan.
+
+<p class="sitno">Brojevi su sa jednog pokretanja; kod vas će biti drugačiji, odnos neće.</p>
+
+---
+
+<!-- [32] Kružni bafer: cena -->
+## Kružni bafer: šta smo dobili, šta platili
+
+| | |
+| --- | --- |
+| `dodaj`, `izbaci`, `prednji` | $O(1)$ |
+| memorija | $O(k)$ za kapacitet $k$, bez obzira na broj elemenata |
+| alokacija dok red radi | nema |
+| pun red | **ne prima** novi element |
+
+Proširivanje: veći niz i prepisivanje elemenata **redom kojim su u redu**, a ne redom u memoriji — na vežbama.
+
+<p class="sitno">Fiksni kapacitet je prednost kad se memorija zauzima unapred, npr. kod razmene podataka između delova programa koji rade istovremeno.</p>
+
+---
+
+<!-- [33] Blok 1 — ukratko -->
+## Blok 1 — ukratko
+
+- **Red**: FIFO; `dodaj` na kraj, `izbaci` i `prednji` sa početka.
+- Niz sa početkom na nuli: uklanjanje $O(n)$.
+- **Kružni bafer**: pamte se `pocetak` i `broj`; element $i$ je na $(\texttt{pocetak} + i) \bmod \texttt{kapacitet}$.
+- Prazan i pun razlikuje samo `broj`.
+- Sve operacije $O(1)$; kapacitet je fiksan.
+
+<p class="sitno">U knjizi: odeljci „Red i njegove osnovne operacije" i „Implementacija kružnim baferom".</p>
+
+---
+
+<!-- [34] Plan -->
+## Plan
+
+<ol class="mapa">
+<li class="gotovo">1. Red i kružni bafer</li>
+<li class="sad">2. Red nad listom i nad dva steka, pretraga u širinu</li>
+<li>3. Dek</li>
+</ol>
+
+---
+
+<!-- [35] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+Red pravimo nad **jednostruko** povezanom listom.
+
+Na kom kraju liste dodajemo, a sa kog uklanjamo?
+
+<ul class="opcije">
+<li><b>A</b>dodajemo na početak, uklanjamo sa kraja</li>
+<li><b>B</b>dodajemo na kraj, uklanjamo sa početka</li>
+<li><b>C</b>i dodajemo i uklanjamo na početku</li>
+<li><b>D</b>svejedno je</li>
+</ul>
+
+---
+
+<!-- [36] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">B</span> — uz pokazivač na **poslednji** čvor, dodavanje na kraj je $O(1)$.
+
+<div class="lst" data-id="L" style="width:1150px;height:210px"><div class="vr" data-id="vprvi" style="left:0px;top:44px"><span class="vn">prvi</span><span class="vc"></span></div><div class="cv " data-id="c4" style="left:120px;top:44px"><span class="pd">4</span><span class="pk"></span></div><div class="cv " data-id="c7" style="left:280px;top:44px"><span class="pd">7</span><span class="pk"></span></div><div class="cv " data-id="c2" style="left:440px;top:44px"><span class="pd">2</span><span class="pk nul"></span></div><div class="vr" data-id="vposl" style="left:460px;top:140px"><span class="vn dole">poslednji</span><span class="vc"></span></div><div class="lb mono" style="left:640px;top:150px;">broj = 3</div><svg class="ar" width="1150" height="210" viewBox="0 0 1150 210"><path d="M207,70 L280,70" class="a "/><circle cx="207" cy="70" r="5" class="a "/><path d="M367,70 L440,70" class="a "/><circle cx="367" cy="70" r="5" class="a "/><path d="M26,70 L120,70" class="a "/><circle cx="26" cy="70" r="5" class="a "/><path d="M486,166 L486,96" class="a "/><circle cx="486" cy="166" r="5" class="a "/></svg></div>
+
+- A: uklanjanje sa kraja traži **prethodnika** poslednjeg — $O(n)$, i uz pokazivač `poslednji`.
+- C je stek. `Lista<T>` iz glave 4 nema `poslednji`, pa `Red<T>` sam upravlja čvorovima.
+
+<p class="sitno">Invarijanta: prazan red — oba pokazivača <code>nullptr</code>, <code>broj == 0</code>; inače <code>prvi</code> i <code>poslednji</code> pokazuju na prvi i poslednji čvor, <code>poslednji->sledeci == nullptr</code>.</p>
+
+---
+
+<!-- [37] dodaj(9) -->
+<!-- .slide: data-auto-animate -->
+## `dodaj(9)`
+
+<div class="lst" data-id="L" style="width:1150px;height:210px"><div class="vr" data-id="vprvi" style="left:0px;top:44px"><span class="vn">prvi</span><span class="vc"></span></div><div class="cv " data-id="c4" style="left:120px;top:44px"><span class="pd">4</span><span class="pk"></span></div><div class="cv " data-id="c7" style="left:280px;top:44px"><span class="pd">7</span><span class="pk"></span></div><div class="cv " data-id="c2" style="left:440px;top:44px"><span class="pd">2</span><span class="pk nul"></span></div><div class="cv novi" data-id="c9" style="left:600px;top:44px"><span class="pd">9</span><span class="pk nul"></span></div><div class="lb mono" style="left:630px;top:12px;width:80px;">novi</div><div class="vr" data-id="vposl" style="left:460px;top:140px"><span class="vn dole">poslednji</span><span class="vc"></span></div><div class="lb mono" style="left:800px;top:150px;">broj = 3</div><svg class="ar" width="1150" height="210" viewBox="0 0 1150 210"><path d="M207,70 L280,70" class="a "/><circle cx="207" cy="70" r="5" class="a "/><path d="M367,70 L440,70" class="a "/><circle cx="367" cy="70" r="5" class="a "/><path d="M26,70 L120,70" class="a "/><circle cx="26" cy="70" r="5" class="a "/><path d="M486,166 L486,96" class="a "/><circle cx="486" cy="166" r="5" class="a "/></svg></div>
+
+```cpp [1]
+Cvor<T>* novi = new Cvor<T>(vrednost, nullptr);
+if (prvi == nullptr)
+    prvi = novi;
+else
+    poslednji->sledeci = novi;
+poslednji = novi;
+++broj;
+```
+
+Novi čvor još nije u listi.
+
+---
+
+<!-- [38] dodaj(9) -->
+<!-- .slide: data-auto-animate -->
+## `dodaj(9)`
+
+<div class="lst" data-id="L" style="width:1150px;height:210px"><div class="vr" data-id="vprvi" style="left:0px;top:44px"><span class="vn">prvi</span><span class="vc"></span></div><div class="cv " data-id="c4" style="left:120px;top:44px"><span class="pd">4</span><span class="pk"></span></div><div class="cv " data-id="c7" style="left:280px;top:44px"><span class="pd">7</span><span class="pk"></span></div><div class="cv " data-id="c2" style="left:440px;top:44px"><span class="pd">2</span><span class="pk"></span></div><div class="cv novi" data-id="c9" style="left:600px;top:44px"><span class="pd">9</span><span class="pk nul"></span></div><div class="lb mono" style="left:630px;top:12px;width:80px;">novi</div><div class="vr" data-id="vposl" style="left:460px;top:140px"><span class="vn dole">poslednji</span><span class="vc"></span></div><div class="lb mono" style="left:800px;top:150px;">broj = 3</div><svg class="ar" width="1150" height="210" viewBox="0 0 1150 210"><path d="M207,70 L280,70" class="a "/><circle cx="207" cy="70" r="5" class="a "/><path d="M367,70 L440,70" class="a "/><circle cx="367" cy="70" r="5" class="a "/><path d="M26,70 L120,70" class="a "/><circle cx="26" cy="70" r="5" class="a "/><path d="M527,70 L600,70" class="a nv"/><circle cx="527" cy="70" r="5" class="a nv"/><path d="M486,166 L486,96" class="a "/><circle cx="486" cy="166" r="5" class="a "/></svg></div>
+
+```cpp [2-5]
+Cvor<T>* novi = new Cvor<T>(vrednost, nullptr);
+if (prvi == nullptr)
+    prvi = novi;
+else
+    poslednji->sledeci = novi;
+poslednji = novi;
+++broj;
+```
+
+Red nije prazan: poslednji čvor dobija sledbenika.
+
+---
+
+<!-- [39] dodaj(9) -->
+<!-- .slide: data-auto-animate -->
+## `dodaj(9)`
+
+<div class="lst" data-id="L" style="width:1150px;height:210px"><div class="vr" data-id="vprvi" style="left:0px;top:44px"><span class="vn">prvi</span><span class="vc"></span></div><div class="cv " data-id="c4" style="left:120px;top:44px"><span class="pd">4</span><span class="pk"></span></div><div class="cv " data-id="c7" style="left:280px;top:44px"><span class="pd">7</span><span class="pk"></span></div><div class="cv " data-id="c2" style="left:440px;top:44px"><span class="pd">2</span><span class="pk"></span></div><div class="cv novi" data-id="c9" style="left:600px;top:44px"><span class="pd">9</span><span class="pk nul"></span></div><div class="lb mono" style="left:630px;top:12px;width:80px;">novi</div><div class="vr" data-id="vposl" style="left:620px;top:140px"><span class="vn dole">poslednji</span><span class="vc"></span></div><div class="lb mono" style="left:800px;top:150px;">broj = 4</div><svg class="ar" width="1150" height="210" viewBox="0 0 1150 210"><path d="M207,70 L280,70" class="a "/><circle cx="207" cy="70" r="5" class="a "/><path d="M367,70 L440,70" class="a "/><circle cx="367" cy="70" r="5" class="a "/><path d="M26,70 L120,70" class="a "/><circle cx="26" cy="70" r="5" class="a "/><path d="M527,70 L600,70" class="a nv"/><circle cx="527" cy="70" r="5" class="a nv"/><path d="M646,166 L646,96" class="a nv"/><circle cx="646" cy="166" r="5" class="a nv"/></svg></div>
+
+```cpp [6-7]
+Cvor<T>* novi = new Cvor<T>(vrednost, nullptr);
+if (prvi == nullptr)
+    prvi = novi;
+else
+    poslednji->sledeci = novi;
+poslednji = novi;
+++broj;
+```
+
+U prazan red: novi čvor postaje i prvi i poslednji.
+
+---
+
+<!-- [40] izbaci: jedini čvor -->
+<!-- .slide: data-auto-animate -->
+## `izbaci()` kad je čvor jedini
+
+<div class="lst" data-id="L" style="width:1150px;height:220px"><div class="vr" data-id="vprvi" style="left:0px;top:44px"><span class="vn">prvi</span><span class="vc"></span></div><div class="cv " data-id="c5" style="left:120px;top:44px"><span class="pd">5</span><span class="pk nul"></span></div><div class="vr" data-id="vposl" style="left:140px;top:140px"><span class="vn dole">poslednji</span><span class="vc"></span></div><div class="lb mono" style="left:320px;top:150px;">broj = 1</div><svg class="ar" width="1150" height="220" viewBox="0 0 1150 220"><path d="M26,70 L120,70" class="a "/><circle cx="26" cy="70" r="5" class="a "/><path d="M166,166 L166,96" class="a "/><circle cx="166" cy="166" r="5" class="a "/></svg></div>
+
+```cpp [1-2]
+Cvor<T>* stari = prvi;
+prvi = prvi->sledeci;
+if (prvi == nullptr)
+    poslednji = nullptr;
+delete stari;
+--broj;
+```
+
+I `prvi` i `poslednji` pokazuju na isti čvor.
+
+---
+
+<!-- [41] izbaci: jedini čvor -->
+<!-- .slide: data-auto-animate -->
+## `izbaci()` kad je čvor jedini
+
+<div class="lst" data-id="L" style="width:1150px;height:220px"><div class="vr" data-id="vprvi" style="left:0px;top:44px"><span class="vn">prvi</span><span class="vc nul"></span></div><div class="cv mrtav" data-id="c5" style="left:120px;top:44px"><span class="pd">5</span><span class="pk nul"></span></div><div class="vr" data-id="vposl" style="left:140px;top:140px"><span class="vn dole">poslednji</span><span class="vc nul"></span></div><div class="lb mono" style="left:320px;top:150px;">broj = 0</div><svg class="ar" width="1150" height="220" viewBox="0 0 1150 220"></svg></div>
+
+```cpp [3-6]
+Cvor<T>* stari = prvi;
+prvi = prvi->sledeci;
+if (prvi == nullptr)
+    poslednji = nullptr;
+delete stari;
+--broj;
+```
+
+Bez redova 3–4 `poslednji` bi ostao na oslobođenom čvoru.
+
+---
+
+<!-- [42] Zamka -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Zamka</span>
+
+
+Izostavimo redove `if (prvi == nullptr) poslednji = nullptr;` iz `izbaci`.
+
+```cpp
+r.dodaj(1);
+r.izbaci();
+r.dodaj(2);
+r.dodaj(3);
+std::cout << r.prednji() << ' ' << r.velicina();
+```
+
+Prevodimo sa sanitajzerom. Šta se dešava?
+
+<ul class="opcije">
+<li><b>A</b>ispisuje <code>2 2</code></li>
+<li><b>B</b>program pada pri drugom <code>dodaj</code></li>
+<li><b>C</b>ispisuje <code>1 2</code></li>
+<li><b>D</b>sanitajzer: <code>heap-use-after-free</code></li>
+</ul>
+
+---
+
+<!-- [43] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">A</span> — `2 2`, bez ijedne poruke sanitajzera.
+
+`dodaj` proverava `prvi == nullptr`, pa viseći `poslednji` **prepiše** pre nego što ga iko pročita.
+
+Ali između `izbaci` i `dodaj` invarijanta ne važi. Dovoljno je da `dodaj` proverava `poslednji == nullptr` — i sanitajzer javlja `heap-use-after-free`.
+
+<div class="okvir">Program koji daje tačan ispis nije dokaz ispravnosti. Invarijanta mora da važi posle <b>svake</b> operacije.</div>
+
+<!-- [44] Red pomoću dva steka -->
+<!-- .slide: data-auto-animate -->
+
+---
+
+## Red pomoću dva steka
+
+<div class="stekovi"><div class="stkwrap"><div class="stk"><span class="c vrh" data-id="eA">A</span></div><div class="stkime">ulazni</div></div><div class="stkwrap"><div class="stk"></div><div class="stkime">izlazni</div></div><div class="logicki">red: ⟨A⟩</div></div>
+
+**`dodaj(A)`** — novi element uvek ide na **ulazni** stek.
+
+<p class="sitno"><code>izbaci</code> uzima sa <b>izlaznog</b>; ako je prazan, prvo se na njega prebace svi elementi sa ulaznog.</p>
+
+---
+
+<!-- [45] Red pomoću dva steka -->
+<!-- .slide: data-auto-animate -->
+
+## Red pomoću dva steka
+
+<div class="stekovi"><div class="stkwrap"><div class="stk"><span class="c" data-id="eA">A</span><span class="c vrh" data-id="eB">B</span></div><div class="stkime">ulazni</div></div><div class="stkwrap"><div class="stk"></div><div class="stkime">izlazni</div></div><div class="logicki">red: ⟨A, B⟩</div></div>
+
+**`dodaj(B)`** — na ulazni.
+
+---
+
+<!-- [46] Red pomoću dva steka -->
+<!-- .slide: data-auto-animate -->
+
+## Red pomoću dva steka
+
+<div class="stekovi"><div class="stkwrap"><div class="stk"><span class="c" data-id="eA">A</span><span class="c" data-id="eB">B</span><span class="c vrh" data-id="eC">C</span></div><div class="stkime">ulazni</div></div><div class="stkwrap"><div class="stk"></div><div class="stkime">izlazni</div></div><div class="logicki">red: ⟨A, B, C⟩</div></div>
+
+**`dodaj(C)`** — na ulazni. Najstariji element, A, je na **dnu**: do njega se ne može.
+
+---
+
+<!-- [47] Red pomoću dva steka -->
+<!-- .slide: data-auto-animate -->
+
+## Red pomoću dva steka
+
+<div class="stekovi"><div class="stkwrap"><div class="stk"></div><div class="stkime">ulazni</div></div><div class="stkwrap"><div class="stk"><span class="c" data-id="eC">C</span><span class="c" data-id="eB">B</span><span class="c vrh" data-id="eA">A</span></div><div class="stkime">izlazni</div></div><div class="logicki">red: ⟨A, B, C⟩</div></div>
+
+**`izbaci()`**, korak 1: izlazni je prazan, pa prebacujemo C, B, A. Prebacivanje **obrće** redosled: A je sada na vrhu.
+
+---
+
+<!-- [48] Red pomoću dva steka -->
+<!-- .slide: data-auto-animate -->
+
+## Red pomoću dva steka
+
+<div class="stekovi"><div class="stkwrap"><div class="stk"></div><div class="stkime">ulazni</div></div><div class="stkwrap"><div class="stk"><span class="c" data-id="eC">C</span><span class="c vrh" data-id="eB">B</span></div><div class="stkime">izlazni</div></div><div class="logicki">red: ⟨B, C⟩</div></div>
+
+**`izbaci()`**, korak 2: uklanja se vrh izlaznog — **A**.
+
+---
+
+<!-- [49] Red pomoću dva steka -->
+<!-- .slide: data-auto-animate -->
+
+## Red pomoću dva steka
+
+<div class="stekovi"><div class="stkwrap"><div class="stk"><span class="c vrh" data-id="eD">D</span></div><div class="stkime">ulazni</div></div><div class="stkwrap"><div class="stk"><span class="c" data-id="eC">C</span><span class="c vrh" data-id="eB">B</span></div><div class="stkime">izlazni</div></div><div class="logicki">red: ⟨B, C, D⟩</div></div>
+
+**`dodaj(D)`** — na ulazni, iako izlazni nije prazan.
+
+---
+
+<!-- [50] Red pomoću dva steka -->
+<!-- .slide: data-auto-animate -->
+
+## Red pomoću dva steka
+
+<div class="stekovi"><div class="stkwrap"><div class="stk"><span class="c" data-id="eD">D</span><span class="c vrh" data-id="eE">E</span></div><div class="stkime">ulazni</div></div><div class="stkwrap"><div class="stk"><span class="c" data-id="eC">C</span><span class="c vrh" data-id="eB">B</span></div><div class="stkime">izlazni</div></div><div class="logicki">red: ⟨B, C, D, E⟩</div></div>
+
+**`dodaj(E)`** — na ulazni.
+
+---
+
+<!-- [51] Red pomoću dva steka -->
+<!-- .slide: data-auto-animate -->
+
+## Red pomoću dva steka
+
+<div class="stekovi"><div class="stkwrap"><div class="stk"><span class="c" data-id="eD">D</span><span class="c vrh" data-id="eE">E</span></div><div class="stkime">ulazni</div></div><div class="stkwrap"><div class="stk"><span class="c vrh" data-id="eC">C</span></div><div class="stkime">izlazni</div></div><div class="logicki">red: ⟨C, D, E⟩</div></div>
+
+**`izbaci()`** — izlazni nije prazan: uklanja se **B**, **bez** prebacivanja.
+
+---
+
+<!-- [52] Red pomoću dva steka -->
+<!-- .slide: data-auto-animate -->
+
+## Red pomoću dva steka
+
+<div class="stekovi"><div class="stkwrap"><div class="stk"><span class="c" data-id="eD">D</span><span class="c vrh" data-id="eE">E</span></div><div class="stkime">ulazni</div></div><div class="stkwrap"><div class="stk"></div><div class="stkime">izlazni</div></div><div class="logicki">red: ⟨D, E⟩</div></div>
+
+**`izbaci()`** — uklanja se **C**. Izlazni je sada prazan.
+
+---
+
+<!-- [53] Red pomoću dva steka -->
+<!-- .slide: data-auto-animate -->
+
+## Red pomoću dva steka
+
+<div class="stekovi"><div class="stkwrap"><div class="stk"></div><div class="stkime">ulazni</div></div><div class="stkwrap"><div class="stk"><span class="c" data-id="eE">E</span><span class="c vrh" data-id="eD">D</span></div><div class="stkime">izlazni</div></div><div class="logicki">red: ⟨D, E⟩</div></div>
+
+**`izbaci()`**, korak 1: izlazni je prazan — prebacujemo E, D. Sada je D na vrhu.
+
+---
+
+<!-- [54] Red pomoću dva steka -->
+<!-- .slide: data-auto-animate -->
+
+## Red pomoću dva steka
+
+<div class="stekovi"><div class="stkwrap"><div class="stk"></div><div class="stkime">ulazni</div></div><div class="stkwrap"><div class="stk"><span class="c vrh" data-id="eE">E</span></div><div class="stkime">izlazni</div></div><div class="logicki">red: ⟨E⟩</div></div>
+
+**`izbaci()`**, korak 2: uklanja se **D**.
+
+---
+
+<!-- [55] Red pomoću dva steka -->
+<!-- .slide: data-auto-animate -->
+
+## Red pomoću dva steka
+
+<div class="stekovi"><div class="stkwrap"><div class="stk"></div><div class="stkime">ulazni</div></div><div class="stkwrap"><div class="stk"></div><div class="stkime">izlazni</div></div><div class="logicki">red: ⟨⟩</div></div>
+
+**`izbaci()`** — uklanja se **E**. Oba steka su prazna, red je prazan.
+
+Elementi su izašli redom A, B, C, D, E — kao u redu.
+
+---
+
+<!-- [48] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+Red pomoću dva steka, na početku prazan:
+
+```cpp
+r.dodaj(1);
+r.dodaj(2);
+r.dodaj(3);
+r.izbaci();
+r.dodaj(4);
+```
+
+Šta je na stekovima? (od dna ka vrhu)
+
+<ul class="opcije">
+<li><b>A</b>izlazni: <code>3 2</code>, ulazni: <code>4</code></li>
+<li><b>B</b>izlazni: <code>3 2 4</code>, ulazni: prazan</li>
+<li><b>C</b>izlazni: prazan, ulazni: <code>2 3 4</code></li>
+<li><b>D</b>izlazni: <code>2 3</code>, ulazni: <code>4</code></li>
+</ul>
+
+---
+
+<!-- [49] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">A</span>
+
+<div class="stekovi"><div class="stkwrap"><div class="stk"><span class="c vrh" data-id="e4">4</span></div><div class="stkime">ulazni</div></div><div class="stkwrap"><div class="stk"><span class="c " data-id="e3">3</span><span class="c vrh" data-id="e2">2</span></div><div class="stkime">izlazni</div></div><div class="logicki">red: ⟨2, 3, 4⟩</div></div>
+
+<div class="okvir">
+
+Red se čita: izlazni **od vrha ka dnu**, pa ulazni **od dna ka vrhu**. Ako je izlazni $\langle x_0, \dots, x_{p-1}\rangle$, a ulazni $\langle y_0, \dots, y_{q-1}\rangle$ (od dna), red je $\langle x_{p-1}, \dots, x_0, y_0, \dots, y_{q-1}\rangle$.
+
+</div>
+
+---
+
+<!-- [50] RedDvaSteka -->
+<!-- .slide: class="mali" -->
+## Klasa `RedDvaSteka<T>`
+
+```cpp [4|6-10|12-16|18]
+template <typename T>
+class RedDvaSteka {
+public:
+    void dodaj(const T&amp; vrednost) { ulazni.ubaci(vrednost); }
+
+    void izbaci() {
+        assert(!prazan());
+        pripremi();
+        izlazni.izbaci();
+    }
+
+    T&amp; prednji() {
+        assert(!prazan());
+        pripremi();
+        return izlazni.vrh();
+    }
+
+    bool prazan() const { return ulazni.prazan() &amp;&amp; izlazni.prazan(); }
+    // velicina: zbir velicina; private: Stek<T> ulazni, izlazni;
+```
+
+<p class="sitno">Stekovi su <code>Stek&amp;lt;T&amp;gt;</code> iz glave 5. Klasa ne zauzima memoriju sama, pa joj destruktor nije potreban.</p>
+
+---
+
+<!-- [51] pripremi -->
+## `pripremi`
+
+```cpp
+// prebacuje elemente samo kada je izlazni stek prazan
+void pripremi()
+{
+    if (izlazni.prazan()) {
+        while (!ulazni.prazan()) {
+            izlazni.ubaci(ulazni.vrh());
+            ulazni.izbaci();
+        }
+    }
+}
+```
+
+- Zajednička za `izbaci` i `prednji`.
+- `prednji` menja stekove, pa **ne može biti `const`** — za razliku od kružnog bafera i liste.
+
+---
+
+<!-- [52] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+Neko je izostavio uslov `if (izlazni.prazan())`: prebacuje se pri **svakom** pozivu `pripremi`.
+
+```cpp
+r.dodaj(1);
+r.dodaj(2);
+std::cout << r.prednji() << ' ';
+r.izbaci();
+r.dodaj(3);
+std::cout << r.prednji() << ' ';
+r.izbaci();
+std::cout << r.prednji();
+```
+
+<ul class="opcije">
+<li><b>A</b><code>1 2 3</code></li>
+<li><b>B</b><code>1 3 2</code></li>
+<li><b>C</b><code>3 2 1</code></li>
+<li><b>D</b><code>2 1 3</code></li>
+</ul>
+
+---
+
+<!-- [53] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">B</span> — `1 3 2`
+
+Pri drugom `prednji` na izlaznom je još `2`. Prebačena `3` dospe **iznad** nje i izlazi pre nje.
+
+<div class="stekovi"><div class="stkwrap"><div class="stk"></div><div class="stkime">ulazni</div></div><div class="stkwrap"><div class="stk"><span class="c " data-id="e2">2</span><span class="c vrh" data-id="e3">3</span></div><div class="stkime">izlazni</div></div><div class="logicki">red: ⟨2, 3⟩ — a na vrhu je 3</div></div>
+
+<div class="okvir">Dok izlazni nije prazan, svi njegovi elementi su stariji od svih na ulaznom — moraju izaći prvi.</div>
+
+---
+
+<!-- [54] Koliko košta izbaci -->
+## Koliko košta `izbaci`?
+
+- `dodaj`: $O(1)$.
+- `izbaci` bez prebacivanja: $O(1)$. Sa prebacivanjem $n$ elemenata: **$O(n)$**.
+
+<p class="fragment">Ne pitamo koliko često se prebacuje, nego koliko puta <b>jedan element</b> može biti prebačen.</p>
+
+<div class="fragment okvir">
+
+Svaki element: jednom na ulazni, najviše jednom sa ulaznog na izlazni, najviše jednom sa izlaznog — najviše **4 operacije** nad stekovima.
+
+Niz od $m$ operacija nad praznim redom: najviše $4m$ operacija nad stekovima, ukupno $O(m)$. Amortizovano: **$O(1)$** po operaciji.
+
+</div>
+
+<p class="sitno">Agregatna metoda (eng. <i>aggregate method</i>): ograniči se ukupna cena niza operacija, pa podeli njihovim brojem. Važi za svaki niz operacija — nema verovatnoće.</p>
+
+---
+
+<!-- [55] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+U prazan red pomoću dva steka dodamo 1000 elemenata, a zatim 1000 puta pozovemo `izbaci()`.
+
+Koliko elemenata **ukupno** pređe sa ulaznog na izlazni stek?
+
+<ul class="opcije">
+<li><b>A</b>1000</li>
+<li><b>B</b>500 500</li>
+<li><b>C</b>1 000 000</li>
+<li><b>D</b>2000</li>
+</ul>
+
+---
+
+<!-- [56] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">A</span> — 1000, i to **svi pri prvom** `izbaci`.
+
+- Prvo `izbaci` je $O(n)$; ostalih 999 su $O(1)$.
+- B bi bio tačan kad bi se posle svakog `izbaci` elementi vraćali na ulazni stek.
+
+<div class="okvir">Skupa operacija „plaća unapred" za sve jeftine posle nje — kao realokacija dinamičkog niza.</div>
+
+---
+
+<!-- [57] Najkraći put -->
+## Primena: najkraći put na mapi
+
+<div class="mrezauz">
+<div>
+
+<div class="mreza" style="grid-template-columns: repeat(5, 62px)"><span class="p put sp" data-id="m00"></span><span class="p" data-id="m01"></span><span class="p zid" data-id="m02"></span><span class="p" data-id="m03"></span><span class="p" data-id="m04"></span><span class="p put" data-id="m10"></span><span class="p" data-id="m11"></span><span class="p zid" data-id="m12"></span><span class="p" data-id="m13"></span><span class="p zid" data-id="m14"></span><span class="p put" data-id="m20"></span><span class="p put" data-id="m21"></span><span class="p put" data-id="m22"></span><span class="p zid" data-id="m23"></span><span class="p" data-id="m24"></span><span class="p put" data-id="m30"></span><span class="p put" data-id="m31"></span><span class="p put" data-id="m32"></span><span class="p put" data-id="m33"></span><span class="p" data-id="m34"></span><span class="p" data-id="m40"></span><span class="p zid" data-id="m41"></span><span class="p zid" data-id="m42"></span><span class="p put" data-id="m43"></span><span class="p put cp" data-id="m44"></span></div>
+
+</div>
+<div class="desno">
+
+Mapa iz glave 5: od S do C, koraci gore, dole, levo, desno.
+
+Pretraga u dubinu našla je put od **11 polja** (zeleno).
+
+Da li postoji kraći? Kako da ga nađemo **sigurno**?
+
+</div>
+</div>
+
+---
+
+<!-- [58] Pretraga u širinu -->
+## Pretraga u širinu (eng. *breadth-first search*, BFS)
+
+Prvo sva polja na udaljenosti 1, pa sva na udaljenosti 2, … — u **talasima**.
+
+Polja se obrađuju redom kojim su otkrivena — zato **red**.
+
+1. Početno polje označi i dodaj u red.
+2. Dok red nije prazan: uzmi prednje polje i izbaci ga.
+3. Svakog neoznačenog prolaznog suseda **označi** i dodaj u red.
+
+<p class="sitno">Udaljenost polja: najmanji broj koraka od početka. Oznaka se postavlja pri dodavanju — da isto polje ne bi ušlo u red dvaput.</p>
+
+---
+
+<!-- [59] BFS korak po korak -->
+<!-- .slide: data-auto-animate -->
+## Pretraga u širinu korak po korak
+
+<div class="mrezauz">
+<div>
+
+<div class="mreza" style="grid-template-columns: repeat(5, 62px)"><span class="p u sp" data-id="m00">0</span><span class="p" data-id="m01"></span><span class="p zid" data-id="m02"></span><span class="p" data-id="m03"></span><span class="p" data-id="m04"></span><span class="p" data-id="m10"></span><span class="p" data-id="m11"></span><span class="p zid" data-id="m12"></span><span class="p" data-id="m13"></span><span class="p zid" data-id="m14"></span><span class="p" data-id="m20"></span><span class="p" data-id="m21"></span><span class="p" data-id="m22"></span><span class="p zid" data-id="m23"></span><span class="p" data-id="m24"></span><span class="p" data-id="m30"></span><span class="p" data-id="m31"></span><span class="p" data-id="m32"></span><span class="p" data-id="m33"></span><span class="p" data-id="m34"></span><span class="p" data-id="m40"></span><span class="p zid" data-id="m41"></span><span class="p zid" data-id="m42"></span><span class="p" data-id="m43"></span><span class="p cp" data-id="m44"></span></div>
+
+</div>
+<div class="desno">
+
+**red** (početak levo):
+
+<div class="niz" data-id="redpolja"><span class="c s" data-id="q00">(0,0)</span></div>
+
+Početno polje je označeno i u redu.
+
+</div>
+</div>
+
+<p class="sitno">Brojevi su udaljenosti. Žuto: u redu; plavo: obrađeno.</p>
+
+---
+
+<!-- [60] BFS korak po korak -->
+<!-- .slide: data-auto-animate -->
+## Pretraga u širinu korak po korak
+
+<div class="mrezauz">
+<div>
+
+<div class="mreza" style="grid-template-columns: repeat(5, 62px)"><span class="p o sp" data-id="m00">0</span><span class="p u" data-id="m01">1</span><span class="p zid" data-id="m02"></span><span class="p" data-id="m03"></span><span class="p" data-id="m04"></span><span class="p u" data-id="m10">1</span><span class="p" data-id="m11"></span><span class="p zid" data-id="m12"></span><span class="p" data-id="m13"></span><span class="p zid" data-id="m14"></span><span class="p" data-id="m20"></span><span class="p" data-id="m21"></span><span class="p" data-id="m22"></span><span class="p zid" data-id="m23"></span><span class="p" data-id="m24"></span><span class="p" data-id="m30"></span><span class="p" data-id="m31"></span><span class="p" data-id="m32"></span><span class="p" data-id="m33"></span><span class="p" data-id="m34"></span><span class="p" data-id="m40"></span><span class="p zid" data-id="m41"></span><span class="p zid" data-id="m42"></span><span class="p" data-id="m43"></span><span class="p cp" data-id="m44"></span></div>
+
+</div>
+<div class="desno">
+
+**red** (početak levo):
+
+<div class="niz" data-id="redpolja"><span class="c s" data-id="q10">(1,0)</span><span class="c s" data-id="q01">(0,1)</span></div>
+
+Obrađeno (0,0): dodaju se susedi dole i desno, udaljenost 1.
+
+</div>
+</div>
+
+<p class="sitno">Brojevi su udaljenosti. Žuto: u redu; plavo: obrađeno.</p>
+
+---
+
+<!-- [61] BFS korak po korak -->
+<!-- .slide: data-auto-animate -->
+## Pretraga u širinu korak po korak
+
+<div class="mrezauz">
+<div>
+
+<div class="mreza" style="grid-template-columns: repeat(5, 62px)"><span class="p o sp" data-id="m00">0</span><span class="p u" data-id="m01">1</span><span class="p zid" data-id="m02"></span><span class="p" data-id="m03"></span><span class="p" data-id="m04"></span><span class="p o2" data-id="m10">1</span><span class="p u" data-id="m11">2</span><span class="p zid" data-id="m12"></span><span class="p" data-id="m13"></span><span class="p zid" data-id="m14"></span><span class="p u" data-id="m20">2</span><span class="p" data-id="m21"></span><span class="p" data-id="m22"></span><span class="p zid" data-id="m23"></span><span class="p" data-id="m24"></span><span class="p" data-id="m30"></span><span class="p" data-id="m31"></span><span class="p" data-id="m32"></span><span class="p" data-id="m33"></span><span class="p" data-id="m34"></span><span class="p" data-id="m40"></span><span class="p zid" data-id="m41"></span><span class="p zid" data-id="m42"></span><span class="p" data-id="m43"></span><span class="p cp" data-id="m44"></span></div>
+
+</div>
+<div class="desno">
+
+**red** (početak levo):
+
+<div class="niz" data-id="redpolja"><span class="c s" data-id="q01">(0,1)</span><span class="c s" data-id="q20">(2,0)</span><span class="c s" data-id="q11">(1,1)</span></div>
+
+Obrađeno (1,0): dodaju se (2,0) i (1,1), udaljenost 2.
+
+</div>
+</div>
+
+<p class="sitno">Brojevi su udaljenosti. Žuto: u redu; plavo: obrađeno.</p>
+
+---
+
+<!-- [62] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+<div class="mrezauz">
+<div>
+
+<div class="mreza" style="grid-template-columns: repeat(5, 62px)"><span class="p o sp" data-id="m00">0</span><span class="p t" data-id="m01">1</span><span class="p zid" data-id="m02"></span><span class="p" data-id="m03"></span><span class="p" data-id="m04"></span><span class="p o2" data-id="m10">1</span><span class="p u" data-id="m11">2</span><span class="p zid" data-id="m12"></span><span class="p" data-id="m13"></span><span class="p zid" data-id="m14"></span><span class="p u" data-id="m20">2</span><span class="p" data-id="m21"></span><span class="p" data-id="m22"></span><span class="p zid" data-id="m23"></span><span class="p" data-id="m24"></span><span class="p" data-id="m30"></span><span class="p" data-id="m31"></span><span class="p" data-id="m32"></span><span class="p" data-id="m33"></span><span class="p" data-id="m34"></span><span class="p" data-id="m40"></span><span class="p zid" data-id="m41"></span><span class="p zid" data-id="m42"></span><span class="p" data-id="m43"></span><span class="p cp" data-id="m44"></span></div>
+
+</div>
+<div class="desno">
+
+Sledeće se obrađuje polje (0,1) (crveno). Šta se dodaje u red?
+
+<ul class="opcije">
+<li><b>A</b>(1,1)</li>
+<li><b>B</b>ništa</li>
+<li><b>C</b>(1,1) i (0,0)</li>
+<li><b>D</b>(0,2)</li>
+</ul>
+
+</div>
+</div>
+
+---
+
+<!-- [63] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">B</span> — ništa.
+
+- (0,0) i (1,1) su već **označeni**; (0,2) je zid.
+- (1,1) je otkriveno iz (1,0) sa udaljenošću 2 — i to je njegova udaljenost.
+
+Da se oznaka postavlja tek pri obradi, (1,1) bi ušlo u red dvaput (odgovor A).
+
+<div class="niz" data-id="redpolja"><span class="c s" data-id="q20">(2,0)</span><span class="c s" data-id="q11">(1,1)</span></div>
+
+---
+
+<!-- [64] BFS korak po korak -->
+<!-- .slide: data-auto-animate -->
+## Pretraga u širinu korak po korak
+
+<div class="mrezauz">
+<div>
+
+<div class="mreza" style="grid-template-columns: repeat(5, 62px)"><span class="p o sp" data-id="m00">0</span><span class="p o2" data-id="m01">1</span><span class="p zid" data-id="m02"></span><span class="p" data-id="m03"></span><span class="p" data-id="m04"></span><span class="p o2" data-id="m10">1</span><span class="p u" data-id="m11">2</span><span class="p zid" data-id="m12"></span><span class="p" data-id="m13"></span><span class="p zid" data-id="m14"></span><span class="p t" data-id="m20">2</span><span class="p u" data-id="m21">3</span><span class="p" data-id="m22"></span><span class="p zid" data-id="m23"></span><span class="p" data-id="m24"></span><span class="p u" data-id="m30">3</span><span class="p" data-id="m31"></span><span class="p" data-id="m32"></span><span class="p" data-id="m33"></span><span class="p" data-id="m34"></span><span class="p" data-id="m40"></span><span class="p zid" data-id="m41"></span><span class="p zid" data-id="m42"></span><span class="p" data-id="m43"></span><span class="p cp" data-id="m44"></span></div>
+
+</div>
+<div class="desno">
+
+**red** (početak levo):
+
+<div class="niz" data-id="redpolja"><span class="c s" data-id="q11">(1,1)</span><span class="c s" data-id="q30">(3,0)</span><span class="c s" data-id="q21">(2,1)</span></div>
+
+Obrađeno (2,0): dodaje se (3,0) i (2,1), udaljenost 3.
+
+</div>
+</div>
+
+<p class="sitno">Brojevi su udaljenosti. Crveno: upravo obrađeno; žuto: u redu; plavo: obrađeno.</p>
+
+---
+
+<!-- [65] BFS korak po korak -->
+<!-- .slide: data-auto-animate -->
+## Pretraga u širinu korak po korak
+
+<div class="mrezauz">
+<div>
+
+<div class="mreza" style="grid-template-columns: repeat(5, 62px)"><span class="p o sp" data-id="m00">0</span><span class="p o2" data-id="m01">1</span><span class="p zid" data-id="m02"></span><span class="p" data-id="m03"></span><span class="p" data-id="m04"></span><span class="p o2" data-id="m10">1</span><span class="p t" data-id="m11">2</span><span class="p zid" data-id="m12"></span><span class="p" data-id="m13"></span><span class="p zid" data-id="m14"></span><span class="p o" data-id="m20">2</span><span class="p u" data-id="m21">3</span><span class="p" data-id="m22"></span><span class="p zid" data-id="m23"></span><span class="p" data-id="m24"></span><span class="p u" data-id="m30">3</span><span class="p" data-id="m31"></span><span class="p" data-id="m32"></span><span class="p" data-id="m33"></span><span class="p" data-id="m34"></span><span class="p" data-id="m40"></span><span class="p zid" data-id="m41"></span><span class="p zid" data-id="m42"></span><span class="p" data-id="m43"></span><span class="p cp" data-id="m44"></span></div>
+
+</div>
+<div class="desno">
+
+**red** (početak levo):
+
+<div class="niz" data-id="redpolja"><span class="c s" data-id="q30">(3,0)</span><span class="c s" data-id="q21">(2,1)</span></div>
+
+Obrađeno (1,1): ništa novo — svi prolazni susedi su već označeni.
+
+</div>
+</div>
+
+<p class="sitno">Brojevi su udaljenosti. Crveno: upravo obrađeno; žuto: u redu; plavo: obrađeno.</p>
+
+---
+
+<!-- [66] BFS korak po korak -->
+<!-- .slide: data-auto-animate -->
+## Pretraga u širinu korak po korak
+
+<div class="mrezauz">
+<div>
+
+<div class="mreza" style="grid-template-columns: repeat(5, 62px)"><span class="p o sp" data-id="m00">0</span><span class="p o2" data-id="m01">1</span><span class="p zid" data-id="m02"></span><span class="p" data-id="m03"></span><span class="p" data-id="m04"></span><span class="p o2" data-id="m10">1</span><span class="p o" data-id="m11">2</span><span class="p zid" data-id="m12"></span><span class="p" data-id="m13"></span><span class="p zid" data-id="m14"></span><span class="p o" data-id="m20">2</span><span class="p u" data-id="m21">3</span><span class="p" data-id="m22"></span><span class="p zid" data-id="m23"></span><span class="p" data-id="m24"></span><span class="p t" data-id="m30">3</span><span class="p u" data-id="m31">4</span><span class="p" data-id="m32"></span><span class="p" data-id="m33"></span><span class="p" data-id="m34"></span><span class="p u" data-id="m40">4</span><span class="p zid" data-id="m41"></span><span class="p zid" data-id="m42"></span><span class="p" data-id="m43"></span><span class="p cp" data-id="m44"></span></div>
+
+</div>
+<div class="desno">
+
+**red** (početak levo):
+
+<div class="niz" data-id="redpolja"><span class="c s" data-id="q21">(2,1)</span><span class="c s" data-id="q40">(4,0)</span><span class="c s" data-id="q31">(3,1)</span></div>
+
+Obrađeno (3,0): dodaje se (4,0) i (3,1), udaljenost 4.
+
+</div>
+</div>
+
+<p class="sitno">Brojevi su udaljenosti. Crveno: upravo obrađeno; žuto: u redu; plavo: obrađeno.</p>
+
+---
+
+<!-- [67] BFS korak po korak -->
+<!-- .slide: data-auto-animate -->
+## Pretraga u širinu korak po korak
+
+<div class="mrezauz">
+<div>
+
+<div class="mreza" style="grid-template-columns: repeat(5, 62px)"><span class="p o sp" data-id="m00">0</span><span class="p o2" data-id="m01">1</span><span class="p zid" data-id="m02"></span><span class="p" data-id="m03"></span><span class="p" data-id="m04"></span><span class="p o2" data-id="m10">1</span><span class="p o" data-id="m11">2</span><span class="p zid" data-id="m12"></span><span class="p" data-id="m13"></span><span class="p zid" data-id="m14"></span><span class="p o" data-id="m20">2</span><span class="p t" data-id="m21">3</span><span class="p u" data-id="m22">4</span><span class="p zid" data-id="m23"></span><span class="p" data-id="m24"></span><span class="p o2" data-id="m30">3</span><span class="p u" data-id="m31">4</span><span class="p" data-id="m32"></span><span class="p" data-id="m33"></span><span class="p" data-id="m34"></span><span class="p u" data-id="m40">4</span><span class="p zid" data-id="m41"></span><span class="p zid" data-id="m42"></span><span class="p" data-id="m43"></span><span class="p cp" data-id="m44"></span></div>
+
+</div>
+<div class="desno">
+
+**red** (početak levo):
+
+<div class="niz" data-id="redpolja"><span class="c s" data-id="q40">(4,0)</span><span class="c s" data-id="q31">(3,1)</span><span class="c s" data-id="q22">(2,2)</span></div>
+
+Obrađeno (2,1): dodaje se (2,2), udaljenost 4.
+
+</div>
+</div>
+
+<p class="sitno">Brojevi su udaljenosti. Crveno: upravo obrađeno; žuto: u redu; plavo: obrađeno.</p>
+
+---
+
+<!-- [68] BFS korak po korak -->
+<!-- .slide: data-auto-animate -->
+## Pretraga u širinu korak po korak
+
+<div class="mrezauz">
+<div>
+
+<div class="mreza" style="grid-template-columns: repeat(5, 62px)"><span class="p o sp" data-id="m00">0</span><span class="p o2" data-id="m01">1</span><span class="p zid" data-id="m02"></span><span class="p" data-id="m03"></span><span class="p" data-id="m04"></span><span class="p o2" data-id="m10">1</span><span class="p o" data-id="m11">2</span><span class="p zid" data-id="m12"></span><span class="p" data-id="m13"></span><span class="p zid" data-id="m14"></span><span class="p o" data-id="m20">2</span><span class="p o2" data-id="m21">3</span><span class="p u" data-id="m22">4</span><span class="p zid" data-id="m23"></span><span class="p" data-id="m24"></span><span class="p o2" data-id="m30">3</span><span class="p u" data-id="m31">4</span><span class="p" data-id="m32"></span><span class="p" data-id="m33"></span><span class="p" data-id="m34"></span><span class="p t" data-id="m40">4</span><span class="p zid" data-id="m41"></span><span class="p zid" data-id="m42"></span><span class="p" data-id="m43"></span><span class="p cp" data-id="m44"></span></div>
+
+</div>
+<div class="desno">
+
+**red** (početak levo):
+
+<div class="niz" data-id="redpolja"><span class="c s" data-id="q31">(3,1)</span><span class="c s" data-id="q22">(2,2)</span></div>
+
+Obrađeno (4,0): ništa novo — svi prolazni susedi su već označeni.
+
+</div>
+</div>
+
+<p class="sitno">Brojevi su udaljenosti. Crveno: upravo obrađeno; žuto: u redu; plavo: obrađeno.</p>
+
+---
+
+<!-- [69] BFS korak po korak -->
+<!-- .slide: data-auto-animate -->
+## Pretraga u širinu korak po korak
+
+<div class="mrezauz">
+<div>
+
+<div class="mreza" style="grid-template-columns: repeat(5, 62px)"><span class="p o sp" data-id="m00">0</span><span class="p o2" data-id="m01">1</span><span class="p zid" data-id="m02"></span><span class="p" data-id="m03"></span><span class="p" data-id="m04"></span><span class="p o2" data-id="m10">1</span><span class="p o" data-id="m11">2</span><span class="p zid" data-id="m12"></span><span class="p" data-id="m13"></span><span class="p zid" data-id="m14"></span><span class="p o" data-id="m20">2</span><span class="p o2" data-id="m21">3</span><span class="p u" data-id="m22">4</span><span class="p zid" data-id="m23"></span><span class="p" data-id="m24"></span><span class="p o2" data-id="m30">3</span><span class="p t" data-id="m31">4</span><span class="p u" data-id="m32">5</span><span class="p" data-id="m33"></span><span class="p" data-id="m34"></span><span class="p o" data-id="m40">4</span><span class="p zid" data-id="m41"></span><span class="p zid" data-id="m42"></span><span class="p" data-id="m43"></span><span class="p cp" data-id="m44"></span></div>
+
+</div>
+<div class="desno">
+
+**red** (početak levo):
+
+<div class="niz" data-id="redpolja"><span class="c s" data-id="q22">(2,2)</span><span class="c s" data-id="q32">(3,2)</span></div>
+
+Obrađeno (3,1): dodaje se (3,2), udaljenost 5.
+
+</div>
+</div>
+
+<p class="sitno">Brojevi su udaljenosti. Crveno: upravo obrađeno; žuto: u redu; plavo: obrađeno.</p>
+
+---
+
+<!-- [70] BFS korak po korak -->
+<!-- .slide: data-auto-animate -->
+## Pretraga u širinu korak po korak
+
+<div class="mrezauz">
+<div>
+
+<div class="mreza" style="grid-template-columns: repeat(5, 62px)"><span class="p o sp" data-id="m00">0</span><span class="p o2" data-id="m01">1</span><span class="p zid" data-id="m02"></span><span class="p" data-id="m03"></span><span class="p" data-id="m04"></span><span class="p o2" data-id="m10">1</span><span class="p o" data-id="m11">2</span><span class="p zid" data-id="m12"></span><span class="p" data-id="m13"></span><span class="p zid" data-id="m14"></span><span class="p o" data-id="m20">2</span><span class="p o2" data-id="m21">3</span><span class="p t" data-id="m22">4</span><span class="p zid" data-id="m23"></span><span class="p" data-id="m24"></span><span class="p o2" data-id="m30">3</span><span class="p o" data-id="m31">4</span><span class="p u" data-id="m32">5</span><span class="p" data-id="m33"></span><span class="p" data-id="m34"></span><span class="p o" data-id="m40">4</span><span class="p zid" data-id="m41"></span><span class="p zid" data-id="m42"></span><span class="p" data-id="m43"></span><span class="p cp" data-id="m44"></span></div>
+
+</div>
+<div class="desno">
+
+**red** (početak levo):
+
+<div class="niz" data-id="redpolja"><span class="c s" data-id="q32">(3,2)</span></div>
+
+Obrađeno (2,2): ništa novo — svi prolazni susedi su već označeni.
+
+</div>
+</div>
+
+<p class="sitno">Brojevi su udaljenosti. Crveno: upravo obrađeno; žuto: u redu; plavo: obrađeno.</p>
+
+---
+
+<!-- [71] BFS korak po korak -->
+<!-- .slide: data-auto-animate -->
+## Pretraga u širinu korak po korak
+
+<div class="mrezauz">
+<div>
+
+<div class="mreza" style="grid-template-columns: repeat(5, 62px)"><span class="p o sp" data-id="m00">0</span><span class="p o2" data-id="m01">1</span><span class="p zid" data-id="m02"></span><span class="p" data-id="m03"></span><span class="p" data-id="m04"></span><span class="p o2" data-id="m10">1</span><span class="p o" data-id="m11">2</span><span class="p zid" data-id="m12"></span><span class="p" data-id="m13"></span><span class="p zid" data-id="m14"></span><span class="p o" data-id="m20">2</span><span class="p o2" data-id="m21">3</span><span class="p o" data-id="m22">4</span><span class="p zid" data-id="m23"></span><span class="p" data-id="m24"></span><span class="p o2" data-id="m30">3</span><span class="p o" data-id="m31">4</span><span class="p t" data-id="m32">5</span><span class="p u" data-id="m33">6</span><span class="p" data-id="m34"></span><span class="p o" data-id="m40">4</span><span class="p zid" data-id="m41"></span><span class="p zid" data-id="m42"></span><span class="p" data-id="m43"></span><span class="p cp" data-id="m44"></span></div>
+
+</div>
+<div class="desno">
+
+**red** (početak levo):
+
+<div class="niz" data-id="redpolja"><span class="c s" data-id="q33">(3,3)</span></div>
+
+Obrađeno (3,2): dodaje se (3,3), udaljenost 6.
+
+</div>
+</div>
+
+<p class="sitno">Brojevi su udaljenosti. Crveno: upravo obrađeno; žuto: u redu; plavo: obrađeno.</p>
+
+---
+
+
+<!-- [72] BFS korak po korak -->
+<!-- .slide: data-auto-animate -->
+## Pretraga u širinu korak po korak
+
+<div class="mrezauz">
+<div>
+
+<div class="mreza" style="grid-template-columns: repeat(5, 62px)"><span class="p o sp" data-id="m00">0</span><span class="p o2" data-id="m01">1</span><span class="p zid" data-id="m02"></span><span class="p" data-id="m03"></span><span class="p" data-id="m04"></span><span class="p o2" data-id="m10">1</span><span class="p o" data-id="m11">2</span><span class="p zid" data-id="m12"></span><span class="p" data-id="m13"></span><span class="p zid" data-id="m14"></span><span class="p o" data-id="m20">2</span><span class="p o2" data-id="m21">3</span><span class="p o" data-id="m22">4</span><span class="p zid" data-id="m23"></span><span class="p" data-id="m24"></span><span class="p o2" data-id="m30">3</span><span class="p o" data-id="m31">4</span><span class="p o2" data-id="m32">5</span><span class="p t" data-id="m33">6</span><span class="p u" data-id="m34">7</span><span class="p o" data-id="m40">4</span><span class="p zid" data-id="m41"></span><span class="p zid" data-id="m42"></span><span class="p u" data-id="m43">7</span><span class="p cp" data-id="m44"></span></div>
+
+</div>
+<div class="desno">
+
+**red** (početak levo):
+
+<div class="niz" data-id="redpolja"><span class="c s" data-id="q43">(4,3)</span><span class="c s" data-id="q34">(3,4)</span></div>
+
+Obrađeno (3,3): dodaje se (4,3) i (3,4), udaljenost 7.
+
+</div>
+</div>
+
+<p class="sitno">Brojevi su udaljenosti. Crveno: upravo obrađeno; žuto: u redu; plavo: obrađeno.</p>
+
+---
+
+<!-- [73] BFS korak po korak -->
+<!-- .slide: data-auto-animate -->
+## Pretraga u širinu korak po korak
+
+<div class="mrezauz">
+<div>
+
+<div class="mreza" style="grid-template-columns: repeat(5, 62px)"><span class="p o sp" data-id="m00">0</span><span class="p o2" data-id="m01">1</span><span class="p zid" data-id="m02"></span><span class="p" data-id="m03"></span><span class="p" data-id="m04"></span><span class="p o2" data-id="m10">1</span><span class="p o" data-id="m11">2</span><span class="p zid" data-id="m12"></span><span class="p" data-id="m13"></span><span class="p zid" data-id="m14"></span><span class="p o" data-id="m20">2</span><span class="p o2" data-id="m21">3</span><span class="p o" data-id="m22">4</span><span class="p zid" data-id="m23"></span><span class="p" data-id="m24"></span><span class="p o2" data-id="m30">3</span><span class="p o" data-id="m31">4</span><span class="p o2" data-id="m32">5</span><span class="p o" data-id="m33">6</span><span class="p u" data-id="m34">7</span><span class="p o" data-id="m40">4</span><span class="p zid" data-id="m41"></span><span class="p zid" data-id="m42"></span><span class="p t" data-id="m43">7</span><span class="p u cp" data-id="m44">8</span></div>
+
+</div>
+<div class="desno">
+
+**red** (početak levo):
+
+<div class="niz" data-id="redpolja"><span class="c s" data-id="q34">(3,4)</span><span class="c s" data-id="q44">(4,4)</span></div>
+
+Obrađeno (4,3): dodaje se (4,4), udaljenost 8.
+
+</div>
+</div>
+
+<p class="sitno">Brojevi su udaljenosti. Crveno: upravo obrađeno; žuto: u redu; plavo: obrađeno.</p>
+
+---
+
+<!-- [74] BFS korak po korak -->
+<!-- .slide: data-auto-animate -->
+## Pretraga u širinu korak po korak
+
+<div class="mrezauz">
+<div>
+
+<div class="mreza" style="grid-template-columns: repeat(5, 62px)"><span class="p o sp" data-id="m00">0</span><span class="p o2" data-id="m01">1</span><span class="p zid" data-id="m02"></span><span class="p" data-id="m03"></span><span class="p" data-id="m04"></span><span class="p o2" data-id="m10">1</span><span class="p o" data-id="m11">2</span><span class="p zid" data-id="m12"></span><span class="p" data-id="m13"></span><span class="p zid" data-id="m14"></span><span class="p o" data-id="m20">2</span><span class="p o2" data-id="m21">3</span><span class="p o" data-id="m22">4</span><span class="p zid" data-id="m23"></span><span class="p u" data-id="m24">8</span><span class="p o2" data-id="m30">3</span><span class="p o" data-id="m31">4</span><span class="p o2" data-id="m32">5</span><span class="p o" data-id="m33">6</span><span class="p t" data-id="m34">7</span><span class="p o" data-id="m40">4</span><span class="p zid" data-id="m41"></span><span class="p zid" data-id="m42"></span><span class="p o2" data-id="m43">7</span><span class="p u cp" data-id="m44">8</span></div>
+
+</div>
+<div class="desno">
+
+**red** (početak levo):
+
+<div class="niz" data-id="redpolja"><span class="c s" data-id="q44">(4,4)</span><span class="c s" data-id="q24">(2,4)</span></div>
+
+Obrađeno (3,4): dodaje se (2,4), udaljenost 8.
+
+</div>
+</div>
+
+<p class="sitno">Brojevi su udaljenosti. Crveno: upravo obrađeno; žuto: u redu; plavo: obrađeno.</p>
+
+---
+
+<!-- [75] BFS korak po korak -->
+<!-- .slide: data-auto-animate -->
+## Pretraga u širinu korak po korak
+
+<div class="mrezauz">
+<div>
+
+<div class="mreza" style="grid-template-columns: repeat(5, 62px)"><span class="p o sp" data-id="m00">0</span><span class="p o2" data-id="m01">1</span><span class="p zid" data-id="m02"></span><span class="p" data-id="m03"></span><span class="p" data-id="m04"></span><span class="p o2" data-id="m10">1</span><span class="p o" data-id="m11">2</span><span class="p zid" data-id="m12"></span><span class="p" data-id="m13"></span><span class="p zid" data-id="m14"></span><span class="p o" data-id="m20">2</span><span class="p o2" data-id="m21">3</span><span class="p o" data-id="m22">4</span><span class="p zid" data-id="m23"></span><span class="p u" data-id="m24">8</span><span class="p o2" data-id="m30">3</span><span class="p o" data-id="m31">4</span><span class="p o2" data-id="m32">5</span><span class="p o" data-id="m33">6</span><span class="p o2" data-id="m34">7</span><span class="p o" data-id="m40">4</span><span class="p zid" data-id="m41"></span><span class="p zid" data-id="m42"></span><span class="p o2" data-id="m43">7</span><span class="p t cp" data-id="m44">8</span></div>
+
+</div>
+<div class="desno">
+
+**red** (početak levo):
+
+<div class="niz" data-id="redpolja"><span class="c s" data-id="q24">(2,4)</span></div>
+
+Uzeto (4,4): to je **cilj**, na udaljenosti **8** — `postoji_put` vraća `true`.
+
+Najkraći put ima **9 polja**; DFS je našao 11. Polja gore desno BFS nikad nije otkrio.
+
+</div>
+</div>
+
+<p class="sitno">Brojevi su udaljenosti. Crveno: upravo obrađeno; žuto: u redu; plavo: obrađeno.</p>
+
+---
+
+<!-- [65] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+Tokom pretrage u širinu na početku reda je polje sa udaljenošću 5.
+
+Koje udaljenosti mogu imati **ostala** polja u redu?
+
+<ul class="opcije">
+<li><b>A</b>bilo koje</li>
+<li><b>B</b>samo 5</li>
+<li><b>C</b>5 ili 6</li>
+<li><b>D</b>4, 5 ili 6</li>
+</ul>
+
+---
+
+<!-- [66] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">C</span> — 5 ili 6.
+
+<div class="okvir">
+
+**Invarijanta**: polja u redu poređana su po neopadajućoj udaljenosti, a prvo i poslednje se razlikuju najviše za 1.
+
+Obrađuje se polje na udaljenosti $d$; njegovi novi susedi imaju $d+1$ i idu **iza** svih ranije otkrivenih.
+
+</div>
+
+Zato se sva polja na udaljenosti $d$ obrade pre polja na $d+1$, i kad polje otkrijemo **prvi put** — stigli smo najkraćim putem.
+
+---
+
+<!-- [67] Pišemo zajedno: postoji_put -->
+<span class="oznaka p">Pišemo zajedno</span>
+
+## Petlja u `postoji_put` (fajl `demo_06.cpp`)
+
+```cpp
+std::vector<std::vector<bool>> poseceno(m, std::vector<bool>(n, false));
+Red<Polje> red(m * n);
+
+Polje pocetak{0, 0};
+Polje cilj{m - 1, n - 1};
+
+poseceno[pocetak.vrsta][pocetak.kolona] = true;
+red.dodaj(pocetak);
+
+// TODO uzivo: petlja
+```
+
+Tri koraka sa slike. Šta je drugačije nego u DFS-u iz glave 5?
+
+<p class="sitno">Kapacitet $m \cdot n$ je dovoljan: svako polje ulazi u red najviše jednom.</p>
+
+---
+
+<!-- [68] postoji_put: gotov kod -->
+<!-- .slide: class="mali" -->
+## `postoji_put`: petlja
+
+```cpp [1-3|5-6|8-14|10-12]
+while (!red.prazan()) {
+    Polje polje = red.prednji();
+    red.izbaci();
+
+    if (polje == cilj)
+        return true;
+
+    for (int i = 0; i < 4; ++i) {
+        Polje sused{polje.vrsta + smer[i][0], polje.kolona + smer[i][1]};
+        if (moze_se_preci_na(prepreke, poseceno, sused)) {
+            poseceno[sused.vrsta][sused.kolona] = true;
+            red.dodaj(sused);
+        }
+    }
+}
+return false;
+```
+
+<p class="sitno"><code>Polje</code>, <code>smer</code> i <code>moze_se_preci_na</code> su iz glave 5. Svako polje u red ulazi najviše jednom, a obrađuju se četiri suseda: $O(mn)$ vreme i memorija.</p>
+
+---
+
+<!-- [69] DFS i BFS -->
+## Pretraga u dubinu i u širinu
+
+| | DFS (glava 5) | BFS |
+| --- | --- | --- |
+| struktura | stek | red |
+| u strukturi je | tekući put | otkrivena, neobrađena polja |
+| iz polja se dodaje | prvi slobodan sused | svi slobodni susedi |
+| nalazi | neki put | **najkraći** put |
+| složenost | $O(mn)$ | $O(mn)$ |
+
+Ista složenost, različite garancije. „Najkraći" važi kad svi koraci imaju istu cenu.
+
+<p class="sitno">DFS je prirodan izbor kad je dovoljan bilo koji put ili treba nabrojati sve puteve (bektreking).</p>
+
+---
+
+<!-- [70] Pitanje — pokrećemo -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje — pokrećemo</span>
+
+
+`primer_06_2.cpp` računa udaljenosti svih polja BFS-om i ispisuje ih kao mapu.
+
+U glavi 5 je promena redosleda smerova promenila DFS put sa 11 na 9 polja. Menjamo red
+
+```cpp
+const int smer[4][2] = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
+```
+
+u `{{0, 1}, {1, 0}, {0, -1}, {-1, 0}}`. Šta se dešava sa putem do cilja?
+
+<ul class="opcije">
+<li><b>A</b>skrati se</li>
+<li><b>B</b>produži se</li>
+<li><b>C</b>ima isti broj polja</li>
+<li><b>D</b>BFS ga više ne nalazi</li>
+</ul>
+
+---
+
+<!-- [71] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">C</span> — oba pokretanja ispisuju isto:
+
+<div class="izlaz">
+
+```text
+  0  1  #  .  .
+  1  2  #  .  #
+  2  3  4  #  8
+  3  4  5  6  7
+  4  #  #  7  8
+put do cilja ima 9 polja
+```
+
+</div>
+
+Udaljenosti ne zavise od redosleda smerova. Može se promeniti samo **koji** od najkraćih puteva se pronađe.
+
+<p class="sitno">Sam put (ne samo dužina): za svako polje pamti se iz kog je otkriveno — <b>prethodnik</b>. Radi se na vežbama.</p>
+
+---
+
+<!-- [72] Blok 2 — ukratko -->
+## Blok 2 — ukratko
+
+- **Red nad listom**: `prvi` i `poslednji`; dodaje se na kraj, uklanja sa početka. Jedini čvor: oba pokazivača na `nullptr`.
+- **Red pomoću dva steka**: prebacivanje obrće redosled, i radi se samo kad je izlazni prazan. Jedno `izbaci` može biti $O(n)$, a **amortizovano** $O(1)$.
+- **BFS**: red obrađuje polja po udaljenosti; prvi put do polja je najkraći; oznaka pri dodavanju; $O(mn)$.
+
+| | kružni bafer | lista | dva steka |
+| --- | --- | --- | --- |
+| operacije | $O(1)$ | $O(1)$ | amortizovano $O(1)$ |
+| kapacitet | fiksan | raste | raste |
+
+<p class="sitno">U knjizi: „Implementacija pomoću povezane liste", „Red pomoću dva steka" i „Primene reda".</p>
+
+---
+
+<!-- [73] Plan -->
+## Plan
+
+<ol class="mapa">
+<li class="gotovo">1. Red i kružni bafer</li>
+<li class="gotovo">2. Red nad listom i nad dva steka, pretraga u širinu</li>
+<li class="sad">3. Dek</li>
+</ol>
+
+---
+
+<!-- [74] Dek -->
+## Dek (eng. *deque*, od *double-ended queue*)
+
+Stek: jedan kraj. Red: dodaje na jednom, uklanja na drugom. **Dek: oba, na oba kraja.**
+
+| naša klasa | `std::deque` |
+| --- | --- |
+| `dodaj_na_pocetak(x)`, `dodaj_na_kraj(x)` | `push_front(x)`, `push_back(x)` |
+| `izbaci_sa_pocetka()`, `izbaci_sa_kraja()` | `pop_front()`, `pop_back()` |
+| `prednji()`, `zadnji()` | `front()`, `back()` |
+| `[i]` | `[i]` |
+
+Uklanjanje ne vraća element. Cilj: **sve $O(1)$**, i pristup po indeksu.
+
+---
+
+<!-- [75] Kako napraviti dek -->
+## Kako napraviti dek?
+
+**Dvostruka lista** (glava 4): oba kraja $O(1)$ — ali `[i]` je $O(n)$.
+
+**Kružni bafer**: dodavanje na početak pomera `pocetak` za jedno mesto **ulevo**.
+
+<div class="niz gore" data-id="dkb"><span class="c" data-i="0" data-id="dkb0">C</span><span class="c" data-i="1" data-id="dkb1">D</span><span class="c r" data-i="2" data-id="dkb2"></span><span class="c r" data-i="3" data-id="dkb3"></span><span class="c r" data-i="4" data-id="dkb4"></span><span class="c n" data-i="5" data-g="pocetak" data-id="dkb5">A</span></div>
+<p class="opis"><code>dodaj_na_pocetak(A)</code> kad je <code>pocetak</code> bio 0: sa pozicije 0 prelazi se na poslednju</p>
+
+`[i]` je $O(1)$ — ista formula kao kod reda. Ali kapacitet je opet fiksan.
+
+---
+
+<!-- [76] Zamka -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Zamka</span>
+
+
+Za `dodaj_na_pocetak` neko piše:
+
+```cpp
+pocetak = (pocetak - 1) % kapacitet;     // std::size_t
+```
+
+Koliko je novo `pocetak` ako je bilo `pocetak = 0`, a `kapacitet = 6`?
+
+<ul class="opcije">
+<li><b>A</b>5</li>
+<li><b>B</b>−1</li>
+<li><b>C</b>3</li>
+<li><b>D</b>18446744073709551615</li>
+</ul>
+
+---
+
+<!-- [77] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">C</span> — **3**.
+
+`std::size_t` nema negativne vrednosti: `0 - 1` je $2^{64} - 1$, a $(2^{64} - 1) \bmod 6 = 3$.
+
+Za `kapacitet = 8` slučajno daje tačno `7` — pa test sa kapacitetom 8 ne otkriva grešku.
+
+Ispravno:
+
+```cpp
+pocetak = (pocetak + kapacitet - 1) % kapacitet;
+```
+
+---
+
+<!-- [78] Rast bez premeštanja -->
+## Može li dek da raste bez premeštanja?
+
+Pun kružni bafer: veći niz, prepisati **sve** elemente — kao realokacija dinamičkog niza.
+
+Ideja standardne biblioteke:
+
+- elementi su u nizovima fiksne dužine $S$ — **segmentima** (eng. *blocks*);
+- svaki segment se alocira posebno;
+- adrese segmenata čuva pomoćni **niz pokazivača**.
+
+Kad dek raste, dodaje se novi segment. Postojeći elementi ostaju **gde su bili**.
+
+---
+
+<!-- [79] Segmenti -->
+## Dek sa 12 elemenata, $S = 4$
+
+<div class="lst" data-id="D" style="width:1150px;height:390px"><div class="lb mono b" style="left:170px;top:52px;">segmenti_</div><div class="ps nul" data-id="p0" style="left:330px;top:40px;width:66px"></div><div class="ix" data-id="pi0" style="left:331px;top:14px">0</div><div class="ps nul" data-id="p1" style="left:394px;top:40px;width:66px"></div><div class="ix" data-id="pi1" style="left:395px;top:14px">1</div><div class="ps" data-id="p2" style="left:458px;top:40px;width:66px"></div><div class="ix" data-id="pi2" style="left:459px;top:14px">2</div><div class="ps" data-id="p3" style="left:522px;top:40px;width:66px"></div><div class="ix" data-id="pi3" style="left:523px;top:14px">3</div><div class="ps" data-id="p4" style="left:586px;top:40px;width:66px"></div><div class="ix" data-id="pi4" style="left:587px;top:14px">4</div><div class="ps" data-id="p5" style="left:650px;top:40px;width:66px"></div><div class="ix" data-id="pi5" style="left:651px;top:14px">5</div><div class="ps nul" data-id="p6" style="left:714px;top:40px;width:66px"></div><div class="ix" data-id="pi6" style="left:715px;top:14px">6</div><div class="ps nul" data-id="p7" style="left:778px;top:40px;width:66px"></div><div class="ix" data-id="pi7" style="left:779px;top:14px">7</div><div class="sg r" data-id="s20" style="left:0px;top:150px"></div><div class="ix" style="left:0px;top:198px">0</div><div class="sg r" data-id="s21" style="left:62px;top:150px"></div><div class="ix" style="left:62px;top:198px">1</div><div class="sg" data-id="s22" style="left:124px;top:150px">0</div><div class="ix" style="left:124px;top:198px">2</div><div class="sg" data-id="s23" style="left:186px;top:150px">1</div><div class="ix" style="left:186px;top:198px">3</div><div class="lb mono b" style="left:130px;top:220px;">pocetak</div><div class="lb mono r" style="left:224px;top:242px;">kraj</div><div class="sg" data-id="s30" style="left:290px;top:200px">2</div><div class="ix" style="left:290px;top:248px">0</div><div class="sg" data-id="s31" style="left:352px;top:200px">3</div><div class="ix" style="left:352px;top:248px">1</div><div class="sg" data-id="s32" style="left:414px;top:200px">4</div><div class="ix" style="left:414px;top:248px">2</div><div class="sg" data-id="s33" style="left:476px;top:200px">5</div><div class="ix" style="left:476px;top:248px">3</div><div class="lb mono b" style="left:296px;top:270px;">pocetak</div><div class="lb mono r" style="left:514px;top:292px;">kraj</div><div class="sg" data-id="s40" style="left:580px;top:160px">6</div><div class="ix" style="left:580px;top:208px">0</div><div class="sg" data-id="s41" style="left:642px;top:160px">7</div><div class="ix" style="left:642px;top:208px">1</div><div class="sg" data-id="s42" style="left:704px;top:160px">8</div><div class="ix" style="left:704px;top:208px">2</div><div class="sg" data-id="s43" style="left:766px;top:160px">9</div><div class="ix" style="left:766px;top:208px">3</div><div class="lb mono b" style="left:586px;top:230px;">pocetak</div><div class="lb mono r" style="left:804px;top:252px;">kraj</div><div class="sg" data-id="s50" style="left:870px;top:210px">10</div><div class="ix" style="left:870px;top:258px">0</div><div class="sg" data-id="s51" style="left:932px;top:210px">11</div><div class="ix" style="left:932px;top:258px">1</div><div class="sg r" data-id="s52" style="left:994px;top:210px"></div><div class="ix" style="left:994px;top:258px">2</div><div class="sg r" data-id="s53" style="left:1056px;top:210px"></div><div class="ix" style="left:1056px;top:258px">3</div><div class="lb mono b" style="left:876px;top:280px;">pocetak</div><div class="lb mono r" style="left:970px;top:302px;">kraj</div><div class="lb mono" style="left:170px;top:362px;">prvi_seg_ = 2, poslednji_seg_ = 5</div><svg class="ar" width="1150" height="390" viewBox="0 0 1150 390"><line x1="124" y1="144" x2="124" y2="218" stroke="#1d5fa8" stroke-width="4"/><line x1="248" y1="144" x2="248" y2="240" stroke="#c0392b" stroke-width="4"/><path d="M491,64 L93,149" class="a "/><circle cx="491" cy="64" r="5" class="a "/><line x1="290" y1="194" x2="290" y2="268" stroke="#1d5fa8" stroke-width="4"/><line x1="538" y1="194" x2="538" y2="290" stroke="#c0392b" stroke-width="4"/><path d="M555,64 L383,199" class="a "/><circle cx="555" cy="64" r="5" class="a "/><line x1="580" y1="154" x2="580" y2="228" stroke="#1d5fa8" stroke-width="4"/><line x1="828" y1="154" x2="828" y2="250" stroke="#c0392b" stroke-width="4"/><path d="M619,64 L673,159" class="a "/><circle cx="619" cy="64" r="5" class="a "/><line x1="870" y1="204" x2="870" y2="278" stroke="#1d5fa8" stroke-width="4"/><line x1="994" y1="204" x2="994" y2="300" stroke="#c0392b" stroke-width="4"/><path d="M683,64 L963,209" class="a "/><circle cx="683" cy="64" r="5" class="a "/></svg></div>
+
+<p class="sitno">U segmentima su indeksi elemenata deka. Segment je popunjen u poluotvorenom intervalu <code>[pocetak, kraj)</code>: mesto <code>pocetak</code> pripada deku, mesto <code>kraj</code> ne. Segmenti nisu jedan do drugog u memoriji; susedni se nalaze preko niza pokazivača.</p>
+
+---
+
+<!-- [80] Klasa Dek -->
+<!-- .slide: class="mali" -->
+## Klasa `Dek<T, S>`: podaci
+
+```cpp [1-2|5-10|11|12|13-14|15]
+template <typename T, std::size_t S = 32>
+class Dek {
+    // ...
+private:
+    struct Segment {
+        T elementi[S];        // segmenti imaju fiksnu veličinu
+        std::size_t pocetak;  // prvo zauzeto mesto
+        std::size_t kraj;     // mesto iza poslednjeg zauzetog
+        Segment(std::size_t p) : pocetak(p), kraj(p) {}
+    };
+    Segment** segmenti_;
+    std::size_t kapacitet_;
+    std::size_t prvi_seg_;
+    std::size_t poslednji_seg_;
+    std::size_t velicina_;
+};
+```
+
+<p class="sitno">Dva nivoa: <code>prvi_seg_</code> je indeks u nizu pokazivača, <code>pocetak</code> je mesto unutar segmenta. <code>segmenti_[j]</code> je pokazivač na segment $j$. Kopiranje je zabranjeno.</p>
+
+---
+
+<!-- [81] Invarijanta deka -->
+## Invarijanta deka
+
+<div class="okvir">
+
+- U svakom segmentu: $0 \le$ `pocetak` $\le$ `kraj` $\le S$.
+- Segmenti postoje tačno na mestima od `prvi_seg_` do `poslednji_seg_`; svaki ima bar jedan element; ostala mesta su `nullptr`.
+- Ako ima više segmenata: prvi je popunjen **do desnog kraja**, poslednji **od levog kraja**, a svi između su **puni**.
+- `velicina_` je ukupan broj elemenata. Prazan dek nema segmenata.
+
+</div>
+
+Najvažniji deo: **unutrašnji segmenti su puni** — između prvog i poslednjeg elementa nema rupa.
+
+---
+
+<!-- [82] Pristup po indeksu -->
+## Pristup po indeksu: gde je element $i$?
+
+<div class="lst" data-id="D" style="width:1150px;height:280px"><div class="lb mono b" style="left:170px;top:52px;">segmenti_</div><div class="ps nul" data-id="p0" style="left:330px;top:40px;width:66px"></div><div class="ix" data-id="pi0" style="left:331px;top:14px">0</div><div class="ps nul" data-id="p1" style="left:394px;top:40px;width:66px"></div><div class="ix" data-id="pi1" style="left:395px;top:14px">1</div><div class="ps" data-id="p2" style="left:458px;top:40px;width:66px"></div><div class="ix" data-id="pi2" style="left:459px;top:14px">2</div><div class="ps" data-id="p3" style="left:522px;top:40px;width:66px"></div><div class="ix" data-id="pi3" style="left:523px;top:14px">3</div><div class="ps" data-id="p4" style="left:586px;top:40px;width:66px"></div><div class="ix" data-id="pi4" style="left:587px;top:14px">4</div><div class="ps" data-id="p5" style="left:650px;top:40px;width:66px"></div><div class="ix" data-id="pi5" style="left:651px;top:14px">5</div><div class="ps nul" data-id="p6" style="left:714px;top:40px;width:66px"></div><div class="ix" data-id="pi6" style="left:715px;top:14px">6</div><div class="ps nul" data-id="p7" style="left:778px;top:40px;width:66px"></div><div class="ix" data-id="pi7" style="left:779px;top:14px">7</div><div class="sg r" data-id="s20" style="left:0px;top:140px"></div><div class="ix" style="left:0px;top:188px">0</div><div class="sg r" data-id="s21" style="left:62px;top:140px"></div><div class="ix" style="left:62px;top:188px">1</div><div class="sg" data-id="s22" style="left:124px;top:140px">0</div><div class="ix" style="left:124px;top:188px">2</div><div class="sg" data-id="s23" style="left:186px;top:140px">1</div><div class="ix" style="left:186px;top:188px">3</div><div class="lb mono b" style="left:130px;top:210px;">pocetak</div><div class="lb mono r" style="left:224px;top:232px;">kraj</div><div class="sg" data-id="s30" style="left:290px;top:140px">2</div><div class="ix" style="left:290px;top:188px">0</div><div class="sg" data-id="s31" style="left:352px;top:140px">3</div><div class="ix" style="left:352px;top:188px">1</div><div class="sg" data-id="s32" style="left:414px;top:140px">4</div><div class="ix" style="left:414px;top:188px">2</div><div class="sg" data-id="s33" style="left:476px;top:140px">5</div><div class="ix" style="left:476px;top:188px">3</div><div class="lb mono b" style="left:296px;top:210px;">pocetak</div><div class="lb mono r" style="left:514px;top:232px;">kraj</div><div class="sg" data-id="s40" style="left:580px;top:140px">6</div><div class="ix" style="left:580px;top:188px">0</div><div class="sg hi" data-id="s41" style="left:642px;top:140px">7</div><div class="ix" style="left:642px;top:188px">1</div><div class="sg" data-id="s42" style="left:704px;top:140px">8</div><div class="ix" style="left:704px;top:188px">2</div><div class="sg" data-id="s43" style="left:766px;top:140px">9</div><div class="ix" style="left:766px;top:188px">3</div><div class="lb mono b" style="left:586px;top:210px;">pocetak</div><div class="lb mono r" style="left:804px;top:232px;">kraj</div><div class="sg" data-id="s50" style="left:870px;top:140px">10</div><div class="ix" style="left:870px;top:188px">0</div><div class="sg" data-id="s51" style="left:932px;top:140px">11</div><div class="ix" style="left:932px;top:188px">1</div><div class="sg r" data-id="s52" style="left:994px;top:140px"></div><div class="ix" style="left:994px;top:188px">2</div><div class="sg r" data-id="s53" style="left:1056px;top:140px"></div><div class="ix" style="left:1056px;top:188px">3</div><div class="lb mono b" style="left:876px;top:210px;">pocetak</div><div class="lb mono r" style="left:970px;top:232px;">kraj</div><svg class="ar" width="1150" height="280" viewBox="0 0 1150 280"><line x1="124" y1="134" x2="124" y2="208" stroke="#1d5fa8" stroke-width="4"/><line x1="248" y1="134" x2="248" y2="230" stroke="#c0392b" stroke-width="4"/><path d="M491,64 L93,139" class="a "/><circle cx="491" cy="64" r="5" class="a "/><line x1="290" y1="134" x2="290" y2="208" stroke="#1d5fa8" stroke-width="4"/><line x1="538" y1="134" x2="538" y2="230" stroke="#c0392b" stroke-width="4"/><path d="M555,64 L383,139" class="a "/><circle cx="555" cy="64" r="5" class="a "/><line x1="580" y1="134" x2="580" y2="208" stroke="#1d5fa8" stroke-width="4"/><line x1="828" y1="134" x2="828" y2="230" stroke="#c0392b" stroke-width="4"/><path d="M619,64 L673,139" class="a "/><circle cx="619" cy="64" r="5" class="a "/><line x1="870" y1="134" x2="870" y2="208" stroke="#1d5fa8" stroke-width="4"/><line x1="994" y1="134" x2="994" y2="230" stroke="#c0392b" stroke-width="4"/><path d="M683,64 L963,139" class="a "/><circle cx="683" cy="64" r="5" class="a "/></svg></div>
+
+Neka je $p$ vrednost `pocetak` prvog segmenta. Element $i$ je u segmentu $j$, na mestu $k$:
+
+<div class="f">$$j = \texttt{prvi\_seg\_} + \left\lfloor \frac{p + i}{S} \right\rfloor, \qquad k = (p + i) \bmod S$$</div>
+
+Element 7: $p = 2$, $p + i = 9$, segment $2 + 2 = 4$, mesto $1$.
+
+---
+
+<!-- [83] operator[] -->
+## `operator[]`
+
+```cpp
+template <typename T, std::size_t S>
+T&amp; Dek<T, S>::operator[](std::size_t i)
+{
+    assert(i < velicina_);
+    std::size_t pomeraj = segmenti_[prvi_seg_]->pocetak + i;
+    Segment* segment = segmenti_[prvi_seg_ + pomeraj / S];
+    return segment->elementi[pomeraj % S];
+}
+```
+
+- Ne zavisi od broja elemenata: **$O(1)$**.
+- Formula radi **samo zato** što unutrašnji segmenti nemaju rupe.
+- `prednji()` je `(*this)[0]`, `zadnji()` je `(*this)[velicina_ - 1]`.
+
+---
+
+<!-- [84] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+`Dek<int, 4>`: `prvi_seg_ = 3`, a prvi segment ima samo jedan element, na mestu 3.
+
+Gde se nalazi element sa indeksom `i = 6`?
+
+<ul class="opcije">
+<li><b>A</b>segment 4, mesto 2</li>
+<li><b>B</b>segment 5, mesto 1</li>
+<li><b>C</b>segment 4, mesto 1</li>
+<li><b>D</b>segment 5, mesto 2</li>
+</ul>
+
+---
+
+<!-- [85] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">B</span> — segment 5, mesto 1.
+
+$p + i = 3 + 6 = 9$; segment $3 + \lfloor 9/4 \rfloor = 5$; mesto $9 \bmod 4 = 1$.
+
+Proverom: segment 3 ima element 0; segment 4 elemente 1–4; segment 5 počinje elementom 5, pa je 6 na mestu 1.
+
+<p class="sitno">A: zaboravljen <code>pocetak</code> prvog segmenta — računa se kao da je $p = 0$.</p>
+
+---
+
+<!-- [86] Konstruktor i destruktor -->
+## Konstruktor i destruktor
+
+```cpp
+template <typename T, std::size_t S>
+Dek<T, S>::Dek()
+    : segmenti_(new Segment*[8]()),
+      kapacitet_(8), prvi_seg_(4),
+      poslednji_seg_(4), velicina_(0) {}
+
+template <typename T, std::size_t S>
+Dek<T, S>::~Dek()
+{
+    for (std::size_t j = 0; j < kapacitet_; ++j)
+        delete segmenti_[j];
+    delete[] segmenti_;
+}
+```
+
+- `()` iza `new`: svi pokazivači su `nullptr`. Nijedan segment još ne postoji; indeksi u sredini — da dek raste na obe strane.
+- Destruktor: prvo segmenti, pa niz pokazivača (`delete nullptr` ne radi ništa).
+
+---
+
+<!-- [87] dodaj_na_kraj -->
+<!-- .slide: data-auto-animate -->
+## `dodaj_na_kraj`: poslednji segment ima mesta
+
+<div class="lst" data-id="D" style="width:1150px;height:300px"><div class="lb mono b" style="left:170px;top:52px;">segmenti_</div><div class="ps nul" data-id="p0" style="left:330px;top:40px;width:66px"></div><div class="ix" data-id="pi0" style="left:331px;top:14px">0</div><div class="ps nul" data-id="p1" style="left:394px;top:40px;width:66px"></div><div class="ix" data-id="pi1" style="left:395px;top:14px">1</div><div class="ps nul" data-id="p2" style="left:458px;top:40px;width:66px"></div><div class="ix" data-id="pi2" style="left:459px;top:14px">2</div><div class="ps" data-id="p3" style="left:522px;top:40px;width:66px"></div><div class="ix" data-id="pi3" style="left:523px;top:14px">3</div><div class="ps" data-id="p4" style="left:586px;top:40px;width:66px"></div><div class="ix" data-id="pi4" style="left:587px;top:14px">4</div><div class="ps nul" data-id="p5" style="left:650px;top:40px;width:66px"></div><div class="ix" data-id="pi5" style="left:651px;top:14px">5</div><div class="ps nul" data-id="p6" style="left:714px;top:40px;width:66px"></div><div class="ix" data-id="pi6" style="left:715px;top:14px">6</div><div class="ps nul" data-id="p7" style="left:778px;top:40px;width:66px"></div><div class="ix" data-id="pi7" style="left:779px;top:14px">7</div><div class="sg r" data-id="s30" style="left:220px;top:140px"></div><div class="ix" data-id="si30" style="left:220px;top:188px">0</div><div class="sg r" data-id="s31" style="left:282px;top:140px"></div><div class="ix" data-id="si31" style="left:282px;top:188px">1</div><div class="sg" data-id="s32" style="left:344px;top:140px">4</div><div class="ix" data-id="si32" style="left:344px;top:188px">2</div><div class="sg" data-id="s33" style="left:406px;top:140px">7</div><div class="ix" data-id="si33" style="left:406px;top:188px">3</div><div data-id="lp3" style="position:absolute;left:342px;top:134px;width:4px;height:74px;background:#1d5fa8"></div><div data-id="lk3" style="position:absolute;left:466px;top:134px;width:4px;height:96px;background:#c0392b"></div><div class="lb mono b" data-id="tp3" style="left:350px;top:210px">pocetak</div><div class="lb mono r" data-id="tk3" style="left:444px;top:232px">kraj</div><div class="sg" data-id="s40" style="left:510px;top:140px">2</div><div class="ix" data-id="si40" style="left:510px;top:188px">0</div><div class="sg" data-id="s41" style="left:572px;top:140px">5</div><div class="ix" data-id="si41" style="left:572px;top:188px">1</div><div class="sg" data-id="s42" style="left:634px;top:140px">9</div><div class="ix" data-id="si42" style="left:634px;top:188px">2</div><div class="sg r" data-id="s43" style="left:696px;top:140px"></div><div class="ix" data-id="si43" style="left:696px;top:188px">3</div><div data-id="lp4" style="position:absolute;left:508px;top:134px;width:4px;height:74px;background:#1d5fa8"></div><div data-id="lk4" style="position:absolute;left:694px;top:134px;width:4px;height:96px;background:#c0392b"></div><div class="lb mono b" data-id="tp4" style="left:516px;top:210px">pocetak</div><div class="lb mono r" data-id="tk4" style="left:702px;top:232px">kraj</div><div class="lb mono" style="left:170px;top:272px;">prvi_seg_ = 3, poslednji_seg_ = 4</div><svg class="ar" width="1150" height="300" viewBox="0 0 1150 300"><path d="M555,64 L313,139" class="a "/><circle cx="555" cy="64" r="5" class="a "/><path d="M619,64 L603,139" class="a "/><circle cx="619" cy="64" r="5" class="a "/></svg></div>
+
+Dek ⟨4, 7, 2, 5, 9⟩, $S = 4$. Dodajemo 8.
+
+---
+
+<!-- [88] dodaj_na_kraj -->
+<!-- .slide: data-auto-animate -->
+## `dodaj_na_kraj`: poslednji segment ima mesta
+
+<div class="lst" data-id="D" style="width:1150px;height:300px"><div class="lb mono b" style="left:170px;top:52px;">segmenti_</div><div class="ps nul" data-id="p0" style="left:330px;top:40px;width:66px"></div><div class="ix" data-id="pi0" style="left:331px;top:14px">0</div><div class="ps nul" data-id="p1" style="left:394px;top:40px;width:66px"></div><div class="ix" data-id="pi1" style="left:395px;top:14px">1</div><div class="ps nul" data-id="p2" style="left:458px;top:40px;width:66px"></div><div class="ix" data-id="pi2" style="left:459px;top:14px">2</div><div class="ps" data-id="p3" style="left:522px;top:40px;width:66px"></div><div class="ix" data-id="pi3" style="left:523px;top:14px">3</div><div class="ps" data-id="p4" style="left:586px;top:40px;width:66px"></div><div class="ix" data-id="pi4" style="left:587px;top:14px">4</div><div class="ps nul" data-id="p5" style="left:650px;top:40px;width:66px"></div><div class="ix" data-id="pi5" style="left:651px;top:14px">5</div><div class="ps nul" data-id="p6" style="left:714px;top:40px;width:66px"></div><div class="ix" data-id="pi6" style="left:715px;top:14px">6</div><div class="ps nul" data-id="p7" style="left:778px;top:40px;width:66px"></div><div class="ix" data-id="pi7" style="left:779px;top:14px">7</div><div class="sg r" data-id="s30" style="left:220px;top:140px"></div><div class="ix" data-id="si30" style="left:220px;top:188px">0</div><div class="sg r" data-id="s31" style="left:282px;top:140px"></div><div class="ix" data-id="si31" style="left:282px;top:188px">1</div><div class="sg" data-id="s32" style="left:344px;top:140px">4</div><div class="ix" data-id="si32" style="left:344px;top:188px">2</div><div class="sg" data-id="s33" style="left:406px;top:140px">7</div><div class="ix" data-id="si33" style="left:406px;top:188px">3</div><div data-id="lp3" style="position:absolute;left:342px;top:134px;width:4px;height:74px;background:#1d5fa8"></div><div data-id="lk3" style="position:absolute;left:466px;top:134px;width:4px;height:96px;background:#c0392b"></div><div class="lb mono b" data-id="tp3" style="left:350px;top:210px">pocetak</div><div class="lb mono r" data-id="tk3" style="left:444px;top:232px">kraj</div><div class="sg" data-id="s40" style="left:510px;top:140px">2</div><div class="ix" data-id="si40" style="left:510px;top:188px">0</div><div class="sg" data-id="s41" style="left:572px;top:140px">5</div><div class="ix" data-id="si41" style="left:572px;top:188px">1</div><div class="sg" data-id="s42" style="left:634px;top:140px">9</div><div class="ix" data-id="si42" style="left:634px;top:188px">2</div><div class="sg n" data-id="s43" style="left:696px;top:140px">8</div><div class="ix" data-id="si43" style="left:696px;top:188px">3</div><div data-id="lp4" style="position:absolute;left:508px;top:134px;width:4px;height:74px;background:#1d5fa8"></div><div data-id="lk4" style="position:absolute;left:756px;top:134px;width:4px;height:96px;background:#c0392b"></div><div class="lb mono b" data-id="tp4" style="left:516px;top:210px">pocetak</div><div class="lb mono r" data-id="tk4" style="left:734px;top:232px">kraj</div><div class="lb mono" style="left:170px;top:272px;">prvi_seg_ = 3, poslednji_seg_ = 4</div><svg class="ar" width="1150" height="300" viewBox="0 0 1150 300"><path d="M555,64 L313,139" class="a "/><circle cx="555" cy="64" r="5" class="a "/><path d="M619,64 L603,139" class="a "/><circle cx="619" cy="64" r="5" class="a "/></svg></div>
+
+Upis na mesto `kraj = 3`, pa `++kraj`. Sada je poslednji segment pun. Dodajemo 6.
+
+---
+
+<!-- [89] dodaj_na_kraj -->
+<!-- .slide: data-auto-animate -->
+## `dodaj_na_kraj`: poslednji segment je pun
+
+<div class="lst" data-id="D" style="width:1150px;height:300px"><div class="lb mono b" style="left:170px;top:52px;">segmenti_</div><div class="ps nul" data-id="p0" style="left:330px;top:40px;width:66px"></div><div class="ix" data-id="pi0" style="left:331px;top:14px">0</div><div class="ps nul" data-id="p1" style="left:394px;top:40px;width:66px"></div><div class="ix" data-id="pi1" style="left:395px;top:14px">1</div><div class="ps nul" data-id="p2" style="left:458px;top:40px;width:66px"></div><div class="ix" data-id="pi2" style="left:459px;top:14px">2</div><div class="ps" data-id="p3" style="left:522px;top:40px;width:66px"></div><div class="ix" data-id="pi3" style="left:523px;top:14px">3</div><div class="ps" data-id="p4" style="left:586px;top:40px;width:66px"></div><div class="ix" data-id="pi4" style="left:587px;top:14px">4</div><div class="ps nov" data-id="p5" style="left:650px;top:40px;width:66px"></div><div class="ix" data-id="pi5" style="left:651px;top:14px">5</div><div class="ps nul" data-id="p6" style="left:714px;top:40px;width:66px"></div><div class="ix" data-id="pi6" style="left:715px;top:14px">6</div><div class="ps nul" data-id="p7" style="left:778px;top:40px;width:66px"></div><div class="ix" data-id="pi7" style="left:779px;top:14px">7</div><div class="sg r" data-id="s30" style="left:220px;top:140px"></div><div class="ix" data-id="si30" style="left:220px;top:188px">0</div><div class="sg r" data-id="s31" style="left:282px;top:140px"></div><div class="ix" data-id="si31" style="left:282px;top:188px">1</div><div class="sg" data-id="s32" style="left:344px;top:140px">4</div><div class="ix" data-id="si32" style="left:344px;top:188px">2</div><div class="sg" data-id="s33" style="left:406px;top:140px">7</div><div class="ix" data-id="si33" style="left:406px;top:188px">3</div><div data-id="lp3" style="position:absolute;left:342px;top:134px;width:4px;height:74px;background:#1d5fa8"></div><div data-id="lk3" style="position:absolute;left:466px;top:134px;width:4px;height:96px;background:#c0392b"></div><div class="lb mono b" data-id="tp3" style="left:350px;top:210px">pocetak</div><div class="lb mono r" data-id="tk3" style="left:444px;top:232px">kraj</div><div class="sg" data-id="s40" style="left:510px;top:140px">2</div><div class="ix" data-id="si40" style="left:510px;top:188px">0</div><div class="sg" data-id="s41" style="left:572px;top:140px">5</div><div class="ix" data-id="si41" style="left:572px;top:188px">1</div><div class="sg" data-id="s42" style="left:634px;top:140px">9</div><div class="ix" data-id="si42" style="left:634px;top:188px">2</div><div class="sg" data-id="s43" style="left:696px;top:140px">8</div><div class="ix" data-id="si43" style="left:696px;top:188px">3</div><div data-id="lp4" style="position:absolute;left:508px;top:134px;width:4px;height:74px;background:#1d5fa8"></div><div data-id="lk4" style="position:absolute;left:756px;top:134px;width:4px;height:96px;background:#c0392b"></div><div class="lb mono b" data-id="tp4" style="left:516px;top:210px">pocetak</div><div class="lb mono r" data-id="tk4" style="left:734px;top:232px">kraj</div><div class="sg n" data-id="s50" style="left:800px;top:140px">6</div><div class="ix" data-id="si50" style="left:800px;top:188px">0</div><div class="sg r" data-id="s51" style="left:862px;top:140px"></div><div class="ix" data-id="si51" style="left:862px;top:188px">1</div><div class="sg r" data-id="s52" style="left:924px;top:140px"></div><div class="ix" data-id="si52" style="left:924px;top:188px">2</div><div class="sg r" data-id="s53" style="left:986px;top:140px"></div><div class="ix" data-id="si53" style="left:986px;top:188px">3</div><div data-id="lp5" style="position:absolute;left:798px;top:134px;width:4px;height:74px;background:#1d5fa8"></div><div data-id="lk5" style="position:absolute;left:860px;top:134px;width:4px;height:96px;background:#c0392b"></div><div class="lb mono b" data-id="tp5" style="left:806px;top:210px">pocetak</div><div class="lb mono r" data-id="tk5" style="left:868px;top:232px">kraj</div><div class="lb mono" style="left:170px;top:272px;">prvi_seg_ = 3, poslednji_seg_ = 5</div><svg class="ar" width="1150" height="300" viewBox="0 0 1150 300"><path d="M555,64 L313,139" class="a "/><circle cx="555" cy="64" r="5" class="a "/><path d="M619,64 L603,139" class="a "/><circle cx="619" cy="64" r="5" class="a "/><path d="M683,64 L893,139" class="a nv"/><circle cx="683" cy="64" r="5" class="a nv"/></svg></div>
+
+Novi segment sa intervalom $[0, 0)$, upisan u niz pokazivača desno; `poslednji_seg_` se povećava. Upis 6 na mesto 0, pa `++kraj`.
+
+---
+
+<!-- [90] dodaj_na_kraj -->
+<!-- .slide: data-auto-animate -->
+## `izbaci_sa_kraja`: segment ostaje prazan
+
+<div class="lst" data-id="D" style="width:1150px;height:300px"><div class="lb mono b" style="left:170px;top:52px;">segmenti_</div><div class="ps nul" data-id="p0" style="left:330px;top:40px;width:66px"></div><div class="ix" data-id="pi0" style="left:331px;top:14px">0</div><div class="ps nul" data-id="p1" style="left:394px;top:40px;width:66px"></div><div class="ix" data-id="pi1" style="left:395px;top:14px">1</div><div class="ps nul" data-id="p2" style="left:458px;top:40px;width:66px"></div><div class="ix" data-id="pi2" style="left:459px;top:14px">2</div><div class="ps" data-id="p3" style="left:522px;top:40px;width:66px"></div><div class="ix" data-id="pi3" style="left:523px;top:14px">3</div><div class="ps" data-id="p4" style="left:586px;top:40px;width:66px"></div><div class="ix" data-id="pi4" style="left:587px;top:14px">4</div><div class="ps nul" data-id="p5" style="left:650px;top:40px;width:66px"></div><div class="ix" data-id="pi5" style="left:651px;top:14px">5</div><div class="ps nul" data-id="p6" style="left:714px;top:40px;width:66px"></div><div class="ix" data-id="pi6" style="left:715px;top:14px">6</div><div class="ps nul" data-id="p7" style="left:778px;top:40px;width:66px"></div><div class="ix" data-id="pi7" style="left:779px;top:14px">7</div><div class="sg r" data-id="s30" style="left:220px;top:140px"></div><div class="ix" data-id="si30" style="left:220px;top:188px">0</div><div class="sg r" data-id="s31" style="left:282px;top:140px"></div><div class="ix" data-id="si31" style="left:282px;top:188px">1</div><div class="sg" data-id="s32" style="left:344px;top:140px">4</div><div class="ix" data-id="si32" style="left:344px;top:188px">2</div><div class="sg" data-id="s33" style="left:406px;top:140px">7</div><div class="ix" data-id="si33" style="left:406px;top:188px">3</div><div data-id="lp3" style="position:absolute;left:342px;top:134px;width:4px;height:74px;background:#1d5fa8"></div><div data-id="lk3" style="position:absolute;left:466px;top:134px;width:4px;height:96px;background:#c0392b"></div><div class="lb mono b" data-id="tp3" style="left:350px;top:210px">pocetak</div><div class="lb mono r" data-id="tk3" style="left:444px;top:232px">kraj</div><div class="sg" data-id="s40" style="left:510px;top:140px">2</div><div class="ix" data-id="si40" style="left:510px;top:188px">0</div><div class="sg" data-id="s41" style="left:572px;top:140px">5</div><div class="ix" data-id="si41" style="left:572px;top:188px">1</div><div class="sg" data-id="s42" style="left:634px;top:140px">9</div><div class="ix" data-id="si42" style="left:634px;top:188px">2</div><div class="sg" data-id="s43" style="left:696px;top:140px">8</div><div class="ix" data-id="si43" style="left:696px;top:188px">3</div><div data-id="lp4" style="position:absolute;left:508px;top:134px;width:4px;height:74px;background:#1d5fa8"></div><div data-id="lk4" style="position:absolute;left:756px;top:134px;width:4px;height:96px;background:#c0392b"></div><div class="lb mono b" data-id="tp4" style="left:516px;top:210px">pocetak</div><div class="lb mono r" data-id="tk4" style="left:734px;top:232px">kraj</div><div class="sg x" data-id="s50" style="left:800px;top:140px">6</div><div class="ix" data-id="si50" style="left:800px;top:188px">0</div><div class="sg x" data-id="s51" style="left:862px;top:140px"></div><div class="ix" data-id="si51" style="left:862px;top:188px">1</div><div class="sg x" data-id="s52" style="left:924px;top:140px"></div><div class="ix" data-id="si52" style="left:924px;top:188px">2</div><div class="sg x" data-id="s53" style="left:986px;top:140px"></div><div class="ix" data-id="si53" style="left:986px;top:188px">3</div><div class="lb mono" style="left:170px;top:272px;">prvi_seg_ = 3, poslednji_seg_ = 4</div><svg class="ar" width="1150" height="300" viewBox="0 0 1150 300"><path d="M555,64 L313,139" class="a "/><circle cx="555" cy="64" r="5" class="a "/><path d="M619,64 L603,139" class="a "/><circle cx="619" cy="64" r="5" class="a "/><path d="M683,64 L893,139" class="a st"/><circle cx="683" cy="64" r="5" class="a st"/></svg></div>
+
+Uklanjanje 6: segment bez elemenata se oslobađa, `poslednji_seg_` se smanjuje.
+
+---
+
+<!-- [91] dodaj_na_kraj: kod -->
+<!-- .slide: class="mali" -->
+## `dodaj_na_kraj`
+
+```cpp [4-5|6-11|13-16]
+template <typename T, std::size_t S>
+void Dek<T, S>::dodaj_na_kraj(const T&amp; x)
+{
+    if (prazan()) {
+        segmenti_[poslednji_seg_] = new Segment(S / 2);
+    } else if (segmenti_[poslednji_seg_]->kraj == S) {
+        // poslednji segment je pun, potreban je novi
+        if (poslednji_seg_ == kapacitet_ - 1)
+            preuredi_pokazivace();
+        ++poslednji_seg_;
+        segmenti_[poslednji_seg_] = new Segment(0);
+    }
+
+    Segment* poslednji = segmenti_[poslednji_seg_];
+    poslednji->elementi[poslednji->kraj] = x;
+    ++poslednji->kraj;
+    ++velicina_;
+}
+```
+
+<p class="sitno">Tri slučaja razlikuju se samo u pripremi segmenta; upis je uvek isti.</p>
+
+---
+
+<!-- [92] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+Prazan `Dek<int, 4>`; pozivamo `dodaj_na_kraj` **11 puta**.
+
+Koliko segmenata ima dek?
+
+<ul class="opcije">
+<li><b>A</b>3</li>
+<li><b>B</b>4</li>
+<li><b>C</b>5</li>
+<li><b>D</b>11</li>
+</ul>
+
+---
+
+<!-- [93] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">B</span> — 4 segmenta: popunjeno 2, 4, 4 i 1 mesto.
+
+<div class="lst" data-id="D" style="width:1150px;height:365px"><div class="lb mono b" style="left:10px;top:50px;">segmenti_</div><div class="ps nul" data-id="p0" style="left:170px;top:40px"></div><div class="ix" data-id="pi0" style="left:179px;top:14px">0</div><div class="ps nul" data-id="p1" style="left:250px;top:40px"></div><div class="ix" data-id="pi1" style="left:259px;top:14px">1</div><div class="ps nul" data-id="p2" style="left:330px;top:40px"></div><div class="ix" data-id="pi2" style="left:339px;top:14px">2</div><div class="ps nul" data-id="p3" style="left:410px;top:40px"></div><div class="ix" data-id="pi3" style="left:419px;top:14px">3</div><div class="ps" data-id="p4" style="left:490px;top:40px"></div><div class="ix" data-id="pi4" style="left:499px;top:14px">4</div><div class="ps" data-id="p5" style="left:570px;top:40px"></div><div class="ix" data-id="pi5" style="left:579px;top:14px">5</div><div class="ps" data-id="p6" style="left:650px;top:40px"></div><div class="ix" data-id="pi6" style="left:659px;top:14px">6</div><div class="ps" data-id="p7" style="left:730px;top:40px"></div><div class="ix" data-id="pi7" style="left:739px;top:14px">7</div><div class="sg r" data-id="s40" style="left:499px;top:140px"></div><div class="sg r" data-id="s41" style="left:499px;top:184px"></div><div class="sg" data-id="s42" style="left:499px;top:228px">0</div><div class="sg" data-id="s43" style="left:499px;top:272px">1</div><div class="sg" data-id="s50" style="left:579px;top:160px">2</div><div class="sg" data-id="s51" style="left:579px;top:204px">3</div><div class="sg" data-id="s52" style="left:579px;top:248px">4</div><div class="sg" data-id="s53" style="left:579px;top:292px">5</div><div class="sg" data-id="s60" style="left:659px;top:145px">6</div><div class="sg" data-id="s61" style="left:659px;top:189px">7</div><div class="sg" data-id="s62" style="left:659px;top:233px">8</div><div class="sg" data-id="s63" style="left:659px;top:277px">9</div><div class="sg" data-id="s70" style="left:739px;top:170px">10</div><div class="sg r" data-id="s71" style="left:739px;top:214px"></div><div class="sg r" data-id="s72" style="left:739px;top:258px"></div><div class="sg r" data-id="s73" style="left:739px;top:302px"></div><div class="lb mono" style="left:10px;top:335px;">prvi_seg_ = 4, poslednji_seg_ = 7</div><svg class="ar" width="1150" height="365" viewBox="0 0 1150 365"><path d="M531,64 L531,140" class="a "/><circle cx="531" cy="64" r="5" class="a "/><path d="M611,64 L611,160" class="a "/><circle cx="611" cy="64" r="5" class="a "/><path d="M691,64 L691,145" class="a "/><circle cx="691" cy="64" r="5" class="a "/><path d="M771,64 L771,170" class="a "/><circle cx="771" cy="64" r="5" class="a "/></svg></div>
+
+Prvi element ide na **sredinu** segmenta (mesto $S/2 = 2$), da bi ostalo mesta i za `dodaj_na_pocetak`.
+
+---
+
+<!-- [94] Preuređivanje -->
+## Niz pokazivača je popunjen do kraja
+
+Novi segment treba upisati desno od mesta 7 — a niz ima 8 mesta. `preuredi_pokazivace`:
+
+<div class="lst" data-id="P" style="width:1150px;height:330px"><div class="lb " style="left:0px;top:38px;">stari niz</div><div class="lb b" style="left:0px;top:258px;">novi niz</div><div class="ps st nul" style="left:180px;top:30px;width:48px"></div><div class="ps st nul" style="left:226px;top:30px;width:48px"></div><div class="ps st nul" style="left:272px;top:30px;width:48px"></div><div class="ps st" style="left:318px;top:30px;width:48px"></div><div class="ps st" style="left:364px;top:30px;width:48px"></div><div class="ps st" style="left:410px;top:30px;width:48px"></div><div class="ps st" style="left:456px;top:30px;width:48px"></div><div class="ps st" style="left:502px;top:30px;width:48px"></div><div class="ps nul" style="left:180px;top:250px;width:48px"></div><div class="ix" style="left:180px;top:298px">0</div><div class="ps nul" style="left:226px;top:250px;width:48px"></div><div class="ix" style="left:226px;top:298px">1</div><div class="ps nul" style="left:272px;top:250px;width:48px"></div><div class="ix" style="left:272px;top:298px">2</div><div class="ps nul" style="left:318px;top:250px;width:48px"></div><div class="ix" style="left:318px;top:298px">3</div><div class="ps nul" style="left:364px;top:250px;width:48px"></div><div class="ix" style="left:364px;top:298px">4</div><div class="ps" style="left:410px;top:250px;width:48px"></div><div class="ix" style="left:410px;top:298px">5</div><div class="ps" style="left:456px;top:250px;width:48px"></div><div class="ix" style="left:456px;top:298px">6</div><div class="ps" style="left:502px;top:250px;width:48px"></div><div class="ix" style="left:502px;top:298px">7</div><div class="ps" style="left:548px;top:250px;width:48px"></div><div class="ix" style="left:548px;top:298px">8</div><div class="ps" style="left:594px;top:250px;width:48px"></div><div class="ix" style="left:594px;top:298px">9</div><div class="ps nul" style="left:640px;top:250px;width:48px"></div><div class="ix" style="left:640px;top:298px">10</div><div class="ps nul" style="left:686px;top:250px;width:48px"></div><div class="ix" style="left:686px;top:298px">11</div><div class="ps nul" style="left:732px;top:250px;width:48px"></div><div class="ix" style="left:732px;top:298px">12</div><div class="ps nul" style="left:778px;top:250px;width:48px"></div><div class="ix" style="left:778px;top:298px">13</div><div class="ps nul" style="left:824px;top:250px;width:48px"></div><div class="ix" style="left:824px;top:298px">14</div><div class="ps nul" style="left:870px;top:250px;width:48px"></div><div class="ix" style="left:870px;top:298px">15</div><div class="ix" style="left:180px;top:8px">0</div><div class="ix" style="left:226px;top:8px">1</div><div class="ix" style="left:272px;top:8px">2</div><div class="ix" style="left:318px;top:8px">3</div><div class="ix" style="left:364px;top:8px">4</div><div class="ix" style="left:410px;top:8px">5</div><div class="ix" style="left:456px;top:8px">6</div><div class="ix" style="left:502px;top:8px">7</div><div class="sgb" style="left:378px;top:135px">seg A</div><div class="sgb" style="left:464px;top:135px">seg B</div><div class="sgb" style="left:550px;top:135px">seg C</div><div class="sgb" style="left:636px;top:135px">seg D</div><div class="sgb" style="left:722px;top:135px">seg E</div><svg class="ar" width="1150" height="330" viewBox="0 0 1150 330"><path d="M342,60 L415,135" class="a st"/><circle cx="342" cy="60" r="5" class="a st"/><path d="M434,264 L415,175" class="a "/><circle cx="434" cy="264" r="5" class="a "/><path d="M388,60 L501,135" class="a st"/><circle cx="388" cy="60" r="5" class="a st"/><path d="M480,264 L501,175" class="a "/><circle cx="480" cy="264" r="5" class="a "/><path d="M434,60 L587,135" class="a st"/><circle cx="434" cy="60" r="5" class="a st"/><path d="M526,264 L587,175" class="a "/><circle cx="526" cy="264" r="5" class="a "/><path d="M480,60 L673,135" class="a st"/><circle cx="480" cy="60" r="5" class="a st"/><path d="M572,264 L673,175" class="a "/><circle cx="572" cy="264" r="5" class="a "/><path d="M526,60 L759,135" class="a st"/><circle cx="526" cy="60" r="5" class="a st"/><path d="M618,264 L759,175" class="a "/><circle cx="618" cy="264" r="5" class="a "/></svg></div>
+
+Zauzeto je **više od pola** (5 od 8): novi niz je dvostruko veći, pokazivači idu u sredinu.
+
+---
+
+<!-- [95] Preuređivanje -->
+## Niz pokazivača: samo centriranje
+
+Dek „putuje" kroz niz: stalno se dodaje na kraj i uklanja sa početka, a veličina se malo menja.
+
+<div class="lst" data-id="P" style="width:1150px;height:330px"><div class="lb " style="left:0px;top:38px;">stari niz</div><div class="lb b" style="left:0px;top:258px;">novi niz</div><div class="ps st nul" style="left:180px;top:30px;width:48px"></div><div class="ps st nul" style="left:226px;top:30px;width:48px"></div><div class="ps st nul" style="left:272px;top:30px;width:48px"></div><div class="ps st nul" style="left:318px;top:30px;width:48px"></div><div class="ps st nul" style="left:364px;top:30px;width:48px"></div><div class="ps st nul" style="left:410px;top:30px;width:48px"></div><div class="ps st" style="left:456px;top:30px;width:48px"></div><div class="ps st" style="left:502px;top:30px;width:48px"></div><div class="ps nul" style="left:180px;top:250px;width:48px"></div><div class="ix" style="left:180px;top:298px">0</div><div class="ps nul" style="left:226px;top:250px;width:48px"></div><div class="ix" style="left:226px;top:298px">1</div><div class="ps nul" style="left:272px;top:250px;width:48px"></div><div class="ix" style="left:272px;top:298px">2</div><div class="ps" style="left:318px;top:250px;width:48px"></div><div class="ix" style="left:318px;top:298px">3</div><div class="ps" style="left:364px;top:250px;width:48px"></div><div class="ix" style="left:364px;top:298px">4</div><div class="ps nul" style="left:410px;top:250px;width:48px"></div><div class="ix" style="left:410px;top:298px">5</div><div class="ps nul" style="left:456px;top:250px;width:48px"></div><div class="ix" style="left:456px;top:298px">6</div><div class="ps nul" style="left:502px;top:250px;width:48px"></div><div class="ix" style="left:502px;top:298px">7</div><div class="ix" style="left:180px;top:8px">0</div><div class="ix" style="left:226px;top:8px">1</div><div class="ix" style="left:272px;top:8px">2</div><div class="ix" style="left:318px;top:8px">3</div><div class="ix" style="left:364px;top:8px">4</div><div class="ix" style="left:410px;top:8px">5</div><div class="ix" style="left:456px;top:8px">6</div><div class="ix" style="left:502px;top:8px">7</div><div class="sgb" style="left:378px;top:135px">seg A</div><div class="sgb" style="left:464px;top:135px">seg B</div><svg class="ar" width="1150" height="330" viewBox="0 0 1150 330"><path d="M480,60 L415,135" class="a st"/><circle cx="480" cy="60" r="5" class="a st"/><path d="M342,264 L415,175" class="a "/><circle cx="342" cy="264" r="5" class="a "/><path d="M526,60 L501,135" class="a st"/><circle cx="526" cy="60" r="5" class="a st"/><path d="M388,264 L501,175" class="a "/><circle cx="388" cy="264" r="5" class="a "/></svg></div>
+
+Zauzeto je **najviše pola** (2 od 8): niz iste veličine, zauzeti deo se centrira. Bez toga bi niz rastao, iako dek ne raste.
+
+---
+
+<!-- [96] preuredi_pokazivace: kod -->
+<!-- .slide: class="mali" -->
+## `preuredi_pokazivace`
+
+```cpp [4-7|9-12|14|15-18]
+template <typename T, std::size_t S>
+void Dek<T, S>::preuredi_pokazivace()
+{
+    std::size_t broj = poslednji_seg_ - prvi_seg_ + 1;
+    std::size_t novi_kapacitet = kapacitet_;
+    if (broj > kapacitet_ / 2)
+        novi_kapacitet = 2 * kapacitet_;
+
+    Segment** nova = new Segment*[novi_kapacitet]();
+    std::size_t novi_prvi = (novi_kapacitet - broj) / 2;
+    for (std::size_t j = 0; j < broj; ++j)
+        nova[novi_prvi + j] = segmenti_[prvi_seg_ + j];
+
+    delete[] segmenti_;  // oslobađa samo stari niz pokazivača
+    segmenti_ = nova;
+    kapacitet_ = novi_kapacitet;
+    prvi_seg_ = novi_prvi;
+    poslednji_seg_ = novi_prvi + broj - 1;
+}
+```
+
+<p class="sitno">Prepisuju se <b>pokazivači</b>, ne elementi. Jedan pokazivač pokriva ceo segment, pa se ovo dešava mnogo ređe od realokacije dinamičkog niza.</p>
+
+---
+
+<!-- [97] Zamka -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Zamka</span>
+
+
+Posle 11 dodavanja na kraj (prethodno pitanje) dodamo još 3: segmenti na mestima 4–7 su sada **puni**.
+
+Šta se dešava pri dodavanju **15.** elementa na kraj?
+
+<ul class="opcije">
+<li><b>A</b>niz pokazivača se udvostručuje na 16 mesta</li>
+<li><b>B</b>niz ostaje sa 8 mesta, segmenti se pomeraju na mesta 2–5</li>
+<li><b>C</b>ništa posebno — levo ima slobodnih mesta</li>
+<li><b>D</b>elementi se prepisuju u nove segmente</li>
+</ul>
+
+---
+
+<!-- [98] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">B</span> — `poslednji_seg_` je 7, a to je `kapacitet_ - 1`: poziva se `preuredi_pokazivace`.
+
+Zauzeto je 4 od 8 — **nije više** od pola. Niz ostaje sa 8 mesta, segmenti dobijaju mesta 2–5, a novi segment ide na mesto 6.
+
+- C: `dodaj_na_kraj` ne gleda levu stranu; zato i postoji centriranje.
+- D: elementi se nikad ne premeštaju.
+
+<p class="sitno">Provereno: posle 30 elemenata niz pokazivača ima 16 mesta.</p>
+
+---
+
+<!-- [99] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+```cpp
+std::deque<int> d = {1, 2, 3};
+int&amp; x = d[0];
+for (int i = 0; i < 1000000; ++i)
+    d.push_back(i);
+std::cout << x << '\n';
+
+std::vector<int> v = {1, 2, 3};
+int&amp; y = v[0];
+for (int i = 0; i < 1000000; ++i)
+    v.push_back(i);
+std::cout << y << '\n';
+```
+
+<ul class="opcije">
+<li><b>A</b><code>deque</code>: 1, <code>vector</code>: 1</li>
+<li><b>B</b><code>deque</code>: 1, <code>vector</code>: nedefinisano</li>
+<li><b>C</b>oba nedefinisano</li>
+<li><b>D</b><code>deque</code>: nedefinisano, <code>vector</code>: 1</li>
+</ul>
+
+---
+
+<!-- [100] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">B</span>
+
+- `deque`: dodavanje na **bilo koji kraj** ne premešta elemente, pa referenca ostaje ispravna.
+- `vector`: realokacija premesti sve; `y` pokazuje u oslobođenu memoriju.
+
+<div class="dve izlaz">
+<div>
+
+bez sanitajzera, kod nas:
+
+```text
+1
+1614745912
+```
+
+</div>
+<div>
+
+`-fsanitize=address`:
+
+```text
+ERROR: AddressSanitizer:
+heap-use-after-free
+```
+
+</div>
+</div>
+
+---
+
+<!-- [101] Pokrećemo: primer_06_3 -->
+<span class="oznaka p">Pokrećemo</span>
+
+## `primer_06_3.cpp`
+
+```cpp
+const int* adresa = &amp;v[0];
+for (int i = 1; i < n; ++i) {
+    v.push_back(i);
+    if (&amp;v[0] != adresa) {        // prvi element je premesten
+        ++promena;
+        adresa = &amp;v[0];
+    }
+}
+```
+
+Milion `push_back` u `vector` i u `deque`: koliko puta se prvi element premesti?
+
+Zatim dopisujemo: milion `push_front` u isti `deque`.
+
+---
+
+<!-- [102] Rezultat primer_06_3 -->
+<div class="izlaz">
+
+```text
+vector, push_back: prvi element premesten 20 puta
+deque,  push_back: prvi element premesten 0 puta
+deque, push_front: element 0 nije premesten
+```
+
+</div>
+
+- `vector`: kapacitet 1, 2, 4, …, $2^{20}$ — 20 realokacija.
+- `deque`: novi segmenti se samo dodaju, na oba kraja.
+
+<p class="sitno">Visual Studio (MSVC) za <code>vector</code> raste 1,5 puta, pa je tamo broj veći.</p>
+
+---
+
+<!-- [103] Ostale operacije i složenost -->
+## Ostale operacije i složenost
+
+- `dodaj_na_pocetak`: simetrično. Novi segment ima interval $[S, S)$ i popunjava se **zdesna**; preuređuje se kad je `prvi_seg_ == 0`.
+- Uklanjanje pomera granicu (`kraj` ili `pocetak`); prazan segment se oslobađa.
+- Uklonjen poslednji element: indeksi se vraćaju u sredinu niza pokazivača.
+
+| operacija | složenost |
+| --- | --- |
+| `[i]`, `prednji`, `zadnji`, `prazan`, `velicina` | $O(1)$ |
+| `dodaj_na_pocetak`, `dodaj_na_kraj` | amortizovano $O(1)$ |
+| `izbaci_sa_pocetka`, `izbaci_sa_kraja` | $O(1)$ |
+
+---
+
+<!-- [104] std::queue i std::deque -->
+## `std::queue` i `std::deque`
+
+- `std::queue` (zaglavlje `<queue>`) nije poseban kontejner, već **adapter** — kao `std::stack`.
+- Podrazumevano čuva elemente u `std::deque`; može i `std::list`.
+- `std::deque` (zaglavlje `<deque>`): standard ne propisuje reprezentaciju, a uobičajeno je baš **niz pokazivača na segmente**.
+
+| `std::deque` | složenost |
+| --- | --- |
+| `push_front`, `push_back`, `pop_front`, `pop_back`, `d[i]` | $O(1)$ |
+| `insert`, `erase` u sredini | $O(n)$ |
+
+---
+
+<!-- [107] Pitanje — izbor strukture -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje — izbor strukture</span>
+
+
+Program čuva poslednjih $k$ merenja: novo se dodaje na kraj, najstarije se uklanja sa početka, a često se čita i **$i$-to merenje** u prozoru.
+
+Šta je najprirodnije?
+
+<ul class="opcije">
+<li><b>A</b><code>std::stack</code></li>
+<li><b>B</b><code>std::queue</code></li>
+<li><b>C</b><code>std::deque</code></li>
+<li><b>D</b><code>std::list</code></li>
+</ul>
+
+---
+
+<!-- [108] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">C</span> — `std::deque`: oba kraja i `[i]` u $O(1)$.
+
+| ako je potrebno | struktura |
+| --- | --- |
+| dodaje se i uklanja na jednom kraju | stek |
+| dodaje se na jednom, uklanja na drugom | red |
+| oba kraja, i pristup po indeksu | dek |
+| umetanje i brisanje na poznatoj poziciji u sredini | lista |
+
+<p class="sitno"><code>std::queue</code> nema pristup po indeksu, a <code>std::list</code> nema <code>[i]</code>.</p>
+
+---
+
+<!-- [109] Blok 3 — ukratko -->
+## Blok 3 — ukratko
+
+- **Dek**: dodavanje i uklanjanje na oba kraja i `[i]`, sve $O(1)$ (dodavanje amortizovano).
+- Kružni bafer je dek fiksnog kapaciteta; `pocetak` ulevo: `(pocetak + kapacitet - 1) % kapacitet`.
+- **Segmenti** + niz pokazivača: unutrašnji segmenti puni, pa `[i]` računa segment i mesto.
+- Rast: novi segment; povremeno `preuredi_pokazivace` — prepisuju se pokazivači, ne elementi.
+- Reference na elemente deka preživljavaju dodavanje na krajeve.
+
+<p class="sitno">U knjizi: „Dek kao red sa dva kraja", „Osnovna ideja implementacije deka" i „Veza sa std::queue i std::deque".</p>
+
+---
+
+<!-- [110] Glava 6 — šta poneti -->
+## Glava 6 — šta poneti
+
+1. Red je FIFO; ista apstrakcija, više implementacija: kružni bafer, lista, dva steka.
+2. Kružni bafer: indeksi po modulu, prazan i pun razlikuje `broj`.
+3. Amortizovana analiza: skupa operacija je retka — broji se ukupna cena.
+4. BFS: red daje obradu po udaljenosti, pa i najkraći put.
+5. Dek: oba kraja i `[i]`; segmenti omogućavaju rast bez premeštanja.
+
+<p class="sitno">Sledeće: hip i red sa prioritetom — red u kome ne izlazi najstariji, nego najvažniji.</p>
+
+</textarea>
+</section>
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/markdown/markdown.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/math/math.js"></script>
+<script>
+Reveal.initialize({
+  width: 1280,
+  height: 760,
+  margin: 0.05,
+  hash: true,
+  slideNumber: "c/t",
+  transition: "fade",
+  autoAnimateDuration: 0.8,
+  plugins: [RevealMarkdown, RevealHighlight, RevealMath.KaTeX]
+});
+</script>
+</body>
+</html>

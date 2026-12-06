@@ -1,0 +1,1978 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binarna stabla pretrage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap&subset=latin-ext" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/theme/white.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/github.min.css">
+<style>
+:root {
+  --tekst: #1f2328;
+  --blago: #5b6470;
+  --akcenat: #1d5fa8;
+  --element: #dbe8f7;
+  --rezerva: #eef0f3;
+  --novo: #ffe2a8;
+  --lose: #c0392b;
+  --dobro: #1f7a3f;
+  --pitanje-bg: #fdf3dc;
+  --odgovor-bg: #e6f3ea;
+  --r-main-font: "Source Sans 3", system-ui, sans-serif;
+  --r-heading-font: "Source Sans 3", system-ui, sans-serif;
+  --r-code-font: "JetBrains Mono", ui-monospace, monospace;
+  --r-main-color: var(--tekst);
+  --r-heading-color: var(--tekst);
+  --r-link-color: var(--akcenat);
+  --r-main-font-size: 34px;
+}
+body { background: #fff; }
+.reveal h1, .reveal h2, .reveal h3 { text-transform: none; font-weight: 700; letter-spacing: 0; }
+.reveal h2 { font-size: 1.45em; margin-bottom: 0.6em; }
+.reveal h3 { font-size: 1.05em; color: var(--blago); }
+.reveal p, .reveal li { line-height: 1.35; }
+.reveal .slides section { text-align: left; }
+.reveal .centar { text-align: center; }
+.reveal pre { width: 100%; font-size: 0.74em; box-shadow: none; border: 1px solid #d8dde3; border-radius: 6px; }
+.reveal pre code { background: #fff; max-height: 560px; padding: 14px 18px; line-height: 1.45; }
+.reveal code { font-family: var(--r-code-font); font-variant-ligatures: none; }
+.reveal :not(pre) > code { background: #eef1f5; padding: 0 0.2em; border-radius: 4px; font-size: 0.9em; white-space: nowrap; }
+.reveal .hljs-ln-numbers { color: #aab; padding-right: 0.8em !important; }
+.reveal pre table, .reveal table.hljs-ln { font-size: 1em !important; margin: 0 !important; }
+.reveal pre table td { padding: 0 !important; border: 0 !important; }
+.reveal .mali pre { font-size: 0.6em; }
+.reveal .hljs.has-highlights tr:not(.highlight-line) { opacity: 0.8 !important; }
+.reveal .hljs.has-highlights tr.highlight-line td.hljs-ln-code { background: #fff1bf; }
+.reveal .mali pre code { line-height: 1.3; max-height: 600px; }
+.reveal h2 code { background: none !important; padding: 0 !important; font-size: 0.95em; }
+.reveal .sitno { font-size: 0.7em; color: var(--blago); }
+.reveal .oznaka { display: inline-block; font-size: 0.55em; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 0.15em 0.6em; border-radius: 999px; margin-bottom: 0.4em; }
+.reveal .oznaka.p { background: #f5d48a; color: #5a3d00; }
+.reveal .oznaka.o { background: #a9dbb9; color: #0f4424; }
+.reveal .opcije { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4em 1.2em; list-style: none; margin: 0.6em 0 0; padding: 0; }
+.reveal .opcije li { background: #fff; border: 2px solid #e2c98f; border-radius: 8px; padding: 0.3em 0.6em; font-size: 0.85em; }
+.reveal .opcije li b { color: var(--akcenat); margin-right: 0.4em; }
+.reveal .tacno { color: var(--dobro); font-weight: 700; }
+.reveal .netacno { color: var(--lose); font-weight: 700; }
+.reveal .okvir { border-left: 6px solid var(--akcenat); background: #f3f7fc; padding: 0.5em 0.8em; border-radius: 0 8px 8px 0; }
+.reveal .dve { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; align-items: start; }
+.reveal .f { font-size: 0.9em; }
+.reveal table { font-size: 0.85em; margin: 0.4em 0; }
+.reveal table th { border-bottom: 2px solid #bbb; }
+.reveal table td, .reveal table th { padding: 0.25em 0.8em; }
+.reveal .tab-mali table { font-size: 0.72em; }
+.reveal .izlaz pre { font-size: 0.66em; }
+
+/* mapa casa */
+.reveal .mapa { list-style: none; padding: 0; margin: 0.4em 0 0; }
+.reveal .mapa li { padding: 0.35em 0.7em; margin: 0.25em 0; border-radius: 8px; color: #9aa1a9; border: 2px solid transparent; }
+.reveal .mapa li.sad { color: var(--tekst); border-color: var(--akcenat); background: #f3f7fc; font-weight: 600; }
+.reveal .mapa li.gotovo { color: var(--blago); }
+.reveal .mapa li.gotovo::before { content: "\2713  "; color: var(--dobro); }
+
+/* niz kao kutije */
+.reveal .niz { display: flex; gap: 0; margin: 0.3em 0 1.1em; align-items: flex-end; }
+.reveal .niz .ime { font-family: var(--r-code-font); font-size: 0.6em; color: var(--blago); width: 6.5em; align-self: center; }
+.reveal .c { position: relative; width: 74px; height: 64px; border: 2px solid #3d4650; margin-left: -2px;
+  display: flex; align-items: center; justify-content: center; font-family: var(--r-code-font); font-size: 0.72em;
+  background: var(--element); }
+.reveal .c[data-i]::after { content: attr(data-i); position: absolute; bottom: -1.5em; font-size: 0.6em; color: var(--blago); }
+.reveal .c.r { background: repeating-linear-gradient(45deg, var(--rezerva), var(--rezerva) 6px, #e1e4e8 6px, #e1e4e8 12px); color: #9aa1a9; }
+.reveal .c.n { background: var(--novo); }
+.reveal .c.x { background: #fff; border-style: dashed; color: #c3c8ce; }
+.reveal .c.z { background: #3d4650; color: #fff; }
+.reveal .c.hi { background: #fff1bf; outline: 3px solid #d9822b; outline-offset: -5px; }
+.reveal .c.s { width: 104px; }
+.reveal .niz.gore { margin-top: 1.5em; margin-bottom: 1.6em; }
+.reveal .c[data-g]::before { content: attr(data-g); position: absolute; top: -1.55em; font-size: 0.72em; color: var(--akcenat); white-space: nowrap; }
+.reveal .opis { font-size: 0.7em; color: var(--blago); margin-top: -0.4em; }
+
+/* stablo: cvorovi su div-ovi, grane svg */
+.reveal .stuz { display: grid; grid-template-columns: 730px 1fr; gap: 24px; align-items: start; }
+.reveal .stuz .kor { font-size: 0.78em; line-height: 1.35; padding-top: 0.4em; }
+.reveal .stuz .kor p { margin: 0 0 0.55em; }
+.reveal .stuz .kor .kor-k { font-size: 0.8em; color: var(--blago); }
+.reveal .stb { position: relative; font-family: var(--r-code-font); font-size: 25px; }
+.reveal .stb svg.iv { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.reveal .stb svg.iv line { stroke: #3d4650; stroke-width: 2.5; }
+.reveal .stb svg.iv line.hi { stroke: #d9822b; stroke-width: 5; }
+.reveal .stb svg.iv line.gh { stroke: #9aa1a9; stroke-width: 2; stroke-dasharray: 6 5; }
+.reveal .stb svg.iv rect.ok { fill: none; stroke: var(--akcenat); stroke-width: 2.5; stroke-dasharray: 8 6; }
+.reveal .stb .cv { position: absolute; width: 58px; height: 58px; border-radius: 50%; border: 2.5px solid #3d4650; box-sizing: border-box;
+  background: var(--element); display: flex; align-items: center; justify-content: center; }
+.reveal .stb .cv.n { background: var(--novo); }
+.reveal .stb .cv.hi { background: #fff1bf; border: 5px solid #d9822b; }
+.reveal .stb .cv.h2 { background: #fff1bf; border: 3px dashed #d9822b; }
+.reveal .stb .cv.lo { background: #f5b7ae; border: 4px solid #c0392b; }
+.reveal .stb .cv.l { background: #eef0f3; border-color: #c3c8ce; color: #b0b6bd; }
+.reveal .stb .cv.g { background: #cfe9d7; }
+.reveal .stb .cv.nul { background: #fff; border: 2.5px dashed #9aa1a9; }
+.reveal .stb .ptr { position: absolute; width: 74px; height: 74px; border-radius: 50%; border: 4px solid #d9822b; box-sizing: border-box; }
+.reveal .stb .ptr span { position: absolute; left: 62px; top: -24px; font-size: 17px; color: #b5651d; font-weight: 600; }
+.reveal .stb .lbl { position: absolute; font-family: var(--r-main-font); font-size: 18px; color: var(--blago); white-space: nowrap; }
+.reveal .stb .lbl.ac { color: #b5651d; font-weight: 600; }
+.reveal .niz.kut { margin: 0.2em 0 0.3em; align-items: center; }
+.reveal .niz.kut .ime { width: 3.6em; font-size: 0.75em; }
+.reveal .niz.kut .c { width: 54px; height: 48px; font-size: 0.8em; }
+.reveal .niz.kut .prazno { font-size: 0.75em; color: var(--blago); font-style: italic; }
+.reveal pre.izl { width: auto; font-size: 0.85em; margin: 0.2em 0; padding: 0.3em 0.6em; line-height: 1.3; background: #f6f8fa; }
+.reveal svg.mini line { stroke: #3d4650; stroke-width: 2; }
+.reveal svg.mini text { font-family: var(--r-code-font); font-size: 15px; }
+.reveal .opcije li svg.mini { display: block; margin: 0 auto; }
+.reveal svg.lst text { font-family: var(--r-code-font); font-size: 22px; }
+.reveal svg.lst text.sv { font-family: var(--r-main-font); font-size: 15px; fill: var(--blago); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+<section data-markdown data-separator="^\n---\n$" data-separator-vertical="^\n--\n$">
+<textarea data-template>
+<!-- [1] Binarna stabla pretrage -->
+<!-- .slide: class="centar" -->
+# Binarna stabla pretrage
+
+### Uvod u strukture podataka · Glava 8
+
+---
+
+<!-- [2] Plan -->
+## Plan
+
+<ol class="mapa">
+<li class="sad">1. Stablo, invarijanta, pretraga i umetanje</li>
+<li class="">2. Obilasci stabla</li>
+<li class="">3. Brisanje, složenost, degenerisano stablo</li>
+</ol>
+
+---
+
+<!-- [3] Problem: skup -->
+## Problem: skup koji se menja
+
+Česte operacije: **da li je $x$ u skupu**, **umetni** $x$, **obriši** $x$. Povremeno: ispis u **rastućem** redosledu.
+
+| naša klasa | `std::set` | značenje |
+| --- | --- | --- |
+| `sadrzi(x)` | `count(x)`, `find(x)` | da li je `x` u skupu |
+| `umetni(x)` | `insert(x)` | dodaje `x`, ako ga nema |
+| `obrisi(x)` | `erase(x)` | uklanja `x`, ako postoji |
+| `velicina()` | `size()` | broj elemenata |
+
+<p class="sitno">Skup: nema ponavljanja. Prolazak kroz <code>std::set</code> daje elemente sortirane — videćemo zašto.</p>
+
+---
+
+<!-- [4] Sortiran niz -->
+<!-- .slide: data-auto-animate -->
+## Pokušaj 1: sortiran niz
+
+<div class="niz gore" data-id="sniz"><span class="c " data-id="sn1">1</span><span class="c " data-id="sn3">3</span><span class="c " data-id="sn4">4</span><span class="c hi" data-id="sn6" data-g="sredina">6</span><span class="c " data-id="sn7">7</span><span class="c " data-id="sn8">8</span><span class="c " data-id="sn10">10</span><span class="c " data-id="sn14">14</span></div>
+
+- `sadrzi`: **binarna pretraga** — $O(\log n)$.
+- `umetni(5)`: mesto je posle 4. Šta je sa 6, 7, 8, 10, 14?
+
+---
+
+<!-- [5] Sortiran niz -->
+<!-- .slide: data-auto-animate -->
+## Pokušaj 1: sortiran niz
+
+<div class="niz gore" data-id="sniz"><span class="c " data-id="sn1">1</span><span class="c " data-id="sn3">3</span><span class="c " data-id="sn4">4</span><span class="c n" data-id="sn5">5</span><span class="c " data-id="sn6">6</span><span class="c " data-id="sn7">7</span><span class="c " data-id="sn8">8</span><span class="c " data-id="sn10">10</span><span class="c " data-id="sn14">14</span></div>
+
+- Svi iza mesta umetanja pomeraju se **udesno** za jedno mesto.
+- Pri brisanju — isto, ulevo. U najgorem slučaju $O(n)$.
+
+---
+
+<!-- [6] Sortirana lista -->
+## Pokušaj 2: sortirana povezana lista
+
+<svg width="768" height="80" viewBox="0 0 768 80" class="lst"><rect x="0" y="10" width="62" height="54" rx="6" fill="#fff1bf" stroke="#3d4650" stroke-width="2.5"/><text x="31.0" y="46" text-anchor="middle">1</text><line x1="62" y1="37" x2="92" y2="37" stroke="#3d4650" stroke-width="2.5" marker-end="url(#str)"/><rect x="96" y="10" width="62" height="54" rx="6" fill="#fff1bf" stroke="#3d4650" stroke-width="2.5"/><text x="127.0" y="46" text-anchor="middle">3</text><line x1="158" y1="37" x2="188" y2="37" stroke="#3d4650" stroke-width="2.5" marker-end="url(#str)"/><rect x="192" y="10" width="62" height="54" rx="6" fill="#fff1bf" stroke="#3d4650" stroke-width="2.5"/><text x="223.0" y="46" text-anchor="middle">4</text><line x1="254" y1="37" x2="284" y2="37" stroke="#3d4650" stroke-width="2.5" marker-end="url(#str)"/><rect x="288" y="10" width="62" height="54" rx="6" fill="#dbe8f7" stroke="#3d4650" stroke-width="2.5"/><text x="319.0" y="46" text-anchor="middle">6</text><line x1="350" y1="37" x2="380" y2="37" stroke="#3d4650" stroke-width="2.5" marker-end="url(#str)"/><rect x="384" y="10" width="62" height="54" rx="6" fill="#dbe8f7" stroke="#3d4650" stroke-width="2.5"/><text x="415.0" y="46" text-anchor="middle">7</text><line x1="446" y1="37" x2="476" y2="37" stroke="#3d4650" stroke-width="2.5" marker-end="url(#str)"/><rect x="480" y="10" width="62" height="54" rx="6" fill="#dbe8f7" stroke="#3d4650" stroke-width="2.5"/><text x="511.0" y="46" text-anchor="middle">8</text><line x1="542" y1="37" x2="572" y2="37" stroke="#3d4650" stroke-width="2.5" marker-end="url(#str)"/><rect x="576" y="10" width="62" height="54" rx="6" fill="#dbe8f7" stroke="#3d4650" stroke-width="2.5"/><text x="607.0" y="46" text-anchor="middle">10</text><line x1="638" y1="37" x2="668" y2="37" stroke="#3d4650" stroke-width="2.5" marker-end="url(#str)"/><rect x="672" y="10" width="62" height="54" rx="6" fill="#dbe8f7" stroke="#3d4650" stroke-width="2.5"/><text x="703.0" y="46" text-anchor="middle">14</text><defs><marker id="str" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#3d4650"/></marker></defs></svg>
+
+- Kad znamo **prethodnika**, umetanje je promena dve veze — $O(1)$.
+- Ali do mesta se stiže **čvor po čvor**: sredini se ne može pristupiti preko indeksa.
+
+---
+
+<!-- [7] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+Sortirana povezana lista sa $n$ elemenata. Mesto za `x` **nije** unapred poznato.
+
+Kolika je složenost `umetni(x)` u najgorem slučaju?
+
+<ul class="opcije">
+<li><b>A</b>$O(1)$ — samo se prevežu pokazivači</li><li><b>B</b>$O(\log n)$ — binarna pretraga</li><li><b>C</b>$O(n)$</li><li><b>D</b>$O(n \log n)$</li>
+</ul>
+
+---
+
+<!-- [8] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">C</span> — $O(n)$.
+
+Povezivanje jeste $O(1)$, ali mesto treba **naći**. Binarna pretraga liste ne pomaže: do srednjeg čvora se stiže kroz polovinu liste.
+
+| | `sadrzi` | `umetni` | `obrisi` |
+| --- | ---: | ---: | ---: |
+| sortiran niz | $O(\log n)$ | $O(n)$ | $O(n)$ |
+| sortirana lista | $O(n)$ | $O(n)$ | $O(n)$ |
+
+<div class="okvir">Niz brzo nalazi, sporo menja. Lista brzo menja, sporo nalazi.</div>
+
+---
+
+<!-- [9] Ideja -->
+<!-- .slide: data-auto-animate -->
+## Ideja: binarna pretraga u vezama
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="rk" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"></svg><div class="cv " data-id="rkk8" style="left:461px;top:231px">8</div><div class="cv " data-id="rkk3" style="left:117px;top:231px">3</div><div class="cv " data-id="rkk1" style="left:31px;top:231px">1</div><div class="cv " data-id="rkk6" style="left:289px;top:231px">6</div><div class="cv " data-id="rkk4" style="left:203px;top:231px">4</div><div class="cv " data-id="rkk7" style="left:375px;top:231px">7</div><div class="cv " data-id="rkk10" style="left:547px;top:231px">10</div><div class="cv " data-id="rkk14" style="left:633px;top:231px">14</div></div><div class="kor"><p>Ključevi sortirano.</p><p>Pretraga počinje od <b>8</b>. Tražimo <b>7</b>.</p><p>Posle jednog poređenja svi veći od 8 otpadaju.</p></div></div>
+
+---
+
+<!-- [10] Ideja -->
+<!-- .slide: data-auto-animate -->
+## Ideja: binarna pretraga u vezama
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="rk" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><rect class="ok" x="30" y="225" width="440" height="72" rx="12"/><rect class="ok" x="490" y="225" width="200" height="72" rx="12"/></svg><div class="cv hi" data-id="rkk8" style="left:461px;top:5px">8</div><div class="cv " data-id="rkk3" style="left:117px;top:231px">3</div><div class="cv " data-id="rkk1" style="left:31px;top:231px">1</div><div class="cv " data-id="rkk6" style="left:289px;top:231px">6</div><div class="cv " data-id="rkk4" style="left:203px;top:231px">4</div><div class="cv " data-id="rkk7" style="left:375px;top:231px">7</div><div class="cv l" data-id="rkk10" style="left:547px;top:231px">10</div><div class="cv l" data-id="rkk14" style="left:633px;top:231px">14</div><div class="lbl" style="left:170px;top:305px">manji od 8</div><div class="lbl" style="left:540px;top:305px">veći od 8</div></div><div class="kor"><p>Kad bi 8 imao <b>dve veze</b>: jednu ka grupi manjih, drugu ka grupi većih…</p><p>…pretraga bi odmah prešla u pravu grupu.</p></div></div>
+
+---
+
+<!-- [11] Ideja -->
+<!-- .slide: data-auto-animate -->
+## Ideja: binarna pretraga u vezama
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="rk" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="461.9" y1="41.0" x2="174.1" y2="113.0"/><line x1="510.5" y1="54.5" x2="555.5" y2="99.5"/><line x1="125.5" y1="140.5" x2="80.5" y2="185.5"/><line x1="171.9" y1="133.0" x2="292.1" y2="193.0"/><line x1="596.5" y1="140.5" x2="641.5" y2="185.5"/><line x1="297.5" y1="226.5" x2="252.5" y2="271.5"/><line x1="338.5" y1="226.5" x2="383.5" y2="271.5"/></svg><div class="cv " data-id="rkk8" style="left:461px;top:5px">8</div><div class="cv " data-id="rkk3" style="left:117px;top:91px">3</div><div class="cv " data-id="rkk1" style="left:31px;top:177px">1</div><div class="cv " data-id="rkk6" style="left:289px;top:177px">6</div><div class="cv " data-id="rkk4" style="left:203px;top:263px">4</div><div class="cv " data-id="rkk7" style="left:375px;top:263px">7</div><div class="cv " data-id="rkk10" style="left:547px;top:91px">10</div><div class="cv " data-id="rkk14" style="left:633px;top:177px">14</div></div><div class="kor"><p>Ista ideja unutar svake grupe.</p><p>Binarna pretraga, ali bez računanja granica: izbor je zapisan u <b>vezama</b>.</p><p><b>Binarno stablo pretrage</b> (eng. <i>binary search tree</i>, BST).</p><p>Umetanje: novi čvor se poveže na mesto gde je pretraga stala. Niko se ne pomera.</p></div></div>
+
+---
+
+<!-- [12] Pojmovi -->
+## Stablo: pojmovi
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="pj" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/><rect class="ok" x="50" y="82" width="305" height="248" rx="16"/></svg><div class="cv n" data-id="pjk8" style="left:331px;top:5px">8</div><div class="cv " data-id="pjk3" style="left:151px;top:91px">3</div><div class="cv g" data-id="pjk1" style="left:61px;top:177px">1</div><div class="cv " data-id="pjk6" style="left:241px;top:177px">6</div><div class="cv g" data-id="pjk4" style="left:196px;top:263px">4</div><div class="cv g" data-id="pjk7" style="left:286px;top:263px">7</div><div class="cv " data-id="pjk10" style="left:511px;top:91px">10</div><div class="cv g" data-id="pjk14" style="left:601px;top:177px">14</div><div class="lbl" style="left:395px;top:18px">koren</div><div class="lbl" style="left:5px;top:345px">uokvireno: levo podstablo korena</div></div><div class="kor"><p><b>Koren</b> (eng. <i>root</i>): nema roditelja.</p><p>Grana povezuje <b>roditelja</b> i <b>dete</b>. Svaki čvor osim korena ima tačno jednog roditelja.</p><p><b>List</b>: čvor bez dece (zeleno). Ostali su <b>unutrašnji</b>.</p><p><b>Predak</b> / <b>potomak</b>: na putanji od korena.</p><p><b>Podstablo</b> čvora $u$: $u$ i svi njegovi potomci.</p></div></div>
+
+---
+
+<!-- [13] Binarno stablo -->
+## Binarno stablo
+
+Stablo je **prazno**, ili ima koren i podstabla — definicija je **rekurzivna**.
+
+U **binarnom** stablu svaki čvor ima dva mesta: **levo** i **desno** podstablo. Svako može biti prazno.
+
+<div class="dve" style="width:640px"><div><div class="stb" data-id="xb" style="width:240px;height:160px;"><svg class="iv" width="240" height="160" viewBox="0 0 240 160"><line x1="103.4" y1="57.8" x2="76.6" y2="96.2"/></svg><div class="cv " data-id="xba" style="left:91px;top:5px">5</div><div class="cv " data-id="xbb" style="left:31px;top:91px">2</div></div><p class="opis">samo levo dete</p></div><div><div class="stb" data-id="y" style="width:240px;height:160px;"><svg class="iv" width="240" height="160" viewBox="0 0 240 160"><line x1="136.6" y1="57.8" x2="163.4" y2="96.2"/></svg><div class="cv " data-id="ya" style="left:91px;top:5px">5</div><div class="cv " data-id="yb" style="left:151px;top:91px">2</div></div><p class="opis">samo desno dete</p></div></div>
+
+To su **različita** stabla — levo i desno se razlikuju i kad je dete jedno.
+
+---
+
+<!-- [14] Dubina, nivo, visina -->
+## Dubina, nivo, visina
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="dv" style="width:700px;height:400px;margin-left:20px"><svg class="iv" width="700" height="400" viewBox="0 0 700 400"><line x1="324.0" y1="46.8" x2="201.0" y2="107.2"/><line x1="376.0" y1="46.8" x2="499.0" y2="107.2"/><line x1="154.3" y1="140.3" x2="108.2" y2="185.7"/><line x1="195.7" y1="140.3" x2="241.8" y2="185.7"/><line x1="545.7" y1="140.3" x2="591.8" y2="185.7"/><line x1="249.4" y1="231.8" x2="231.9" y2="266.2"/><line x1="275.6" y1="231.8" x2="293.1" y2="266.2"/></svg><div class="cv " data-id="dvk8" style="left:321px;top:5px">8</div><div class="cv " data-id="dvk3" style="left:146px;top:91px">3</div><div class="cv " data-id="dvk1" style="left:58px;top:177px">1</div><div class="cv " data-id="dvk6" style="left:234px;top:177px">6</div><div class="cv " data-id="dvk4" style="left:190px;top:263px">4</div><div class="cv " data-id="dvk7" style="left:277px;top:263px">7</div><div class="cv " data-id="dvk10" style="left:496px;top:91px">10</div><div class="cv " data-id="dvk14" style="left:584px;top:177px">14</div><div class="lbl" style="left:-6px;top:22px">0</div><div class="lbl" style="left:-6px;top:108px">1</div><div class="lbl" style="left:-6px;top:194px">2</div><div class="lbl" style="left:-6px;top:280px">3</div></div><div class="kor"><p><b>Dubina</b> čvora: broj grana od korena. Koren: 0.</p><p><b>Nivo</b>: čvorovi iste dubine (brojevi levo).</p><p><b>Visina</b>: najveća dubina, tj. grane na najdužoj putanji koren–list.</p><div class="f">$$h = 1 + \max(h_L, h_D)$$</div><p>Prazno stablo: $h = -1$. Samo koren: $h = 0$.</p></div></div>
+
+---
+
+<!-- [15] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+Stablo sa prethodnog slajda (koren 8, poslednji nivo: 4 i 7).
+
+Kolika je **visina** stabla, a kolika **dubina** čvora 7?
+
+<ul class="opcije">
+<li><b>A</b>visina 4, dubina 4</li><li><b>B</b>visina 3, dubina 3</li><li><b>C</b>visina 3, dubina 2</li><li><b>D</b>visina 4, dubina 3</li>
+</ul>
+
+---
+
+<!-- [16] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">B</span> — visina 3, dubina 3.
+
+- Broje se **grane**, a ne čvorovi: putanja 8–3–6–7 ima 4 čvora i 3 grane.
+- A i D: brojanje čvorova umesto grana.
+
+<p class="sitno">Zato je visina praznog stabla $-1$: tada formula $h = 1 + \max(h_L, h_D)$ daje 0 za list.</p>
+
+---
+
+<!-- [17] Visina i broj čvorova -->
+## Visina i broj čvorova
+
+Na nivou $d$ najviše $2^d$ čvorova. Stablo visine $h$ ima najviše
+
+<div class="f">$$1 + 2 + 4 + \dots + 2^h = 2^{h+1} - 1 \text{ čvorova}.$$</div>
+
+<div class="okvir">
+
+Za $n$ čvorova: $\lfloor \log_2 n \rfloor \le h \le n - 1$
+
+</div>
+
+- Donja granica: svi nivoi puni (kao hip).
+- Gornja: **lanac** — svaki čvor ima jedno dete.
+
+Od visine zavisi cena operacija.
+
+---
+
+<!-- [18] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+Binarno stablo ima **1000** čvorova.
+
+Koja visina je **nemoguća**?
+
+<ul class="opcije">
+<li><b>A</b>8</li><li><b>B</b>9</li><li><b>C</b>500</li><li><b>D</b>999</li>
+</ul>
+
+---
+
+<!-- [19] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">A</span> — 8.
+
+- Visina 8: najviše $2^9 - 1 = 511$ čvorova — premalo.
+- $\lfloor \log_2 1000 \rfloor = 9$: dovoljno je 10 nivoa ($2^{10} - 1 = 1023$).
+- 999 je lanac, 500 je nešto između — oba su moguća.
+
+<div class="tab-mali">
+
+| $n$ | $10^3$ | $10^6$ | $10^9$ |
+| --- | ---: | ---: | ---: |
+| najmanja visina | 9 | 19 | 29 |
+| najveća visina | 999 | 999 999 | $\approx 10^9$ |
+
+</div>
+
+---
+
+<!-- [20] Reprezentacija -->
+## Reprezentacija: čvorovi i pokazivači
+
+Hip je bio niz — oblik je bio pravilan. Stablo pretrage **nema** pravilan oblik: prazno podstablo može biti bilo gde.
+
+<div class="dve"><div>
+
+```cpp
+struct Cvor {
+    T podatak;
+    Cvor* levo = nullptr;
+    Cvor* desno = nullptr;
+};
+```
+
+</div><div><svg width="560" height="210" viewBox="0 0 560 210" class="lst"><defs><marker id="st2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#3d4650"/></marker></defs>
+<rect x="170" y="10" width="220" height="56" rx="6" fill="#dbe8f7" stroke="#3d4650" stroke-width="2.5"/><line x1="243" y1="10" x2="243" y2="66" stroke="#3d4650" stroke-width="2"/><line x1="316" y1="10" x2="316" y2="66" stroke="#3d4650" stroke-width="2"/>
+<text x="206" y="46" text-anchor="middle">8</text><circle cx="280" cy="38" r="5" fill="#3d4650"/><circle cx="353" cy="38" r="5" fill="#3d4650"/>
+<line x1="280" y1="38" x2="140" y2="128" stroke="#3d4650" stroke-width="2.5" marker-end="url(#st2)"/><line x1="353" y1="38" x2="440" y2="128" stroke="#3d4650" stroke-width="2.5" marker-end="url(#st2)"/>
+<rect x="30" y="132" width="220" height="56" rx="6" fill="#dbe8f7" stroke="#3d4650" stroke-width="2.5"/><text x="140" y="168" text-anchor="middle">3 | · | ·</text>
+<rect x="330" y="132" width="220" height="56" rx="6" fill="#dbe8f7" stroke="#3d4650" stroke-width="2.5"/><text x="440" y="168" text-anchor="middle">10 | · | ·</text>
+<text x="420" y="32" class="sv">podatak | levo | desno</text></svg></div></div>
+
+- Kao čvor liste, ali sa **dva** pokazivača.
+- `nullptr` = prazno podstablo.
+
+---
+
+<!-- [21] Invarijanta -->
+## Invarijanta stabla pretrage
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="iv" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/></svg><div class="cv hi" data-id="ivk8" style="left:331px;top:5px">8</div><div class="cv n" data-id="ivk3" style="left:151px;top:91px">3</div><div class="cv n" data-id="ivk1" style="left:61px;top:177px">1</div><div class="cv n" data-id="ivk6" style="left:241px;top:177px">6</div><div class="cv n" data-id="ivk4" style="left:196px;top:263px">4</div><div class="cv n" data-id="ivk7" style="left:286px;top:263px">7</div><div class="cv g" data-id="ivk10" style="left:511px;top:91px">10</div><div class="cv g" data-id="ivk14" style="left:601px;top:177px">14</div></div><div class="kor"><div class="okvir">Za svaki čvor sa ključem $k$: <b>svi</b> ključevi levo su manji od $k$, <b>svi</b> desno veći.</div><p>Za 8: levo 1, 3, 4, 6, 7; desno 10, 14.</p><p>Uslov važi za <b>sve potomke</b>, ne samo za decu: 6 je desno dete od 3, ali je i u levom podstablu od 8 — mora biti između 3 i 8.</p></div></div>
+
+---
+
+<!-- [22] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+Koje od ovih stabala **jeste** stablo pretrage?
+
+<ul class="opcije" style="grid-template-columns:repeat(4,1fr)">
+<li><b>A</b><svg class="mini" width="210" height="150" viewBox="0 0 210 150"><line x1="91.7" y1="31.6" x2="65.8" y2="52.4"/><line x1="61.5" y1="77.4" x2="69.7" y2="90.6"/><circle cx="105.0" cy="21.0" r="17" fill="#dbe8f7" stroke="#3d4650" stroke-width="2"/><text x="105.0" y="27.0" text-anchor="middle">8</text><circle cx="52.5" cy="63.0" r="17" fill="#dbe8f7" stroke="#3d4650" stroke-width="2"/><text x="52.5" y="69.0" text-anchor="middle">3</text><circle cx="78.8" cy="105.0" r="17" fill="#dbe8f7" stroke="#3d4650" stroke-width="2"/><text x="78.8" y="111.0" text-anchor="middle">9</text></svg></li><li><b>B</b><svg class="mini" width="210" height="150" viewBox="0 0 210 150"><line x1="91.7" y1="31.6" x2="65.8" y2="52.4"/><line x1="118.3" y1="31.6" x2="144.2" y2="52.4"/><line x1="61.5" y1="77.4" x2="69.7" y2="90.6"/><circle cx="105.0" cy="21.0" r="17" fill="#dbe8f7" stroke="#3d4650" stroke-width="2"/><text x="105.0" y="27.0" text-anchor="middle">8</text><circle cx="52.5" cy="63.0" r="17" fill="#dbe8f7" stroke="#3d4650" stroke-width="2"/><text x="52.5" y="69.0" text-anchor="middle">3</text><circle cx="78.8" cy="105.0" r="17" fill="#dbe8f7" stroke="#3d4650" stroke-width="2"/><text x="78.8" y="111.0" text-anchor="middle">6</text><circle cx="157.5" cy="63.0" r="17" fill="#dbe8f7" stroke="#3d4650" stroke-width="2"/><text x="157.5" y="69.0" text-anchor="middle">10</text></svg></li><li><b>C</b><svg class="mini" width="210" height="150" viewBox="0 0 210 150"><line x1="91.7" y1="31.6" x2="65.8" y2="52.4"/><line x1="118.3" y1="31.6" x2="144.2" y2="52.4"/><circle cx="105.0" cy="21.0" r="17" fill="#dbe8f7" stroke="#3d4650" stroke-width="2"/><text x="105.0" y="27.0" text-anchor="middle">5</text><circle cx="52.5" cy="63.0" r="17" fill="#dbe8f7" stroke="#3d4650" stroke-width="2"/><text x="52.5" y="69.0" text-anchor="middle">6</text><circle cx="157.5" cy="63.0" r="17" fill="#dbe8f7" stroke="#3d4650" stroke-width="2"/><text x="157.5" y="69.0" text-anchor="middle">9</text></svg></li><li><b>D</b><svg class="mini" width="210" height="150" viewBox="0 0 210 150"><line x1="91.7" y1="31.6" x2="65.8" y2="52.4"/><line x1="118.3" y1="31.6" x2="144.2" y2="52.4"/><line x1="148.5" y1="77.4" x2="140.3" y2="90.6"/><circle cx="105.0" cy="21.0" r="17" fill="#dbe8f7" stroke="#3d4650" stroke-width="2"/><text x="105.0" y="27.0" text-anchor="middle">8</text><circle cx="52.5" cy="63.0" r="17" fill="#dbe8f7" stroke="#3d4650" stroke-width="2"/><text x="52.5" y="69.0" text-anchor="middle">3</text><circle cx="157.5" cy="63.0" r="17" fill="#dbe8f7" stroke="#3d4650" stroke-width="2"/><text x="157.5" y="69.0" text-anchor="middle">10</text><circle cx="131.2" cy="105.0" r="17" fill="#dbe8f7" stroke="#3d4650" stroke-width="2"/><text x="131.2" y="111.0" text-anchor="middle">7</text></svg></li>
+</ul>
+
+---
+
+<!-- [23] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">B</span>.
+
+- **A** i **D** prolaze proveru „roditelj–dete", ali ne invarijantu: 9 je u **levom** podstablu od 8, a 7 u **desnom**.
+- **C**: 6 je levo dete od 5.
+
+Posledica u A: `sadrzi(9)` poredi sa 8, ide **desno** — tamo nema ničega. Odgovor `false`, iako je 9 u stablu.
+
+<p class="sitno">Provera samo parova roditelj–dete nije dovoljna.</p>
+
+---
+
+<!-- [24] Klasa -->
+<!-- .slide: class="mali" -->
+## Klasa `StabloPretrage<T>`
+
+```cpp [4-8|9-10|14-16|17-20]
+template <typename T>
+class StabloPretrage {
+private:
+    struct Cvor {
+        T podatak;
+        Cvor* levo = nullptr;
+        Cvor* desno = nullptr;
+    };
+    Cvor* koren_ = nullptr;
+    std::size_t velicina_ = 0;
+public:
+    StabloPretrage() = default;
+    ~StabloPretrage();
+    StabloPretrage(const StabloPretrage&amp;) = delete;
+    StabloPretrage&amp; operator=(const StabloPretrage&amp;) = delete;
+
+    bool sadrzi(const T&amp; x) const;
+    bool umetni(const T&amp; x);
+    bool obrisi(const T&amp; x);
+    std::size_t velicina() const { return velicina_; }
+};
+```
+
+<p class="sitno">Skup: element je ujedno ključ, poredi se samo sa <code>&lt;</code>. Kopiranje je zabranjeno: dva objekta bi delila iste čvorove.</p>
+
+---
+
+<!-- [25] Pretraga -->
+<!-- .slide: data-auto-animate -->
+## `sadrzi(7)`
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="pr" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/></svg><div class="cv " data-id="prk8" style="left:331px;top:5px">8</div><div class="cv " data-id="prk3" style="left:151px;top:91px">3</div><div class="cv " data-id="prk1" style="left:61px;top:177px">1</div><div class="cv " data-id="prk6" style="left:241px;top:177px">6</div><div class="cv " data-id="prk4" style="left:196px;top:263px">4</div><div class="cv " data-id="prk7" style="left:286px;top:263px">7</div><div class="cv " data-id="prk10" style="left:511px;top:91px">10</div><div class="cv " data-id="prk14" style="left:601px;top:177px">14</div><div class="ptr" data-id="prptr" style="left:323px;top:-3px"><span>cvor</span></div></div><div class="kor"><p><code>cvor</code> = koren, ključ 8.</p><p>$7 &lt; 8$ → idemo <b>levo</b>.</p><p>Desno od 8 su samo veći — ne gledamo ih.</p></div></div>
+
+---
+
+<!-- [26] Pretraga -->
+<!-- .slide: data-auto-animate -->
+## `sadrzi(7)`
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="pr" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5" class="hi"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/></svg><div class="cv " data-id="prk8" style="left:331px;top:5px">8</div><div class="cv " data-id="prk3" style="left:151px;top:91px">3</div><div class="cv " data-id="prk1" style="left:61px;top:177px">1</div><div class="cv " data-id="prk6" style="left:241px;top:177px">6</div><div class="cv " data-id="prk4" style="left:196px;top:263px">4</div><div class="cv " data-id="prk7" style="left:286px;top:263px">7</div><div class="cv l" data-id="prk10" style="left:511px;top:91px">10</div><div class="cv l" data-id="prk14" style="left:601px;top:177px">14</div><div class="ptr" data-id="prptr" style="left:143px;top:83px"><span>cvor</span></div></div><div class="kor"><p>Ključ 3.</p><p>$3 &lt; 7$ → idemo <b>desno</b>.</p><p>Levo podstablo od 3 otpada.</p></div></div>
+
+---
+
+<!-- [27] Pretraga -->
+<!-- .slide: data-auto-animate -->
+## `sadrzi(7)`
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="pr" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5" class="hi"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0" class="hi"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/></svg><div class="cv " data-id="prk8" style="left:331px;top:5px">8</div><div class="cv " data-id="prk3" style="left:151px;top:91px">3</div><div class="cv l" data-id="prk1" style="left:61px;top:177px">1</div><div class="cv " data-id="prk6" style="left:241px;top:177px">6</div><div class="cv " data-id="prk4" style="left:196px;top:263px">4</div><div class="cv " data-id="prk7" style="left:286px;top:263px">7</div><div class="cv l" data-id="prk10" style="left:511px;top:91px">10</div><div class="cv l" data-id="prk14" style="left:601px;top:177px">14</div><div class="ptr" data-id="prptr" style="left:233px;top:169px"><span>cvor</span></div></div><div class="kor"><p>Ključ 6.</p><p>$6 &lt; 7$ → idemo <b>desno</b>.</p></div></div>
+
+---
+
+<!-- [28] Pretraga -->
+<!-- .slide: data-auto-animate -->
+## `sadrzi(7)`
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="pr" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5" class="hi"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0" class="hi"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3" class="hi"/></svg><div class="cv " data-id="prk8" style="left:331px;top:5px">8</div><div class="cv " data-id="prk3" style="left:151px;top:91px">3</div><div class="cv l" data-id="prk1" style="left:61px;top:177px">1</div><div class="cv " data-id="prk6" style="left:241px;top:177px">6</div><div class="cv l" data-id="prk4" style="left:196px;top:263px">4</div><div class="cv g" data-id="prk7" style="left:286px;top:263px">7</div><div class="cv l" data-id="prk10" style="left:511px;top:91px">10</div><div class="cv l" data-id="prk14" style="left:601px;top:177px">14</div><div class="ptr" data-id="prptr" style="left:278px;top:255px"><span>cvor</span></div></div><div class="kor"><p>Ključ 7: ni $7 &lt; 7$, ni $7 &lt; 7$ — jednaki su.</p><p>Vraća <code>true</code>. Posećena 4 čvora od 8.</p></div></div>
+
+---
+
+<!-- [29] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+<div class="stuz" style="grid-template-columns:580px 1fr"><div class="stb" data-id="q5" style="width:560px;height:330px;"><svg class="iv" width="560" height="330" viewBox="0 0 560 330"><line x1="254.2" y1="47.3" x2="165.8" y2="92.7"/><line x1="305.8" y1="47.3" x2="394.2" y2="92.7"/><line x1="119.8" y1="126.8" x2="90.2" y2="157.2"/><line x1="160.2" y1="126.8" x2="189.8" y2="157.2"/><line x1="440.2" y1="126.8" x2="469.8" y2="157.2"/><line x1="197.3" y1="204.1" x2="187.7" y2="223.9"/><line x1="222.7" y1="204.1" x2="232.3" y2="223.9"/></svg><div class="cv " data-id="q5k8" style="left:251px;top:5px">8</div><div class="cv " data-id="q5k3" style="left:111px;top:77px">3</div><div class="cv " data-id="q5k1" style="left:41px;top:149px">1</div><div class="cv " data-id="q5k6" style="left:181px;top:149px">6</div><div class="cv " data-id="q5k4" style="left:146px;top:221px">4</div><div class="cv " data-id="q5k7" style="left:216px;top:221px">7</div><div class="cv " data-id="q5k10" style="left:391px;top:77px">10</div><div class="cv " data-id="q5k14" style="left:461px;top:149px">14</div></div><div class="kor"><p>Koliko <b>čvorova</b> poseti <code>sadrzi(5)</code>?</p></div></div>
+
+<ul class="opcije">
+<li><b>A</b>8 — 5 nije u stablu, pa se gleda sve</li><li><b>B</b>4</li><li><b>C</b>3</li><li><b>D</b>5</li>
+</ul>
+
+---
+
+<!-- [30] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">B</span> — 4: redom 8, 3, 6, 4.
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="p5" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5" class="hi"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0" class="hi"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3" class="hi"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/><line x1="232.3" y1="320.1" x2="240.2" y2="349.9" class="gh"/></svg><div class="cv " data-id="p5k8" style="left:331px;top:5px">8</div><div class="cv " data-id="p5k3" style="left:151px;top:91px">3</div><div class="cv l" data-id="p5k1" style="left:61px;top:177px">1</div><div class="cv " data-id="p5k6" style="left:241px;top:177px">6</div><div class="cv " data-id="p5k4" style="left:196px;top:263px">4</div><div class="cv l" data-id="p5k7" style="left:286px;top:263px">7</div><div class="cv l" data-id="p5k10" style="left:511px;top:91px">10</div><div class="cv l" data-id="p5k14" style="left:601px;top:177px">14</div><div class="cv nul" data-id="p5nul" style="left:218px;top:349px"></div><div class="ptr" data-id="p5ptr" style="left:210px;top:341px"><span>cvor</span></div></div><div class="kor"><p>Od 4 desno: <code>nullptr</code>. Ako je 5 u stablu, morao bi biti baš tu — nije.</p><p>A je zabluda: ne gleda se celo stablo, nego <b>jedna putanja</b>.</p><p>D: <code>nullptr</code> nije čvor.</p></div></div>
+
+---
+
+<!-- [31] sadrzi -->
+## `sadrzi`
+
+```cpp [4|5-6|7-8|9-10|12]
+template <typename T>
+bool StabloPretrage<T>::sadrzi(const T&amp; x) const
+{
+    const Cvor* cvor = koren_;
+    while (cvor != nullptr) {
+        if (x < cvor->podatak)
+            cvor = cvor->levo;
+        else if (cvor->podatak < x)
+            cvor = cvor->desno;
+        else
+            return true;
+    }
+    return false;
+}
+```
+
+- U svakom koraku: ako je `x` u stablu, onda je u podstablu na koje pokazuje `cvor`.
+- Najviše $h+1$ čvorova, memorija $O(1)$.
+
+---
+
+<!-- [32] Umetanje: ideja -->
+## Umetanje: ideja
+
+- Isti put kao pretraga.
+- Naiđemo na jednak ključ → ne umećemo, vraćamo `false` (skup).
+- Stignemo do praznog podstabla → **tu** nastaje novi **list**, vraćamo `true`.
+
+<div class="okvir">Novi čvor je uvek list. Postojeći čvorovi ostaju na svojim mestima.</div>
+
+Gradimo stablo umetanjem redom: **8, 3, 10, 1, 6, 14, 4, 7**.
+
+---
+
+<!-- [33] Umetanje -->
+<!-- .slide: data-auto-animate -->
+## Umetanje: 8
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="um" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"></svg><div class="cv n" data-id="umk8" style="left:331px;top:5px">8</div></div><div class="kor"><p><code>umetni(8)</code></p><p>Prazno stablo: 8 postaje <b>koren</b>.</p></div></div>
+
+---
+
+<!-- [34] Umetanje -->
+<!-- .slide: data-auto-animate -->
+## Umetanje: 8, 3
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="um" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5" class="hi"/></svg><div class="cv " data-id="umk8" style="left:331px;top:5px">8</div><div class="cv n" data-id="umk3" style="left:151px;top:91px">3</div></div><div class="kor"><p><code>umetni(3)</code></p><p>$3 &lt; 8$ → levo. Prazno → novi list.</p></div></div>
+
+---
+
+<!-- [35] Umetanje -->
+<!-- .slide: data-auto-animate -->
+## Umetanje: 8, 3, 10
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="um" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5" class="hi"/></svg><div class="cv " data-id="umk8" style="left:331px;top:5px">8</div><div class="cv " data-id="umk3" style="left:151px;top:91px">3</div><div class="cv n" data-id="umk10" style="left:511px;top:91px">10</div></div><div class="kor"><p><code>umetni(10)</code></p><p>$10 &gt; 8$ → desno. Prazno → novi list.</p></div></div>
+
+---
+
+<!-- [36] Umetanje -->
+<!-- .slide: data-auto-animate -->
+## Umetanje: 8, 3, 10, 1
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="um" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5" class="hi"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0" class="hi"/></svg><div class="cv " data-id="umk8" style="left:331px;top:5px">8</div><div class="cv " data-id="umk3" style="left:151px;top:91px">3</div><div class="cv n" data-id="umk1" style="left:61px;top:177px">1</div><div class="cv " data-id="umk10" style="left:511px;top:91px">10</div></div><div class="kor"><p><code>umetni(1)</code></p><p>$1 &lt; 8$ → levo, $1 &lt; 3$ → levo. Prazno.</p></div></div>
+
+---
+
+<!-- [37] Umetanje -->
+<!-- .slide: data-auto-animate -->
+## Umetanje: 8, 3, 10, 1, 6
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="um" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5" class="hi"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0" class="hi"/></svg><div class="cv " data-id="umk8" style="left:331px;top:5px">8</div><div class="cv " data-id="umk3" style="left:151px;top:91px">3</div><div class="cv " data-id="umk1" style="left:61px;top:177px">1</div><div class="cv n" data-id="umk6" style="left:241px;top:177px">6</div><div class="cv " data-id="umk10" style="left:511px;top:91px">10</div></div><div class="kor"><p><code>umetni(6)</code></p><p>$6 &lt; 8$ → levo, $6 &gt; 3$ → desno. Prazno.</p></div></div>
+
+---
+
+<!-- [38] Umetanje -->
+<!-- .slide: data-auto-animate -->
+## Umetanje: 8, 3, 10, 1, 6, 14
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="um" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5" class="hi"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0" class="hi"/></svg><div class="cv " data-id="umk8" style="left:331px;top:5px">8</div><div class="cv " data-id="umk3" style="left:151px;top:91px">3</div><div class="cv " data-id="umk1" style="left:61px;top:177px">1</div><div class="cv " data-id="umk6" style="left:241px;top:177px">6</div><div class="cv " data-id="umk10" style="left:511px;top:91px">10</div><div class="cv n" data-id="umk14" style="left:601px;top:177px">14</div></div><div class="kor"><p><code>umetni(14)</code></p><p>$14 &gt; 8$ → desno, $14 &gt; 10$ → desno. Prazno.</p></div></div>
+
+---
+
+<!-- [39] Umetanje -->
+<!-- .slide: data-auto-animate -->
+## Umetanje: 8, 3, 10, 1, 6, 14, 4
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="um" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5" class="hi"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0" class="hi"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3" class="hi"/></svg><div class="cv " data-id="umk8" style="left:331px;top:5px">8</div><div class="cv " data-id="umk3" style="left:151px;top:91px">3</div><div class="cv " data-id="umk1" style="left:61px;top:177px">1</div><div class="cv " data-id="umk6" style="left:241px;top:177px">6</div><div class="cv n" data-id="umk4" style="left:196px;top:263px">4</div><div class="cv " data-id="umk10" style="left:511px;top:91px">10</div><div class="cv " data-id="umk14" style="left:601px;top:177px">14</div></div><div class="kor"><p><code>umetni(4)</code></p><p>$4 &lt; 8$, $4 &gt; 3$, $4 &lt; 6$ → levo od 6.</p></div></div>
+
+---
+
+<!-- [40] Umetanje 7 -->
+<!-- .slide: data-auto-animate -->
+## `umetni(7)`, korak po korak
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="u7" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/></svg><div class="cv " data-id="u7k8" style="left:331px;top:5px">8</div><div class="cv " data-id="u7k3" style="left:151px;top:91px">3</div><div class="cv " data-id="u7k1" style="left:61px;top:177px">1</div><div class="cv " data-id="u7k6" style="left:241px;top:177px">6</div><div class="cv " data-id="u7k4" style="left:196px;top:263px">4</div><div class="cv " data-id="u7k10" style="left:511px;top:91px">10</div><div class="cv " data-id="u7k14" style="left:601px;top:177px">14</div><div class="ptr" data-id="u7ptr" style="left:323px;top:-3px"><span>cvor</span></div></div><div class="kor"><p><code>umetni(7)</code>, <code>cvor</code> = koren.</p><p>$7 &lt; 8$ → levo.</p></div></div>
+
+---
+
+<!-- [41] Umetanje 7 -->
+<!-- .slide: data-auto-animate -->
+## `umetni(7)`, korak po korak
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="u7" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5" class="hi"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/></svg><div class="cv " data-id="u7k8" style="left:331px;top:5px">8</div><div class="cv " data-id="u7k3" style="left:151px;top:91px">3</div><div class="cv " data-id="u7k1" style="left:61px;top:177px">1</div><div class="cv " data-id="u7k6" style="left:241px;top:177px">6</div><div class="cv " data-id="u7k4" style="left:196px;top:263px">4</div><div class="cv " data-id="u7k10" style="left:511px;top:91px">10</div><div class="cv " data-id="u7k14" style="left:601px;top:177px">14</div><div class="ptr" data-id="u7ptr" style="left:143px;top:83px"><span>cvor</span></div></div><div class="kor"><p>$3 &lt; 7$ → desno.</p></div></div>
+
+---
+
+<!-- [42] Umetanje 7 -->
+<!-- .slide: data-auto-animate -->
+## `umetni(7)`, korak po korak
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="u7" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5" class="hi"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0" class="hi"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3" class="gh"/></svg><div class="cv " data-id="u7k8" style="left:331px;top:5px">8</div><div class="cv " data-id="u7k3" style="left:151px;top:91px">3</div><div class="cv " data-id="u7k1" style="left:61px;top:177px">1</div><div class="cv " data-id="u7k6" style="left:241px;top:177px">6</div><div class="cv " data-id="u7k4" style="left:196px;top:263px">4</div><div class="cv " data-id="u7k10" style="left:511px;top:91px">10</div><div class="cv " data-id="u7k14" style="left:601px;top:177px">14</div><div class="cv nul" data-id="u7nul" style="left:286px;top:263px"></div><div class="ptr" data-id="u7ptr" style="left:233px;top:169px"><span>cvor</span></div></div><div class="kor"><p>$6 &lt; 7$ → desno.</p><p>Desno od 6 je <code>nullptr</code>.</p></div></div>
+
+---
+
+<!-- [43] Umetanje 7 -->
+<!-- .slide: data-auto-animate -->
+## `umetni(7)`, korak po korak
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="u7" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5" class="hi"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0" class="hi"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3" class="hi"/></svg><div class="cv " data-id="u7k8" style="left:331px;top:5px">8</div><div class="cv " data-id="u7k3" style="left:151px;top:91px">3</div><div class="cv " data-id="u7k1" style="left:61px;top:177px">1</div><div class="cv " data-id="u7k6" style="left:241px;top:177px">6</div><div class="cv " data-id="u7k4" style="left:196px;top:263px">4</div><div class="cv n" data-id="u7k7" style="left:286px;top:263px">7</div><div class="cv " data-id="u7k10" style="left:511px;top:91px">10</div><div class="cv " data-id="u7k14" style="left:601px;top:177px">14</div><div class="ptr" data-id="u7ptr" style="left:278px;top:255px"><span>cvor</span></div></div><div class="kor"><p><code>cvor == nullptr</code>: pravi se novi čvor sa 7 i upisuje <b>u polje <code>desno</code> čvora 6</b>.</p><p>Uslovi na putanji: $7 &lt; 8$, $7 &gt; 3$, $7 &gt; 6$ — invarijanta važi.</p></div></div>
+
+---
+
+<!-- [44] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+U stablo sa slike (8, 3, 10, 1, 6, 14, 4, 7) umećemo **5**.
+
+Gde se nalazi novi čvor?
+
+<ul class="opcije">
+<li><b>A</b>desno dete čvora 4</li><li><b>B</b>levo dete čvora 6, između 4 i 6</li><li><b>C</b>levo dete čvora 7</li><li><b>D</b>desno dete čvora 3</li>
+</ul>
+
+---
+
+<!-- [45] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">A</span> — desno dete čvora 4.
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="a5" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5" class="hi"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0" class="hi"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3" class="hi"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/><line x1="232.3" y1="320.1" x2="240.2" y2="349.9" class="hi"/></svg><div class="cv " data-id="a5k8" style="left:331px;top:5px">8</div><div class="cv " data-id="a5k3" style="left:151px;top:91px">3</div><div class="cv " data-id="a5k1" style="left:61px;top:177px">1</div><div class="cv " data-id="a5k6" style="left:241px;top:177px">6</div><div class="cv " data-id="a5k4" style="left:196px;top:263px">4</div><div class="cv n" data-id="a5k5" style="left:218px;top:349px">5</div><div class="cv " data-id="a5k7" style="left:286px;top:263px">7</div><div class="cv " data-id="a5k10" style="left:511px;top:91px">10</div><div class="cv " data-id="a5k14" style="left:601px;top:177px">14</div></div><div class="kor"><p>$5 &lt; 8$, $5 &gt; 3$, $5 &lt; 6$, $5 &gt; 4$ → desno od 4.</p><p>B je zabluda: novi čvor se ne umeće <b>između</b> postojećih — uvek je list.</p><p>Visina je sada 4.</p></div></div>
+
+---
+
+<!-- [46] Referenca na pokazivač -->
+## Kako povezati novi list?
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="rf" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3" class="gh"/></svg><div class="cv " data-id="rfk8" style="left:331px;top:5px">8</div><div class="cv " data-id="rfk3" style="left:151px;top:91px">3</div><div class="cv " data-id="rfk1" style="left:61px;top:177px">1</div><div class="cv " data-id="rfk6" style="left:241px;top:177px">6</div><div class="cv " data-id="rfk4" style="left:196px;top:263px">4</div><div class="cv " data-id="rfk10" style="left:511px;top:91px">10</div><div class="cv " data-id="rfk14" style="left:601px;top:177px">14</div><div class="cv nul" data-id="rfnul" style="left:286px;top:263px"></div><div class="lbl ac" style="left:351px;top:278px">ovde upisati adresu</div></div><div class="kor"><p>Kad stignemo do <code>nullptr</code>, treba izmeniti <b>polje u strukturi</b>: <code>desno</code> čvora 6 (ili <code>koren_</code>, ako je stablo prazno).</p><p>Lokalna kopija pokazivača tu ne pomaže.</p><p>Rešenje: parametar <code>Cvor*&amp; cvor</code> — <b>referenca na pokazivač</b>, drugo ime za to polje.</p></div></div>
+
+---
+
+<!-- [47] Pišemo zajedno: umetni -->
+<span class="oznaka p">Pišemo zajedno</span>
+
+## `umetni(Cvor*& cvor, x)` (fajl `demo_08.cpp`)
+
+```cpp
+template <typename T>
+bool StabloPretrage<T>::umetni(Cvor*&amp; cvor, const T&amp; x)
+{
+    // TODO uzivo
+}
+```
+
+Kada je `cvor == nullptr`? Šta se tada upisuje — i gde? Kuda dalje?
+
+<p class="sitno">Javna <code>umetni(x)</code> je gotova: poziva <code>umetni(koren_, x)</code> i povećava <code>velicina_</code>.</p>
+
+---
+
+<!-- [48] umetni: gotov kod -->
+<!-- .slide: class="mali" -->
+## `umetni`
+
+```cpp [2|4-7|9-12|13]
+template <typename T>
+bool StabloPretrage<T>::umetni(Cvor*&amp; cvor, const T&amp; x)
+{
+    if (cvor == nullptr) {
+        cvor = new Cvor{x};
+        return true;
+    }
+
+    if (x < cvor->podatak)
+        return umetni(cvor->levo, x);
+    if (cvor->podatak < x)
+        return umetni(cvor->desno, x);
+    return false;
+}
+```
+
+- Prvi poziv: `cvor` je drugo ime za `koren_`. Rekurzivni: za `cvor->levo` ili `cvor->desno`.
+- `new Cvor{x}`: oba pokazivača dobijaju `nullptr`.
+
+---
+
+<!-- [49] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+Student je u `umetni` izostavio `&`:
+
+```cpp
+bool umetni(Cvor* cvor, const T&amp; x)   // ostalo isto
+```
+
+```cpp
+StabloPretrage<int> s;
+s.umetni(8); s.umetni(3); s.umetni(8);
+std::cout << s.sadrzi(8);
+```
+
+Šta ispisuje program?
+
+<ul class="opcije">
+<li><b>A</b><code>1</code></li><li><b>B</b><code>0</code></li>
+</ul>
+
+---
+
+<!-- [50] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">B</span> — `0`.
+
+- `cvor` je **kopija** od `koren_`. Novi čvor se upiše u kopiju, a `koren_` ostaje `nullptr`.
+- Stablo je uvek prazno: svaki poziv „uspe" i vraća `true` — i drugo umetanje 8.
+- Svi čvorovi **cure**: sanitajzer prijavljuje 3 alokacije.
+
+<p class="sitno">Prevodi se bez upozorenja — <code>Cvor*</code> i <code>Cvor*&amp;</code> su oba ispravni tipovi parametra.</p>
+
+---
+
+<!-- [51] Dubina rekurzije -->
+## Rekurzija u stablu: koliko duboko?
+
+Lista (glava 5): rekurzija odbačena — broj aktivnih poziva = **dužina liste**, a stek od 8 MiB prima oko 260 hiljada poziva.
+
+Stablo: broj aktivnih poziva = dužina **putanje** $\le h + 2$.
+
+| $n = 10^6$ | visina | aktivnih poziva |
+| --- | ---: | ---: |
+| najbolji slučaj | 19 | 21 |
+| lanac | 999 999 | $10^6$ — **pada** |
+
+<div class="okvir">Rekurzija je bezbedna kad god je visina logaritamska. Kada nije — blok 3.</div>
+
+---
+
+<!-- [52] Blok 1 — ukratko -->
+## Blok 1 — ukratko
+
+- Stablo: koren, deca, listovi, podstabla. Dubina i visina broje **grane**; prazno stablo ima visinu $-1$.
+- $\lfloor \log_2 n \rfloor \le h \le n - 1$.
+- **Invarijanta**: levo su svi manji, desno svi veći — za **sve** potomke.
+- `sadrzi` i `umetni` idu **jednom putanjom**: $O(h + 1)$. Novi čvor je uvek list.
+- `Cvor*& cvor` je drugo ime za polje koje treba izmeniti.
+
+<p class="sitno">U knjizi: „Stablo i osnovni pojmovi", „Reprezentacija i invarijanta", „Pretraga i umetanje".</p>
+
+---
+
+<!-- [53] Plan -->
+## Plan
+
+<ol class="mapa">
+<li class="gotovo">1. Stablo, invarijanta, pretraga i umetanje</li>
+<li class="sad">2. Obilasci stabla</li>
+<li class="">3. Brisanje, složenost, degenerisano stablo</li>
+</ol>
+
+---
+
+<!-- [54] Obilazak stabla -->
+## Obilazak stabla (eng. *tree traversal*)
+
+Pretraga ide jednom putanjom. Ali nekad treba **ceo** stablo:
+
+- ispis svih elemenata;
+- visina, broj čvorova, zbir…;
+- oslobađanje memorije (destruktor).
+
+Obilazak: svaki čvor obrađuje se **tačno jednom**, nekim redosledom.
+
+| | |
+| --- | --- |
+| **u dubinu** (eng. *depth-first*) | jedno podstablo ceo, pa drugo |
+| **u širinu** (eng. *breadth-first*) | nivo po nivo |
+
+<p class="sitno">Obilasci važe za svako binarno stablo, ne samo za stablo pretrage.</p>
+
+---
+
+<!-- [55] Tri obilaska u dubinu -->
+## Tri obilaska u dubinu
+
+Levo podstablo uvek pre desnog. Pitanje je samo: **kada koren**?
+
+| obilazak | redosled | primer primene |
+| --- | --- | --- |
+| prefiksni (eng. *preorder*) | **K**, L, D | roditelj se ispisuje pre dece |
+| infiksni (eng. *inorder*) | L, **K**, D | ispis stabla pretrage **rastuće** |
+| postfiksni (eng. *postorder*) | L, D, **K** | oslobađanje: prvo deca, pa čvor |
+
+L i D su obilasci **celog** levog i desnog podstabla — rekurzivno.
+
+---
+
+<!-- [56] ispisi_inorder -->
+## Infiksni obilazak
+
+```cpp [5-6|8|9|10]
+template <typename T>
+void StabloPretrage<T>::ispisi_inorder(const Cvor* cvor,
+                                       std::ostream&amp; izlaz) const
+{
+    if (cvor == nullptr)
+        return;
+
+    ispisi_inorder(cvor->levo, izlaz);
+    izlaz << cvor->podatak << ' ';
+    ispisi_inorder(cvor->desno, izlaz);
+}
+```
+
+- Javna `ispisi_inorder(izlaz)` poziva ovu za `koren_`.
+- Redosled određuje **položaj ispisa** u odnosu na dva poziva. Ispis ispred prvog poziva → prefiksni.
+
+---
+
+<!-- [57] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+Stablo nastalo umetanjem 8, 3, 10, 1, 6, 14, 4, 7.
+
+<div class="stuz" style="grid-template-columns:580px 1fr"><div class="stb" data-id="qp" style="width:560px;height:330px;"><svg class="iv" width="560" height="330" viewBox="0 0 560 330"><line x1="254.2" y1="47.3" x2="165.8" y2="92.7"/><line x1="305.8" y1="47.3" x2="394.2" y2="92.7"/><line x1="119.8" y1="126.8" x2="90.2" y2="157.2"/><line x1="160.2" y1="126.8" x2="189.8" y2="157.2"/><line x1="440.2" y1="126.8" x2="469.8" y2="157.2"/><line x1="197.3" y1="204.1" x2="187.7" y2="223.9"/><line x1="222.7" y1="204.1" x2="232.3" y2="223.9"/></svg><div class="cv " data-id="qpk8" style="left:251px;top:5px">8</div><div class="cv " data-id="qpk3" style="left:111px;top:77px">3</div><div class="cv " data-id="qpk1" style="left:41px;top:149px">1</div><div class="cv " data-id="qpk6" style="left:181px;top:149px">6</div><div class="cv " data-id="qpk4" style="left:146px;top:221px">4</div><div class="cv " data-id="qpk7" style="left:216px;top:221px">7</div><div class="cv " data-id="qpk10" style="left:391px;top:77px">10</div><div class="cv " data-id="qpk14" style="left:461px;top:149px">14</div></div><div class="kor"><p>Šta ispisuje <b>prefiksni</b> obilazak?</p></div></div>
+
+<ul class="opcije">
+<li><b>A</b><code>8 3 1 6 4 7 10 14</code></li><li><b>B</b><code>8 3 10 1 6 14 4 7</code></li><li><b>C</b><code>1 3 4 6 7 8 10 14</code></li><li><b>D</b><code>1 4 7 6 3 14 10 8</code></li>
+</ul>
+
+---
+
+<!-- [58] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">A</span> — `8 3 1 6 4 7 10 14`.
+
+Koren, pa **celo** levo podstablo (3 1 6 4 7), pa celo desno (10 14).
+
+| obilazak | redosled |
+| --- | --- |
+| prefiksni | `8 3 1 6 4 7 10 14` |
+| infiksni | `1 3 4 6 7 8 10 14` — **C** |
+| postfiksni | `1 4 7 6 3 14 10 8` — **D** |
+| po nivoima | `8 3 10 1 6 14 4 7` — **B** |
+
+<p class="sitno">B je i redosled umetanja: prefiksni nije isto što i „redom kako smo ubacivali".</p>
+
+---
+
+<!-- [59] Zašto infiksni daje sortirano -->
+## Zašto infiksni daje rastući redosled?
+
+Indukcija po strukturi stabla:
+
+- prazno stablo: ništa se ne ispisuje — tačno;
+- infiksni obilazak levog podstabla: rastuće, i svi su **manji** od korena;
+- zatim koren;
+- infiksni obilazak desnog: rastuće, i svi su **veći** od korena.
+
+<div class="okvir">
+
+L (rastuće, svi $&lt; k$) · $k$ · D (rastuće, svi $&gt; k$) = rastuće.
+
+</div>
+
+Zato `std::set` daje elemente sortirane.
+
+---
+
+<!-- [60] Projekcija -->
+<!-- .slide: data-auto-animate -->
+## Pogled odozgo
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="rk" style="width:720px;height:430px;"><svg class="iv" width="720" height="430" viewBox="0 0 720 430"><line x1="461.9" y1="41.0" x2="174.1" y2="113.0"/><line x1="510.5" y1="54.5" x2="555.5" y2="99.5"/><line x1="125.5" y1="140.5" x2="80.5" y2="185.5"/><line x1="171.9" y1="133.0" x2="292.1" y2="193.0"/><line x1="596.5" y1="140.5" x2="641.5" y2="185.5"/><line x1="297.5" y1="226.5" x2="252.5" y2="271.5"/><line x1="338.5" y1="226.5" x2="383.5" y2="271.5"/></svg><div class="cv " data-id="rkk8" style="left:461px;top:5px">8</div><div class="cv " data-id="rkk3" style="left:117px;top:91px">3</div><div class="cv " data-id="rkk1" style="left:31px;top:177px">1</div><div class="cv " data-id="rkk6" style="left:289px;top:177px">6</div><div class="cv " data-id="rkk4" style="left:203px;top:263px">4</div><div class="cv " data-id="rkk7" style="left:375px;top:263px">7</div><div class="cv " data-id="rkk10" style="left:547px;top:91px">10</div><div class="cv " data-id="rkk14" style="left:633px;top:177px">14</div></div><div class="kor"><p>Isto stablo, svaki čvor nacrtan tačno iznad svog mesta u sortiranom nizu.</p><p>Levo podstablo je uvek <b>levo</b> od čvora, desno — desno.</p></div></div>
+
+---
+
+<!-- [61] Projekcija -->
+<!-- .slide: data-auto-animate -->
+## Pogled odozgo
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="rk" style="width:720px;height:430px;"><svg class="iv" width="720" height="430" viewBox="0 0 720 430"></svg><div class="cv " data-id="rkk8" style="left:461px;top:351px">8</div><div class="cv " data-id="rkk3" style="left:117px;top:351px">3</div><div class="cv " data-id="rkk1" style="left:31px;top:351px">1</div><div class="cv " data-id="rkk6" style="left:289px;top:351px">6</div><div class="cv " data-id="rkk4" style="left:203px;top:351px">4</div><div class="cv " data-id="rkk7" style="left:375px;top:351px">7</div><div class="cv " data-id="rkk10" style="left:547px;top:351px">10</div><div class="cv " data-id="rkk14" style="left:633px;top:351px">14</div></div><div class="kor"><p>Spustimo čvorove na pod: sortiran niz.</p><p>Infiksni obilazak čita čvorove <b>sleva nadesno</b>.</p></div></div>
+
+---
+
+<!-- [62] Postfiksni i destruktor -->
+<!-- .slide: class="mali" -->
+## Postfiksni obilazak: destruktor
+
+```cpp [4-5|7-8|9|12-15]
+template <typename T>
+void StabloPretrage<T>::unisti(Cvor* cvor)
+{
+    if (cvor == nullptr)
+        return;
+
+    unisti(cvor->levo);
+    unisti(cvor->desno);
+    delete cvor;
+}
+
+template <typename T>
+StabloPretrage<T>::~StabloPretrage()
+{
+    unisti(koren_);
+}
+```
+
+- `levo` i `desno` moraju biti dostupni dok se preko njih ide — zato čvor **poslednji**.
+
+---
+
+<!-- [63] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+Student je destruktoru „skratio posao":
+
+```cpp
+void unisti(Cvor* cvor)
+{
+    if (cvor == nullptr)
+        return;
+    delete cvor;
+    unisti(cvor->levo);
+    unisti(cvor->desno);
+}
+```
+
+Šta je problem?
+
+<ul class="opcije">
+<li><b>A</b>curenje memorije</li><li><b>B</b>čita se oslobođena memorija</li><li><b>C</b>beskonačna rekurzija</li><li><b>D</b>nema problema — redosled brisanja nije bitan</li>
+</ul>
+
+---
+
+<!-- [64] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">B</span> — posle `delete cvor` čita se `cvor->levo`.
+
+- To je nedefinisano ponašanje: program može da radi, da padne ili da obriše pogrešnu memoriju.
+- Kod nas (bez sanitajzera) na stablu iz knjige: *Segmentation fault*.
+- Sa `-fsanitize=address`: `heap-use-after-free`.
+
+<p class="sitno">„Radi kod mene" ništa ne dokazuje — zato sanitajzer.</p>
+
+---
+
+<!-- [65] Visina -->
+## Visina: isti oblik kao postfiksni
+
+```cpp [4-5|7]
+template <typename T>
+int StabloPretrage<T>::visina(const Cvor* cvor) const
+{
+    if (cvor == nullptr)
+        return -1;
+
+    return 1 + std::max(visina(cvor->levo), visina(cvor->desno));
+}
+```
+
+- Prazno stablo → početna vrednost. Ostalo → kombinacija rezultata za levo i desno.
+- Isti obrazac: broj čvorova, zbir, broj listova…
+- Vreme $O(n)$, stek $O(h+1)$.
+
+---
+
+<!-- [66] Zamka -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Zamka</span>
+
+
+U funkciji `visina` umesto `return -1;` piše `return 0;`.
+
+Šta funkcija sada vraća?
+
+<ul class="opcije">
+<li><b>A</b>isto kao pre</li><li><b>B</b>za 1 više, za svako neprazno stablo</li><li><b>C</b>0, za svako stablo</li><li><b>D</b>za 1 više, ali samo za listove</li>
+</ul>
+
+---
+
+<!-- [67] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">B</span> — za 1 više: broji **čvorove** na najdužoj putanji, a ne grane.
+
+- List: $1 + \max(0, 0) = 1$ umesto 0. Greška se prenosi do korena.
+- Za stablo iz knjige: 4 umesto 3 (provereno).
+
+<p class="sitno">Obe definicije postoje u literaturi. Važno je da su formula i početna vrednost usklađene.</p>
+
+---
+
+<!-- [68] Bez rekurzije: prefiksni -->
+<!-- .slide: class="mali" -->
+## Prefiksni obilazak sa stekom
+
+```cpp [7-8|10-13|15-18]
+template <typename T>
+void StabloPretrage<T>::ispisi_preorder_iterativno(std::ostream&amp; izlaz) const
+{
+    if (koren_ == nullptr)
+        return;
+
+    std::stack<const Cvor*> stek;
+    stek.push(koren_);
+
+    while (!stek.empty()) {
+        const Cvor* cvor = stek.top();
+        stek.pop();
+        izlaz << cvor->podatak << ' ';
+
+        if (cvor->desno != nullptr)
+            stek.push(cvor->desno);
+        if (cvor->levo != nullptr)
+            stek.push(cvor->levo);
+    }
+}
+```
+
+<p class="sitno">Na steku su koreni podstabala koja tek treba obići. To je DFS iz glave 5 — ali bez „posećenih": do svakog čvora vodi jedna putanja.</p>
+
+---
+
+<!-- [69] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+U `ispisi_preorder_iterativno` zamenimo redosled: na stek se prvo stavlja **levo**, pa **desno** dete.
+
+Šta se ispisuje za stablo iz knjige?
+
+<ul class="opcije">
+<li><b>A</b><code>8 3 1 6 4 7 10 14</code> — isto</li><li><b>B</b><code>8 10 14 3 6 7 4 1</code></li><li><b>C</b><code>8 10 3 14 6 1 7 4</code></li><li><b>D</b><code>14 10 7 6 4 3 1 8</code></li>
+</ul>
+
+---
+
+<!-- [70] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">B</span> — `8 10 14 3 6 7 4 1` (provereno).
+
+- Stek: poslednje stavljeno izlazi prvo. Sada je to **desno** dete.
+- Dobija se redosled K, **D**, L — ogledalo prefiksnog.
+- C je obilazak po nivoima zdesna — to bi dao red, ne stek.
+
+<p class="sitno">Zato se u knjizi desno dete stavlja prvo.</p>
+
+---
+
+<!-- [71] Bez rekurzije: infiksni -->
+<!-- .slide: class="mali" -->
+## Infiksni obilazak sa stekom
+
+```cpp [4-5|7-11|13-16|7]
+template <typename T>
+void StabloPretrage<T>::ispisi_inorder_iterativno(std::ostream&amp; izlaz) const
+{
+    std::stack<const Cvor*> stek;
+    const Cvor* cvor = koren_;
+
+    while (cvor != nullptr || !stek.empty()) {
+        while (cvor != nullptr) {
+            stek.push(cvor);
+            cvor = cvor->levo;
+        }
+
+        cvor = stek.top();
+        stek.pop();
+        izlaz << cvor->podatak << ' ';
+        cvor = cvor->desno;
+    }
+}
+```
+
+<p class="sitno">Na steku su čvorovi čiji ispis <b>predstoji</b>: ušli smo u njihovo levo podstablo, ali ga još nismo završili.</p>
+
+---
+
+<!-- [72] Infiksni sa stekom -->
+<!-- .slide: data-auto-animate -->
+## Infiksni obilazak sa stekom
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="is" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/></svg><div class="cv h2" data-id="isk8" style="left:331px;top:5px">8</div><div class="cv " data-id="isk3" style="left:151px;top:91px">3</div><div class="cv " data-id="isk1" style="left:61px;top:177px">1</div><div class="cv " data-id="isk6" style="left:241px;top:177px">6</div><div class="cv " data-id="isk4" style="left:196px;top:263px">4</div><div class="cv " data-id="isk7" style="left:286px;top:263px">7</div><div class="cv " data-id="isk10" style="left:511px;top:91px">10</div><div class="cv " data-id="isk14" style="left:601px;top:177px">14</div><div class="ptr" data-id="isptr" style="left:143px;top:83px"><span>cvor</span></div></div><div class="kor"><p class="kor-k">korak 1 / 16</p><p>push(8), <code>cvor</code> = levo = 3</p><div class="niz kut"><span class="ime">stek:</span><span class="c " data-id="is8">8</span></div><p class="sitno">vrh steka je desno</p><p>izlaz: <code>—</code></p></div></div>
+
+---
+
+<!-- [73] Infiksni sa stekom -->
+<!-- .slide: data-auto-animate -->
+## Infiksni obilazak sa stekom
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="is" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/></svg><div class="cv h2" data-id="isk8" style="left:331px;top:5px">8</div><div class="cv h2" data-id="isk3" style="left:151px;top:91px">3</div><div class="cv " data-id="isk1" style="left:61px;top:177px">1</div><div class="cv " data-id="isk6" style="left:241px;top:177px">6</div><div class="cv " data-id="isk4" style="left:196px;top:263px">4</div><div class="cv " data-id="isk7" style="left:286px;top:263px">7</div><div class="cv " data-id="isk10" style="left:511px;top:91px">10</div><div class="cv " data-id="isk14" style="left:601px;top:177px">14</div><div class="ptr" data-id="isptr" style="left:53px;top:169px"><span>cvor</span></div></div><div class="kor"><p class="kor-k">korak 2 / 16</p><p>push(3), <code>cvor</code> = levo = 1</p><div class="niz kut"><span class="ime">stek:</span><span class="c " data-id="is8">8</span><span class="c " data-id="is3">3</span></div><p class="sitno">vrh steka je desno</p><p>izlaz: <code>—</code></p></div></div>
+
+---
+
+<!-- [74] Infiksni sa stekom -->
+<!-- .slide: data-auto-animate -->
+## Infiksni obilazak sa stekom
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="is" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/><line x1="76.6" y1="231.7" x2="58.4" y2="266.3" class="gh"/></svg><div class="cv h2" data-id="isk8" style="left:331px;top:5px">8</div><div class="cv h2" data-id="isk3" style="left:151px;top:91px">3</div><div class="cv h2" data-id="isk1" style="left:61px;top:177px">1</div><div class="cv " data-id="isk6" style="left:241px;top:177px">6</div><div class="cv " data-id="isk4" style="left:196px;top:263px">4</div><div class="cv " data-id="isk7" style="left:286px;top:263px">7</div><div class="cv " data-id="isk10" style="left:511px;top:91px">10</div><div class="cv " data-id="isk14" style="left:601px;top:177px">14</div><div class="cv nul" data-id="isnul" style="left:16px;top:263px"></div><div class="ptr" data-id="isptr" style="left:8px;top:255px"><span>cvor</span></div></div><div class="kor"><p class="kor-k">korak 3 / 16</p><p>push(1), <code>cvor</code> = levo = <code>nullptr</code></p><div class="niz kut"><span class="ime">stek:</span><span class="c " data-id="is8">8</span><span class="c " data-id="is3">3</span><span class="c " data-id="is1">1</span></div><p class="sitno">vrh steka je desno</p><p>izlaz: <code>—</code></p></div></div>
+
+---
+
+<!-- [75] Infiksni sa stekom -->
+<!-- .slide: data-auto-animate -->
+## Infiksni obilazak sa stekom
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="is" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/><line x1="103.4" y1="231.7" x2="121.6" y2="266.3" class="gh"/></svg><div class="cv h2" data-id="isk8" style="left:331px;top:5px">8</div><div class="cv h2" data-id="isk3" style="left:151px;top:91px">3</div><div class="cv g" data-id="isk1" style="left:61px;top:177px">1</div><div class="cv " data-id="isk6" style="left:241px;top:177px">6</div><div class="cv " data-id="isk4" style="left:196px;top:263px">4</div><div class="cv " data-id="isk7" style="left:286px;top:263px">7</div><div class="cv " data-id="isk10" style="left:511px;top:91px">10</div><div class="cv " data-id="isk14" style="left:601px;top:177px">14</div><div class="cv nul" data-id="isnul" style="left:106px;top:263px"></div><div class="ptr" data-id="isptr" style="left:98px;top:255px"><span>cvor</span></div></div><div class="kor"><p class="kor-k">korak 4 / 16</p><p>pop → ispis <b>1</b>, <code>cvor</code> = desno od 1 = <code>nullptr</code></p><div class="niz kut"><span class="ime">stek:</span><span class="c " data-id="is8">8</span><span class="c " data-id="is3">3</span></div><p class="sitno">vrh steka je desno</p><p>izlaz: <code>1</code></p></div></div>
+
+---
+
+<!-- [76] Infiksni sa stekom -->
+<!-- .slide: data-auto-animate -->
+## Infiksni obilazak sa stekom
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="is" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/></svg><div class="cv h2" data-id="isk8" style="left:331px;top:5px">8</div><div class="cv g" data-id="isk3" style="left:151px;top:91px">3</div><div class="cv g" data-id="isk1" style="left:61px;top:177px">1</div><div class="cv " data-id="isk6" style="left:241px;top:177px">6</div><div class="cv " data-id="isk4" style="left:196px;top:263px">4</div><div class="cv " data-id="isk7" style="left:286px;top:263px">7</div><div class="cv " data-id="isk10" style="left:511px;top:91px">10</div><div class="cv " data-id="isk14" style="left:601px;top:177px">14</div><div class="ptr" data-id="isptr" style="left:233px;top:169px"><span>cvor</span></div></div><div class="kor"><p class="kor-k">korak 5 / 16</p><p>pop → ispis <b>3</b>, <code>cvor</code> = desno od 3 = 6</p><div class="niz kut"><span class="ime">stek:</span><span class="c " data-id="is8">8</span></div><p class="sitno">vrh steka je desno</p><p>izlaz: <code>1 3</code></p></div></div>
+
+---
+
+<!-- [77] Infiksni sa stekom -->
+<!-- .slide: data-auto-animate -->
+## Infiksni obilazak sa stekom
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="is" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/></svg><div class="cv h2" data-id="isk8" style="left:331px;top:5px">8</div><div class="cv g" data-id="isk3" style="left:151px;top:91px">3</div><div class="cv g" data-id="isk1" style="left:61px;top:177px">1</div><div class="cv h2" data-id="isk6" style="left:241px;top:177px">6</div><div class="cv " data-id="isk4" style="left:196px;top:263px">4</div><div class="cv " data-id="isk7" style="left:286px;top:263px">7</div><div class="cv " data-id="isk10" style="left:511px;top:91px">10</div><div class="cv " data-id="isk14" style="left:601px;top:177px">14</div><div class="ptr" data-id="isptr" style="left:188px;top:255px"><span>cvor</span></div></div><div class="kor"><p class="kor-k">korak 6 / 16</p><p>push(6), <code>cvor</code> = levo = 4</p><div class="niz kut"><span class="ime">stek:</span><span class="c " data-id="is8">8</span><span class="c " data-id="is6">6</span></div><p class="sitno">vrh steka je desno</p><p>izlaz: <code>1 3</code></p></div></div>
+
+---
+
+<!-- [78] Infiksni sa stekom -->
+<!-- .slide: data-auto-animate -->
+## Infiksni obilazak sa stekom
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="is" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/><line x1="217.7" y1="320.1" x2="209.8" y2="349.9" class="gh"/></svg><div class="cv h2" data-id="isk8" style="left:331px;top:5px">8</div><div class="cv g" data-id="isk3" style="left:151px;top:91px">3</div><div class="cv g" data-id="isk1" style="left:61px;top:177px">1</div><div class="cv h2" data-id="isk6" style="left:241px;top:177px">6</div><div class="cv h2" data-id="isk4" style="left:196px;top:263px">4</div><div class="cv " data-id="isk7" style="left:286px;top:263px">7</div><div class="cv " data-id="isk10" style="left:511px;top:91px">10</div><div class="cv " data-id="isk14" style="left:601px;top:177px">14</div><div class="cv nul" data-id="isnul" style="left:174px;top:349px"></div><div class="ptr" data-id="isptr" style="left:166px;top:341px"><span>cvor</span></div></div><div class="kor"><p class="kor-k">korak 7 / 16</p><p>push(4), <code>cvor</code> = levo = <code>nullptr</code></p><div class="niz kut"><span class="ime">stek:</span><span class="c " data-id="is8">8</span><span class="c " data-id="is6">6</span><span class="c " data-id="is4">4</span></div><p class="sitno">vrh steka je desno</p><p>izlaz: <code>1 3</code></p></div></div>
+
+---
+
+<!-- [79] Infiksni sa stekom -->
+<!-- .slide: data-auto-animate -->
+## Infiksni obilazak sa stekom
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="is" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/><line x1="232.3" y1="320.1" x2="240.2" y2="349.9" class="gh"/></svg><div class="cv h2" data-id="isk8" style="left:331px;top:5px">8</div><div class="cv g" data-id="isk3" style="left:151px;top:91px">3</div><div class="cv g" data-id="isk1" style="left:61px;top:177px">1</div><div class="cv h2" data-id="isk6" style="left:241px;top:177px">6</div><div class="cv g" data-id="isk4" style="left:196px;top:263px">4</div><div class="cv " data-id="isk7" style="left:286px;top:263px">7</div><div class="cv " data-id="isk10" style="left:511px;top:91px">10</div><div class="cv " data-id="isk14" style="left:601px;top:177px">14</div><div class="cv nul" data-id="isnul" style="left:218px;top:349px"></div><div class="ptr" data-id="isptr" style="left:210px;top:341px"><span>cvor</span></div></div><div class="kor"><p class="kor-k">korak 8 / 16</p><p>pop → ispis <b>4</b>, <code>cvor</code> = <code>nullptr</code></p><div class="niz kut"><span class="ime">stek:</span><span class="c " data-id="is8">8</span><span class="c " data-id="is6">6</span></div><p class="sitno">vrh steka je desno</p><p>izlaz: <code>1 3 4</code></p></div></div>
+
+---
+
+<!-- [80] Infiksni sa stekom -->
+<!-- .slide: data-auto-animate -->
+## Infiksni obilazak sa stekom
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="is" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/></svg><div class="cv h2" data-id="isk8" style="left:331px;top:5px">8</div><div class="cv g" data-id="isk3" style="left:151px;top:91px">3</div><div class="cv g" data-id="isk1" style="left:61px;top:177px">1</div><div class="cv g" data-id="isk6" style="left:241px;top:177px">6</div><div class="cv g" data-id="isk4" style="left:196px;top:263px">4</div><div class="cv " data-id="isk7" style="left:286px;top:263px">7</div><div class="cv " data-id="isk10" style="left:511px;top:91px">10</div><div class="cv " data-id="isk14" style="left:601px;top:177px">14</div><div class="ptr" data-id="isptr" style="left:278px;top:255px"><span>cvor</span></div></div><div class="kor"><p class="kor-k">korak 9 / 16</p><p>pop → ispis <b>6</b>, <code>cvor</code> = desno od 6 = 7</p><div class="niz kut"><span class="ime">stek:</span><span class="c " data-id="is8">8</span></div><p class="sitno">vrh steka je desno</p><p>izlaz: <code>1 3 4 6</code></p></div></div>
+
+---
+
+<!-- [81] Infiksni sa stekom -->
+<!-- .slide: data-auto-animate -->
+## Infiksni obilazak sa stekom
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="is" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/><line x1="307.7" y1="320.1" x2="299.8" y2="349.9" class="gh"/></svg><div class="cv h2" data-id="isk8" style="left:331px;top:5px">8</div><div class="cv g" data-id="isk3" style="left:151px;top:91px">3</div><div class="cv g" data-id="isk1" style="left:61px;top:177px">1</div><div class="cv g" data-id="isk6" style="left:241px;top:177px">6</div><div class="cv g" data-id="isk4" style="left:196px;top:263px">4</div><div class="cv h2" data-id="isk7" style="left:286px;top:263px">7</div><div class="cv " data-id="isk10" style="left:511px;top:91px">10</div><div class="cv " data-id="isk14" style="left:601px;top:177px">14</div><div class="cv nul" data-id="isnul" style="left:264px;top:349px"></div><div class="ptr" data-id="isptr" style="left:256px;top:341px"><span>cvor</span></div></div><div class="kor"><p class="kor-k">korak 10 / 16</p><p>push(7), <code>cvor</code> = levo = <code>nullptr</code></p><div class="niz kut"><span class="ime">stek:</span><span class="c " data-id="is8">8</span><span class="c " data-id="is7">7</span></div><p class="sitno">vrh steka je desno</p><p>izlaz: <code>1 3 4 6</code></p></div></div>
+
+---
+
+<!-- [82] Infiksni sa stekom -->
+<!-- .slide: data-auto-animate -->
+## Infiksni obilazak sa stekom
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="is" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/><line x1="322.3" y1="320.1" x2="330.2" y2="349.9" class="gh"/></svg><div class="cv h2" data-id="isk8" style="left:331px;top:5px">8</div><div class="cv g" data-id="isk3" style="left:151px;top:91px">3</div><div class="cv g" data-id="isk1" style="left:61px;top:177px">1</div><div class="cv g" data-id="isk6" style="left:241px;top:177px">6</div><div class="cv g" data-id="isk4" style="left:196px;top:263px">4</div><div class="cv g" data-id="isk7" style="left:286px;top:263px">7</div><div class="cv " data-id="isk10" style="left:511px;top:91px">10</div><div class="cv " data-id="isk14" style="left:601px;top:177px">14</div><div class="cv nul" data-id="isnul" style="left:308px;top:349px"></div><div class="ptr" data-id="isptr" style="left:300px;top:341px"><span>cvor</span></div></div><div class="kor"><p class="kor-k">korak 11 / 16</p><p>pop → ispis <b>7</b>, <code>cvor</code> = <code>nullptr</code></p><div class="niz kut"><span class="ime">stek:</span><span class="c " data-id="is8">8</span></div><p class="sitno">vrh steka je desno</p><p>izlaz: <code>1 3 4 6 7</code></p></div></div>
+
+---
+
+<!-- [83] Infiksni sa stekom -->
+<!-- .slide: data-auto-animate -->
+## Infiksni obilazak sa stekom
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="is" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/></svg><div class="cv g" data-id="isk8" style="left:331px;top:5px">8</div><div class="cv g" data-id="isk3" style="left:151px;top:91px">3</div><div class="cv g" data-id="isk1" style="left:61px;top:177px">1</div><div class="cv g" data-id="isk6" style="left:241px;top:177px">6</div><div class="cv g" data-id="isk4" style="left:196px;top:263px">4</div><div class="cv g" data-id="isk7" style="left:286px;top:263px">7</div><div class="cv " data-id="isk10" style="left:511px;top:91px">10</div><div class="cv " data-id="isk14" style="left:601px;top:177px">14</div><div class="ptr" data-id="isptr" style="left:503px;top:83px"><span>cvor</span></div></div><div class="kor"><p class="kor-k">korak 12 / 16</p><p>pop → ispis <b>8</b>, <code>cvor</code> = desno od 8 = 10</p><div class="niz kut"><span class="ime">stek:</span><span class="prazno">prazan</span></div><p class="sitno">vrh steka je desno</p><p>izlaz: <code>1 3 4 6 7 8</code></p></div></div>
+
+---
+
+<!-- [84] Infiksni sa stekom -->
+<!-- .slide: data-auto-animate -->
+## Infiksni obilazak sa stekom
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="is" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/><line x1="519.0" y1="140.0" x2="471.0" y2="186.0" class="gh"/></svg><div class="cv g" data-id="isk8" style="left:331px;top:5px">8</div><div class="cv g" data-id="isk3" style="left:151px;top:91px">3</div><div class="cv g" data-id="isk1" style="left:61px;top:177px">1</div><div class="cv g" data-id="isk6" style="left:241px;top:177px">6</div><div class="cv g" data-id="isk4" style="left:196px;top:263px">4</div><div class="cv g" data-id="isk7" style="left:286px;top:263px">7</div><div class="cv h2" data-id="isk10" style="left:511px;top:91px">10</div><div class="cv " data-id="isk14" style="left:601px;top:177px">14</div><div class="cv nul" data-id="isnul" style="left:421px;top:177px"></div><div class="ptr" data-id="isptr" style="left:413px;top:169px"><span>cvor</span></div></div><div class="kor"><p class="kor-k">korak 13 / 16</p><p>push(10), <code>cvor</code> = levo = <code>nullptr</code></p><div class="niz kut"><span class="ime">stek:</span><span class="c " data-id="is10">10</span></div><p class="sitno">vrh steka je desno</p><p>izlaz: <code>1 3 4 6 7 8</code></p></div></div>
+
+---
+
+<!-- [85] Infiksni sa stekom -->
+<!-- .slide: data-auto-animate -->
+## Infiksni obilazak sa stekom
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="is" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/></svg><div class="cv g" data-id="isk8" style="left:331px;top:5px">8</div><div class="cv g" data-id="isk3" style="left:151px;top:91px">3</div><div class="cv g" data-id="isk1" style="left:61px;top:177px">1</div><div class="cv g" data-id="isk6" style="left:241px;top:177px">6</div><div class="cv g" data-id="isk4" style="left:196px;top:263px">4</div><div class="cv g" data-id="isk7" style="left:286px;top:263px">7</div><div class="cv g" data-id="isk10" style="left:511px;top:91px">10</div><div class="cv " data-id="isk14" style="left:601px;top:177px">14</div><div class="ptr" data-id="isptr" style="left:593px;top:169px"><span>cvor</span></div></div><div class="kor"><p class="kor-k">korak 14 / 16</p><p>pop → ispis <b>10</b>, <code>cvor</code> = desno = 14</p><div class="niz kut"><span class="ime">stek:</span><span class="prazno">prazan</span></div><p class="sitno">vrh steka je desno</p><p>izlaz: <code>1 3 4 6 7 8 10</code></p></div></div>
+
+---
+
+<!-- [86] Infiksni sa stekom -->
+<!-- .slide: data-auto-animate -->
+## Infiksni obilazak sa stekom
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="is" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/><line x1="616.6" y1="231.7" x2="598.4" y2="266.3" class="gh"/></svg><div class="cv g" data-id="isk8" style="left:331px;top:5px">8</div><div class="cv g" data-id="isk3" style="left:151px;top:91px">3</div><div class="cv g" data-id="isk1" style="left:61px;top:177px">1</div><div class="cv g" data-id="isk6" style="left:241px;top:177px">6</div><div class="cv g" data-id="isk4" style="left:196px;top:263px">4</div><div class="cv g" data-id="isk7" style="left:286px;top:263px">7</div><div class="cv g" data-id="isk10" style="left:511px;top:91px">10</div><div class="cv h2" data-id="isk14" style="left:601px;top:177px">14</div><div class="cv nul" data-id="isnul" style="left:556px;top:263px"></div><div class="ptr" data-id="isptr" style="left:548px;top:255px"><span>cvor</span></div></div><div class="kor"><p class="kor-k">korak 15 / 16</p><p>push(14), <code>cvor</code> = levo = <code>nullptr</code></p><div class="niz kut"><span class="ime">stek:</span><span class="c " data-id="is14">14</span></div><p class="sitno">vrh steka je desno</p><p>izlaz: <code>1 3 4 6 7 8 10</code></p></div></div>
+
+---
+
+<!-- [87] Infiksni sa stekom -->
+<!-- .slide: data-auto-animate -->
+## Infiksni obilazak sa stekom
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="is" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/><line x1="643.4" y1="231.7" x2="661.6" y2="266.3" class="gh"/></svg><div class="cv g" data-id="isk8" style="left:331px;top:5px">8</div><div class="cv g" data-id="isk3" style="left:151px;top:91px">3</div><div class="cv g" data-id="isk1" style="left:61px;top:177px">1</div><div class="cv g" data-id="isk6" style="left:241px;top:177px">6</div><div class="cv g" data-id="isk4" style="left:196px;top:263px">4</div><div class="cv g" data-id="isk7" style="left:286px;top:263px">7</div><div class="cv g" data-id="isk10" style="left:511px;top:91px">10</div><div class="cv g" data-id="isk14" style="left:601px;top:177px">14</div><div class="cv nul" data-id="isnul" style="left:646px;top:263px"></div><div class="ptr" data-id="isptr" style="left:638px;top:255px"><span>cvor</span></div></div><div class="kor"><p class="kor-k">korak 16 / 16</p><p>pop → ispis <b>14</b>, <code>cvor</code> = <code>nullptr</code>. Stek prazan i <code>cvor</code> je <code>nullptr</code>: kraj.</p><div class="niz kut"><span class="ime">stek:</span><span class="prazno">prazan</span></div><p class="sitno">vrh steka je desno</p><p>izlaz: <code>1 3 4 6 7 8 10 14</code></p></div></div>
+
+---
+
+<!-- [88] Infiksni sa stekom: složenost -->
+## Infiksni sa stekom: koliko košta?
+
+- Svaki čvor jednom **ulazi** na stek i jednom **izlazi** — ukupno $O(n)$, iako su petlje ugnežđene.
+- Na steku su čvorovi sa **jedne putanje** — prostor $O(h+1)$.
+
+<div class="okvir">Stanje obilaska je eksplicitno: obilazak se može <b>zaustaviti</b> posle jednog elementa i kasnije nastaviti. Na tome je zasnovan iterator kroz <code>std::set</code>.</div>
+
+---
+
+<!-- [89] Zamka -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Zamka</span>
+
+
+Stablo nastaje umetanjem **1, 2, 3, 4, 5, 6, 7** (rastuće).
+
+Koliko je **najviše** čvorova istovremeno na steku u infiksnom obilasku sa stekom?
+
+<ul class="opcije">
+<li><b>A</b>7 — visina je 6</li><li><b>B</b>1</li><li><b>C</b>3</li><li><b>D</b>4</li>
+</ul>
+
+---
+
+<!-- [90] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">B</span> — 1.
+
+Lanac **udesno**: nijedan čvor nema levo dete. `push(1)`, `pop`, prelazak desno, `push(2)`, `pop`…
+
+Lanac **ulevo** (umetanje 7, 6, …, 1): sve se stavi na stek pre prvog ispisa — 7.
+
+<div class="okvir">$O(h+1)$ je gornja granica. Stvarno zauzeće zavisi od toga koliko je duga putanja <b>ulevo</b>.</div>
+
+---
+
+<!-- [91] Obilazak u širinu -->
+## Obilazak u širinu: red
+
+- Na početku u redu je samo koren.
+- Uzmi čvor sa **početka** reda, obradi ga, njegovu decu stavi na **kraj** (levo pa desno).
+
+Deca dolaze iza svih čvorova tekućeg nivoa koji još čekaju.
+
+<div class="okvir">Isti kod kao prefiksni sa stekom — samo red umesto steka. Ista razlika kao DFS i BFS na mapi (glave 5 i 6).</div>
+
+Hoćemo i **svaki nivo u svom redu**: kako znati gde se nivo završava?
+
+---
+
+<!-- [92] Po nivoima -->
+<!-- .slide: data-auto-animate -->
+## Ispis po nivoima
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="bq" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/></svg><div class="cv h2" data-id="bqk8" style="left:331px;top:5px">8</div><div class="cv " data-id="bqk3" style="left:151px;top:91px">3</div><div class="cv " data-id="bqk1" style="left:61px;top:177px">1</div><div class="cv " data-id="bqk6" style="left:241px;top:177px">6</div><div class="cv " data-id="bqk4" style="left:196px;top:263px">4</div><div class="cv " data-id="bqk7" style="left:286px;top:263px">7</div><div class="cv " data-id="bqk10" style="left:511px;top:91px">10</div><div class="cv " data-id="bqk14" style="left:601px;top:177px">14</div></div><div class="kor"><p>Na početku: <code>red.push(koren_)</code>.</p><div class="niz kut"><span class="ime">red:</span><span class="c " data-id="bq8">8</span></div><p class="sitno">početak reda je levo</p><p>nivo 0: <code>broj_na_nivou</code> = 1</p><p>izlaz:</p><pre class="izl">&nbsp;</pre></div></div>
+
+---
+
+<!-- [93] Po nivoima -->
+<!-- .slide: data-auto-animate -->
+## Ispis po nivoima
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="bq" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/></svg><div class="cv g" data-id="bqk8" style="left:331px;top:5px">8</div><div class="cv h2" data-id="bqk3" style="left:151px;top:91px">3</div><div class="cv " data-id="bqk1" style="left:61px;top:177px">1</div><div class="cv " data-id="bqk6" style="left:241px;top:177px">6</div><div class="cv " data-id="bqk4" style="left:196px;top:263px">4</div><div class="cv " data-id="bqk7" style="left:286px;top:263px">7</div><div class="cv h2" data-id="bqk10" style="left:511px;top:91px">10</div><div class="cv " data-id="bqk14" style="left:601px;top:177px">14</div><div class="ptr" data-id="bqptr" style="left:323px;top:-3px"><span>cvor</span></div></div><div class="kor"><p>front = 8: ispis, deca 3 i 10 na kraj.</p><div class="niz kut"><span class="ime">red:</span><span class="c " data-id="bq3">3</span><span class="c " data-id="bq10">10</span></div><p class="sitno">početak reda je levo</p><p>obrađen 1 od 1 → kraj nivoa, <code>'\n'</code></p><p>izlaz:</p><pre class="izl">8</pre></div></div>
+
+---
+
+<!-- [94] Po nivoima -->
+<!-- .slide: data-auto-animate -->
+## Ispis po nivoima
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="bq" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/></svg><div class="cv g" data-id="bqk8" style="left:331px;top:5px">8</div><div class="cv g" data-id="bqk3" style="left:151px;top:91px">3</div><div class="cv h2" data-id="bqk1" style="left:61px;top:177px">1</div><div class="cv h2" data-id="bqk6" style="left:241px;top:177px">6</div><div class="cv " data-id="bqk4" style="left:196px;top:263px">4</div><div class="cv " data-id="bqk7" style="left:286px;top:263px">7</div><div class="cv h2" data-id="bqk10" style="left:511px;top:91px">10</div><div class="cv " data-id="bqk14" style="left:601px;top:177px">14</div><div class="ptr" data-id="bqptr" style="left:143px;top:83px"><span>cvor</span></div></div><div class="kor"><p>Nivo 1: <code>broj_na_nivou</code> = 2. front = 3: ispis, deca 1 i 6 na kraj.</p><div class="niz kut"><span class="ime">red:</span><span class="c " data-id="bq10">10</span><span class="c " data-id="bq1">1</span><span class="c " data-id="bq6">6</span></div><p class="sitno">početak reda je levo</p><p>obrađen 1 od 2</p><p>izlaz:</p><pre class="izl">8<br>3</pre></div></div>
+
+---
+
+<!-- [95] Po nivoima -->
+<!-- .slide: data-auto-animate -->
+## Ispis po nivoima
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="bq" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/></svg><div class="cv g" data-id="bqk8" style="left:331px;top:5px">8</div><div class="cv g" data-id="bqk3" style="left:151px;top:91px">3</div><div class="cv h2" data-id="bqk1" style="left:61px;top:177px">1</div><div class="cv h2" data-id="bqk6" style="left:241px;top:177px">6</div><div class="cv " data-id="bqk4" style="left:196px;top:263px">4</div><div class="cv " data-id="bqk7" style="left:286px;top:263px">7</div><div class="cv g" data-id="bqk10" style="left:511px;top:91px">10</div><div class="cv h2" data-id="bqk14" style="left:601px;top:177px">14</div><div class="ptr" data-id="bqptr" style="left:503px;top:83px"><span>cvor</span></div></div><div class="kor"><p>front = 10: ispis, dete 14 na kraj.</p><div class="niz kut"><span class="ime">red:</span><span class="c " data-id="bq1">1</span><span class="c " data-id="bq6">6</span><span class="c " data-id="bq14">14</span></div><p class="sitno">početak reda je levo</p><p>obrađen 2 od 2 → kraj nivoa</p><p>izlaz:</p><pre class="izl">8<br>3 10</pre></div></div>
+
+---
+
+<!-- [96] Po nivoima -->
+<!-- .slide: data-auto-animate -->
+## Ispis po nivoima
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="bq" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/></svg><div class="cv g" data-id="bqk8" style="left:331px;top:5px">8</div><div class="cv g" data-id="bqk3" style="left:151px;top:91px">3</div><div class="cv g" data-id="bqk1" style="left:61px;top:177px">1</div><div class="cv h2" data-id="bqk6" style="left:241px;top:177px">6</div><div class="cv " data-id="bqk4" style="left:196px;top:263px">4</div><div class="cv " data-id="bqk7" style="left:286px;top:263px">7</div><div class="cv g" data-id="bqk10" style="left:511px;top:91px">10</div><div class="cv h2" data-id="bqk14" style="left:601px;top:177px">14</div><div class="ptr" data-id="bqptr" style="left:53px;top:169px"><span>cvor</span></div></div><div class="kor"><p>Nivo 2: <code>broj_na_nivou</code> = 3. front = 1: list.</p><div class="niz kut"><span class="ime">red:</span><span class="c " data-id="bq6">6</span><span class="c " data-id="bq14">14</span></div><p class="sitno">početak reda je levo</p><p>obrađen 1 od 3</p><p>izlaz:</p><pre class="izl">8<br>3 10<br>1</pre></div></div>
+
+---
+
+<!-- [97] Po nivoima -->
+<!-- .slide: data-auto-animate -->
+## Ispis po nivoima
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="bq" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/></svg><div class="cv g" data-id="bqk8" style="left:331px;top:5px">8</div><div class="cv g" data-id="bqk3" style="left:151px;top:91px">3</div><div class="cv g" data-id="bqk1" style="left:61px;top:177px">1</div><div class="cv g" data-id="bqk6" style="left:241px;top:177px">6</div><div class="cv h2" data-id="bqk4" style="left:196px;top:263px">4</div><div class="cv h2" data-id="bqk7" style="left:286px;top:263px">7</div><div class="cv g" data-id="bqk10" style="left:511px;top:91px">10</div><div class="cv h2" data-id="bqk14" style="left:601px;top:177px">14</div><div class="ptr" data-id="bqptr" style="left:233px;top:169px"><span>cvor</span></div></div><div class="kor"><p>front = 6: ispis, deca 4 i 7 na kraj.</p><div class="niz kut"><span class="ime">red:</span><span class="c " data-id="bq14">14</span><span class="c " data-id="bq4">4</span><span class="c " data-id="bq7">7</span></div><p class="sitno">početak reda je levo</p><p>obrađen 2 od 3</p><p>izlaz:</p><pre class="izl">8<br>3 10<br>1 6</pre></div></div>
+
+---
+
+<!-- [98] Po nivoima -->
+<!-- .slide: data-auto-animate -->
+## Ispis po nivoima
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="bq" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/></svg><div class="cv g" data-id="bqk8" style="left:331px;top:5px">8</div><div class="cv g" data-id="bqk3" style="left:151px;top:91px">3</div><div class="cv g" data-id="bqk1" style="left:61px;top:177px">1</div><div class="cv g" data-id="bqk6" style="left:241px;top:177px">6</div><div class="cv h2" data-id="bqk4" style="left:196px;top:263px">4</div><div class="cv h2" data-id="bqk7" style="left:286px;top:263px">7</div><div class="cv g" data-id="bqk10" style="left:511px;top:91px">10</div><div class="cv g" data-id="bqk14" style="left:601px;top:177px">14</div><div class="ptr" data-id="bqptr" style="left:593px;top:169px"><span>cvor</span></div></div><div class="kor"><p>front = 14: list.</p><div class="niz kut"><span class="ime">red:</span><span class="c " data-id="bq4">4</span><span class="c " data-id="bq7">7</span></div><p class="sitno">početak reda je levo</p><p>obrađen 3 od 3 → kraj nivoa</p><p>izlaz:</p><pre class="izl">8<br>3 10<br>1 6 14</pre></div></div>
+
+---
+
+<!-- [99] Po nivoima -->
+<!-- .slide: data-auto-animate -->
+## Ispis po nivoima
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="bq" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/></svg><div class="cv g" data-id="bqk8" style="left:331px;top:5px">8</div><div class="cv g" data-id="bqk3" style="left:151px;top:91px">3</div><div class="cv g" data-id="bqk1" style="left:61px;top:177px">1</div><div class="cv g" data-id="bqk6" style="left:241px;top:177px">6</div><div class="cv g" data-id="bqk4" style="left:196px;top:263px">4</div><div class="cv h2" data-id="bqk7" style="left:286px;top:263px">7</div><div class="cv g" data-id="bqk10" style="left:511px;top:91px">10</div><div class="cv g" data-id="bqk14" style="left:601px;top:177px">14</div><div class="ptr" data-id="bqptr" style="left:188px;top:255px"><span>cvor</span></div></div><div class="kor"><p>Nivo 3: <code>broj_na_nivou</code> = 2. front = 4: list.</p><div class="niz kut"><span class="ime">red:</span><span class="c " data-id="bq7">7</span></div><p class="sitno">početak reda je levo</p><p>obrađen 1 od 2</p><p>izlaz:</p><pre class="izl">8<br>3 10<br>1 6 14<br>4</pre></div></div>
+
+---
+
+<!-- [100] Po nivoima -->
+<!-- .slide: data-auto-animate -->
+## Ispis po nivoima
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="bq" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/></svg><div class="cv g" data-id="bqk8" style="left:331px;top:5px">8</div><div class="cv g" data-id="bqk3" style="left:151px;top:91px">3</div><div class="cv g" data-id="bqk1" style="left:61px;top:177px">1</div><div class="cv g" data-id="bqk6" style="left:241px;top:177px">6</div><div class="cv g" data-id="bqk4" style="left:196px;top:263px">4</div><div class="cv g" data-id="bqk7" style="left:286px;top:263px">7</div><div class="cv g" data-id="bqk10" style="left:511px;top:91px">10</div><div class="cv g" data-id="bqk14" style="left:601px;top:177px">14</div><div class="ptr" data-id="bqptr" style="left:278px;top:255px"><span>cvor</span></div></div><div class="kor"><p>front = 7: list. Red je prazan — kraj.</p><div class="niz kut"><span class="ime">red:</span><span class="prazno">prazan</span></div><p class="sitno">početak reda je levo</p><p>obrađen 2 od 2 → kraj nivoa</p><p>izlaz:</p><pre class="izl">8<br>3 10<br>1 6 14<br>4 7</pre></div></div>
+
+---
+
+<!-- [101] Pišemo zajedno: ispisi_po_nivoima -->
+<span class="oznaka p">Pišemo zajedno</span>
+
+## `ispisi_po_nivoima` (fajl `demo_08.cpp`)
+
+```cpp
+template <typename T>
+void StabloPretrage<T>::ispisi_po_nivoima(std::ostream&amp; izlaz) const
+{
+    // TODO uzivo
+}
+```
+
+Šta je u redu na početku? Koliko čvorova pripada tekućem nivou? Kada ide `'\n'`?
+
+<p class="sitno"><code>umetni</code> je napisan u bloku 1, pa provere već prave stablo iz knjige.</p>
+
+---
+
+<!-- [102] ispisi_po_nivoima: gotov kod -->
+<!-- .slide: class="mali" -->
+## `ispisi_po_nivoima`
+
+```cpp [5-6|7-8|9-11|15-18|20]
+void ispisi_po_nivoima(std::ostream&amp; izlaz) const
+{
+    if (koren_ == nullptr)
+        return;
+    std::queue<const Cvor*> red;
+    red.push(koren_);
+    while (!red.empty()) {
+        std::size_t broj_na_nivou = red.size();
+        for (std::size_t i = 0; i < broj_na_nivou; ++i) {
+            const Cvor* cvor = red.front();
+            red.pop();
+            if (i != 0)
+                izlaz << ' ';
+            izlaz << cvor->podatak;
+            if (cvor->levo != nullptr)
+                red.push(cvor->levo);
+            if (cvor->desno != nullptr)
+                red.push(cvor->desno);
+        }
+        izlaz << '\n';
+    }
+}
+```
+
+<p class="sitno">Na početku obrade nivoa red sadrži <b>tačno</b> čvorove tog nivoa.</p>
+
+---
+
+<!-- [103] Za razmišljanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Za razmišljanje</span>
+
+
+Potpuno stablo sa **15** čvorova (nivoi 1, 2, 4, 8).
+
+Koliko je **najviše** čvorova istovremeno u redu tokom ispisa po nivoima?
+
+<ul class="opcije">
+<li><b>A</b>4 — koliko ima nivoa</li><li><b>B</b>8</li><li><b>C</b>15</li><li><b>D</b>2</li>
+</ul>
+
+---
+
+<!-- [104] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">B</span> — 8: ceo poslednji nivo.
+
+| obilazak | dodatni prostor | lanac | potpuno stablo |
+| --- | --- | ---: | ---: |
+| u dubinu (stek) | $O(h+1)$ | $O(n)$ | $O(\log n)$ |
+| u širinu (red) | $O(w)$, $w$ = širina | $O(1)$ | $O(n)$ |
+
+Sva četiri obilaska traju $O(n)$. Razlikuju se po **memoriji**.
+
+<p class="sitno">Širina $w$: najveći broj čvorova na jednom nivou. U potpunom stablu poslednji nivo ima oko polovine čvorova.</p>
+
+---
+
+<!-- [105] Pokrećemo: primer_08_1 -->
+<span class="oznaka p">Pokrećemo</span>
+
+## `primer_08_1.cpp`
+
+```cpp
+StabloPretrage<int> s;
+for (int x : {8, 3, 10, 1, 6, 14, 4, 7})
+    s.umetni(x);
+// infiksno, prefiksno, po nivoima, visina
+```
+
+<div class="izlaz">
+
+```text
+infiksno:   1 3 4 6 7 8 10 14
+prefiksno:  8 3 1 6 4 7 10 14
+po nivoima:
+8
+3 10
+1 6 14
+4 7
+visina: 3
+```
+
+</div>
+
+---
+
+<!-- [106] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+Dopisujemo:
+
+```cpp
+s.umetni(5);
+s.ispisi_po_nivoima(std::cout);
+std::cout << "visina: " << s.visina() << '\n';
+```
+
+Koji je **poslednji red** ispisa po nivoima i kolika je visina?
+
+<ul class="opcije">
+<li><b>A</b><code>4 5 7</code>, visina 3</li><li><b>B</b><code>5</code>, visina 4</li><li><b>C</b><code>4 7 5</code>, visina 3</li><li><b>D</b><code>5 7</code>, visina 4</li>
+</ul>
+
+---
+
+<!-- [107] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">B</span> — novi nivo sa jednim čvorom.
+
+<div class="izlaz">
+
+```text
+8
+3 10
+1 6 14
+4 7
+5
+visina: 4
+```
+
+</div>
+
+5 je desno dete od 4 (pitanje iz bloka 1). A i C: 5 bi bio na istom nivou kao 4 i 7 — ali novi čvor je dete lista, dakle **niže**.
+
+---
+
+<!-- [108] Blok 2 — ukratko -->
+## Blok 2 — ukratko
+
+- **Prefiksni** K L D, **infiksni** L K D, **postfiksni** L D K — položaj obrade korena.
+- Infiksni obilazak stabla pretrage daje **rastući** niz.
+- Postfiksni: destruktor (`unisti`) i `visina` — prvo podstabla, pa čvor.
+- Bez rekurzije: prefiksni i infiksni sa **stekom**, po nivoima sa **redom** i `broj_na_nivou`.
+- Svi obilasci $O(n)$; prostor $O(h+1)$ u dubinu, $O(w)$ u širinu.
+
+<p class="sitno">U knjizi: „Obilasci stabla". Iterativni postfiksni obilazak — samo pomenut.</p>
+
+---
+
+<!-- [109] Plan -->
+## Plan
+
+<ol class="mapa">
+<li class="gotovo">1. Stablo, invarijanta, pretraga i umetanje</li>
+<li class="gotovo">2. Obilasci stabla</li>
+<li class="sad">3. Brisanje, složenost, degenerisano stablo</li>
+</ol>
+
+---
+
+<!-- [110] Brisanje: problem -->
+## Brisanje (`std::set::erase`)
+
+Umetanjem nastaje uvek **list**. Ključ koji brišemo može biti **bilo gde**.
+
+Posle brisanja:
+
+- svi ostali ključevi moraju biti dostupni iz korena;
+- invarijanta mora da važi u **svakom** čvoru.
+
+`obrisi(x)` najpre traži `x` — isti put kao `umetni`. Kad ga nađe, zavisi od **broja dece**:
+
+| čvor | primer u stablu iz knjige |
+| --- | --- |
+| list | 7 |
+| jedno dete | 10 |
+| dva deteta | 8 (koren) |
+
+---
+
+<!-- [111] Brisanje lista -->
+<!-- .slide: data-auto-animate -->
+## Brisanje lista: `obrisi(7)`
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="b7" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5" class="hi"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0" class="hi"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3" class="hi"/></svg><div class="cv " data-id="b7k8" style="left:331px;top:5px">8</div><div class="cv " data-id="b7k3" style="left:151px;top:91px">3</div><div class="cv " data-id="b7k1" style="left:61px;top:177px">1</div><div class="cv " data-id="b7k6" style="left:241px;top:177px">6</div><div class="cv " data-id="b7k4" style="left:196px;top:263px">4</div><div class="cv lo" data-id="b7k7" style="left:286px;top:263px">7</div><div class="cv " data-id="b7k10" style="left:511px;top:91px">10</div><div class="cv " data-id="b7k14" style="left:601px;top:177px">14</div></div><div class="kor"><p>Nađen 7 — list.</p><p>Vezu koja vodi do njega (<code>desno</code> čvora 6) postavimo na <code>nullptr</code> i oslobodimo čvor.</p></div></div>
+
+---
+
+<!-- [112] Brisanje lista -->
+<!-- .slide: data-auto-animate -->
+## Brisanje lista: `obrisi(7)`
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="b7" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/></svg><div class="cv " data-id="b7k8" style="left:331px;top:5px">8</div><div class="cv " data-id="b7k3" style="left:151px;top:91px">3</div><div class="cv " data-id="b7k1" style="left:61px;top:177px">1</div><div class="cv " data-id="b7k6" style="left:241px;top:177px">6</div><div class="cv " data-id="b7k4" style="left:196px;top:263px">4</div><div class="cv " data-id="b7k10" style="left:511px;top:91px">10</div><div class="cv " data-id="b7k14" style="left:601px;top:177px">14</div></div><div class="kor"><p>Desno podstablo čvora 6 je sada prazno.</p></div></div>
+
+---
+
+<!-- [113] Jedno dete -->
+<!-- .slide: data-auto-animate -->
+## Jedno dete: `obrisi(10)`
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="b10" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5" class="hi"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/></svg><div class="cv " data-id="b10k8" style="left:331px;top:5px">8</div><div class="cv " data-id="b10k3" style="left:151px;top:91px">3</div><div class="cv " data-id="b10k1" style="left:61px;top:177px">1</div><div class="cv " data-id="b10k6" style="left:241px;top:177px">6</div><div class="cv " data-id="b10k4" style="left:196px;top:263px">4</div><div class="cv " data-id="b10k7" style="left:286px;top:263px">7</div><div class="cv lo" data-id="b10k10" style="left:511px;top:91px">10</div><div class="cv " data-id="b10k14" style="left:601px;top:177px">14</div></div><div class="kor"><p>Nađen 10 — ima samo desno dete 14.</p><p>Na mesto čvora 10 dolazi njegovo <b>jedino podstablo</b>.</p></div></div>
+
+---
+
+<!-- [114] Jedno dete -->
+<!-- .slide: data-auto-animate -->
+## Jedno dete: `obrisi(10)`
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="b10" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/></svg><div class="cv " data-id="b10k8" style="left:331px;top:5px">8</div><div class="cv " data-id="b10k3" style="left:151px;top:91px">3</div><div class="cv " data-id="b10k1" style="left:61px;top:177px">1</div><div class="cv " data-id="b10k6" style="left:241px;top:177px">6</div><div class="cv " data-id="b10k4" style="left:196px;top:263px">4</div><div class="cv " data-id="b10k7" style="left:286px;top:263px">7</div><div class="cv " data-id="b10k14" style="left:511px;top:91px">14</div></div><div class="kor"><p><code>desno</code> čvora 8 sada pokazuje na 14.</p><p>Invarijanta važi: 14 je i ranije bio veći od 8.</p><p>Ista promena kao brisanje iz liste.</p></div></div>
+
+---
+
+<!-- [115] Objedinjeno -->
+## List i jedno dete: isti kod
+
+```cpp [1|2-5|7-8]
+    Cvor* stari = cvor;
+    if (cvor->levo == nullptr)
+        cvor = cvor->desno;
+    else
+        cvor = cvor->levo;
+
+    delete stari;
+    return true;
+```
+
+- Levo prazno → mesto preuzima desno podstablo (može biti i ono prazno — list).
+- Inače desno je prazno → mesto preuzima levo.
+- `cvor` je `Cvor*&`: polje u roditelju ili `koren_`. Brisanje korena **nije poseban slučaj**.
+
+---
+
+<!-- [116] Dva deteta: ideja -->
+## Dva deteta: ideja
+
+Čvor 8 ne može samo da nestane — dva podstabla ostala bi bez roditelja.
+
+<div class="okvir">Čvor <b>ostaje</b>, menja mu se <b>ključ</b>: na mesto 8 dolazi neki drugi ključ iz stabla.</div>
+
+Infiksno: `1 3 4 6 7` **8** `10 14`. Kandidati su susedi:
+
+- **sledbenik** (eng. *successor*): najmanji u desnom podstablu — **10**;
+- prethodnik: najveći u levom podstablu — 7.
+
+Sledbenik je veći od svega levo i manji od svega što ostaje desno. Koristimo **sledbenika**.
+
+---
+
+<!-- [117] najmanji -->
+## Najmanji u podstablu
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="nm" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5" class="hi"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0" class="hi"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3" class="hi"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/></svg><div class="cv " data-id="nmk8" style="left:331px;top:5px">8</div><div class="cv " data-id="nmk3" style="left:151px;top:91px">3</div><div class="cv " data-id="nmk1" style="left:61px;top:177px">1</div><div class="cv " data-id="nmk6" style="left:241px;top:177px">6</div><div class="cv g" data-id="nmk4" style="left:196px;top:263px">4</div><div class="cv " data-id="nmk7" style="left:286px;top:263px">7</div><div class="cv g" data-id="nmk10" style="left:511px;top:91px">10</div><div class="cv " data-id="nmk14" style="left:601px;top:177px">14</div></div><div class="kor"><p>Od korena podstabla — <b>ulevo</b> dok postoji levo dete.</p><p>Za 8: desno je 10, levo nema → <b>10</b>.</p><p>Za 3: desno je 6, ulevo 4 → <b>4</b>.</p><pre class="izl">while (cvor-&gt;levo != nullptr)
+    cvor = cvor-&gt;levo;
+return cvor;</pre></div></div>
+
+---
+
+<!-- [118] Dva deteta -->
+<!-- .slide: data-auto-animate -->
+## Dva deteta: `obrisi(8)`
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="b8" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/></svg><div class="cv lo" data-id="b8k8" style="left:331px;top:5px">8</div><div class="cv " data-id="b8k3" style="left:151px;top:91px">3</div><div class="cv " data-id="b8k1" style="left:61px;top:177px">1</div><div class="cv " data-id="b8k6" style="left:241px;top:177px">6</div><div class="cv " data-id="b8k4" style="left:196px;top:263px">4</div><div class="cv " data-id="b8k7" style="left:286px;top:263px">7</div><div class="cv " data-id="b8k10" style="left:511px;top:91px">10</div><div class="cv " data-id="b8k14" style="left:601px;top:177px">14</div><div class="ptr" data-id="b8ptr" style="left:323px;top:-3px"><span>cvor</span></div></div><div class="kor"><p>Nađen 8 — koren, ima oba deteta.</p></div></div>
+
+---
+
+<!-- [119] Dva deteta -->
+<!-- .slide: data-auto-animate -->
+## Dva deteta: `obrisi(8)`
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="b8" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5" class="hi"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/></svg><div class="cv lo" data-id="b8k8" style="left:331px;top:5px">8</div><div class="cv " data-id="b8k3" style="left:151px;top:91px">3</div><div class="cv " data-id="b8k1" style="left:61px;top:177px">1</div><div class="cv " data-id="b8k6" style="left:241px;top:177px">6</div><div class="cv " data-id="b8k4" style="left:196px;top:263px">4</div><div class="cv " data-id="b8k7" style="left:286px;top:263px">7</div><div class="cv hi" data-id="b8k10" style="left:511px;top:91px">10</div><div class="cv " data-id="b8k14" style="left:601px;top:177px">14</div><div class="ptr" data-id="b8ptr" style="left:503px;top:83px"><span>cvor</span></div></div><div class="kor"><p><b>1.</b> Sledbenik: desno je 10, ulevo se ne može → 10.</p></div></div>
+
+---
+
+<!-- [120] Dva deteta -->
+<!-- .slide: data-auto-animate -->
+## Dva deteta: `obrisi(8)`
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="b8" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/></svg><div class="cv n" data-id="b8k8" style="left:331px;top:5px">10</div><div class="cv " data-id="b8k3" style="left:151px;top:91px">3</div><div class="cv " data-id="b8k1" style="left:61px;top:177px">1</div><div class="cv " data-id="b8k6" style="left:241px;top:177px">6</div><div class="cv " data-id="b8k4" style="left:196px;top:263px">4</div><div class="cv " data-id="b8k7" style="left:286px;top:263px">7</div><div class="cv h2" data-id="b8k10" style="left:511px;top:91px">10</div><div class="cv " data-id="b8k14" style="left:601px;top:177px">14</div></div><div class="kor"><p><b>2.</b> Ključ 10 upisujemo u koren.</p><p>Sada je 10 u stablu <b>dva puta</b>: u korenu i u desnom podstablu.</p></div></div>
+
+---
+
+<!-- [121] Dva deteta -->
+<!-- .slide: data-auto-animate -->
+## Dva deteta: `obrisi(8)`
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="b8" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5" class="hi"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="561.0" y1="140.0" x2="609.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/></svg><div class="cv n" data-id="b8k8" style="left:331px;top:5px">10</div><div class="cv " data-id="b8k3" style="left:151px;top:91px">3</div><div class="cv " data-id="b8k1" style="left:61px;top:177px">1</div><div class="cv " data-id="b8k6" style="left:241px;top:177px">6</div><div class="cv " data-id="b8k4" style="left:196px;top:263px">4</div><div class="cv " data-id="b8k7" style="left:286px;top:263px">7</div><div class="cv lo" data-id="b8k10" style="left:511px;top:91px">10</div><div class="cv " data-id="b8k14" style="left:601px;top:177px">14</div><div class="ptr" data-id="b8ptr" style="left:503px;top:83px"><span>cvor</span></div></div><div class="kor"><p><b>3.</b> <code>obrisi(cvor-&gt;desno, 10)</code>: u desnom podstablu 10 je samo u starom čvoru.</p><p>Sledbenik nema levo dete — briše se kao list ili kao čvor sa jednim detetom.</p></div></div>
+
+---
+
+<!-- [122] Dva deteta -->
+<!-- .slide: data-auto-animate -->
+## Dva deteta: `obrisi(8)`
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="b8" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="333.8" y1="46.5" x2="206.2" y2="107.5"/><line x1="386.2" y1="46.5" x2="513.8" y2="107.5"/><line x1="159.0" y1="140.0" x2="111.0" y2="186.0"/><line x1="201.0" y1="140.0" x2="249.0" y2="186.0"/><line x1="256.6" y1="231.7" x2="238.4" y2="266.3"/><line x1="283.4" y1="231.7" x2="301.6" y2="266.3"/></svg><div class="cv n" data-id="b8k8" style="left:331px;top:5px">10</div><div class="cv " data-id="b8k3" style="left:151px;top:91px">3</div><div class="cv " data-id="b8k1" style="left:61px;top:177px">1</div><div class="cv " data-id="b8k6" style="left:241px;top:177px">6</div><div class="cv " data-id="b8k4" style="left:196px;top:263px">4</div><div class="cv " data-id="b8k7" style="left:286px;top:263px">7</div><div class="cv " data-id="b8k14" style="left:511px;top:91px">14</div></div><div class="kor"><p>14 preuzima mesto starog čvora 10.</p><p>Koren 10, levo isto kao pre, desno 14. Infiksno: <code>1 3 4 6 7 10 14</code>.</p></div></div>
+
+---
+
+<!-- [123] obrisi: kod -->
+<!-- .slide: class="mali" -->
+## `obrisi`
+
+```cpp [3-4|5-8|10-14|16]
+bool StabloPretrage<T>::obrisi(Cvor*&amp; cvor, const T&amp; x)
+{
+    if (cvor == nullptr)
+        return false;
+    if (x < cvor->podatak)
+        return obrisi(cvor->levo, x);
+    if (cvor->podatak < x)
+        return obrisi(cvor->desno, x);
+
+    if (cvor->levo != nullptr &amp;&amp; cvor->desno != nullptr) {
+        const Cvor* sledbenik = najmanji(cvor->desno);
+        cvor->podatak = sledbenik->podatak;
+        return obrisi(cvor->desno, cvor->podatak);
+    }
+
+    // nula ili jedno dete: kod sa slajda „List i jedno dete"
+}
+```
+
+<p class="sitno">Javna <code>obrisi(x)</code> poziva <code>obrisi(koren_, x)</code> i smanjuje <code>velicina_</code> ako je brisanje uspelo.</p>
+
+---
+
+<!-- [124] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+Iz stabla iz knjige (8, 3, 10, 1, 6, 14, 4, 7) brišemo **3**.
+
+Kako izgleda ispis po nivoima (nivoi razdvojeni sa `/`)?
+
+<ul class="opcije">
+<li><b>A</b><code>8 / 4 10 / 1 6 14 / 7</code></li><li><b>B</b><code>8 / 6 10 / 1 7 14 / 4</code></li><li><b>C</b><code>8 / 4 10 / 1 6 14 / 4 7</code></li><li><b>D</b><code>8 / 1 10 / 6 14 / 4 7</code></li>
+</ul>
+
+---
+
+<!-- [125] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">A</span>. Sledbenik od 3 je 4 — list.
+
+<div class="stuz" style="grid-template-columns:580px 1fr"><div class="stb" data-id="a3" style="width:560px;height:330px;"><svg class="iv" width="560" height="330" viewBox="0 0 560 330"><line x1="254.2" y1="47.3" x2="165.8" y2="92.7"/><line x1="305.8" y1="47.3" x2="394.2" y2="92.7"/><line x1="119.8" y1="126.8" x2="90.2" y2="157.2"/><line x1="160.2" y1="126.8" x2="189.8" y2="157.2"/><line x1="440.2" y1="126.8" x2="469.8" y2="157.2"/><line x1="222.7" y1="204.1" x2="232.3" y2="223.9"/></svg><div class="cv " data-id="a3k8" style="left:251px;top:5px">8</div><div class="cv n" data-id="a3k3" style="left:111px;top:77px">4</div><div class="cv " data-id="a3k1" style="left:41px;top:149px">1</div><div class="cv " data-id="a3k6" style="left:181px;top:149px">6</div><div class="cv " data-id="a3k7" style="left:216px;top:221px">7</div><div class="cv " data-id="a3k10" style="left:391px;top:77px">10</div><div class="cv " data-id="a3k14" style="left:461px;top:149px">14</div></div><div class="kor"><p><b>B</b>: sledbenik nije desno dete (6), nego najmanji u desnom podstablu.</p><p><b>C</b>: ključ je prepisan, ali sledbenik nije obrisan.</p><p><b>D</b>: ispravno stablo pretrage, ali sa <b>prethodnikom</b> (1) — <code>obrisi</code> iz knjige to ne radi.</p></div></div>
+
+---
+
+<!-- [126] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+U slučaju sa dva deteta student je napisao:
+
+```cpp
+cvor->podatak = sledbenik->podatak;
+return obrisi(cvor, cvor->podatak);    // umesto cvor->desno
+```
+
+Šta se dešava pri `obrisi(8)` u stablu iz knjige?
+
+<ul class="opcije">
+<li><b>A</b>radi isto — ključ 10 se nađe i obriše</li><li><b>B</b>obriše se koren umesto sledbenika</li><li><b>C</b>beskonačna rekurzija, program pada</li><li><b>D</b>vraća <code>false</code>, stablo se ne menja</li>
+</ul>
+
+---
+
+<!-- [127] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">C</span> — beskonačna rekurzija.
+
+- Poziv počinje **od istog čvora**, koji sada sadrži 10 — nađe se odmah, opet dva deteta.
+- Sledbenik je opet 10, prepisuje se 10 preko 10… i tako bez kraja.
+- Sa `-g`: *Segmentation fault* (prepunjen programski stek). Sa `-O2` program se **zaglavi** — rekurzija je postala petlja.
+
+<p class="sitno">Zato se poziv šalje u <code>cvor-&gt;desno</code>: tamo je ključ samo jednom, u sledbeniku.</p>
+
+---
+
+<!-- [128] Složenost -->
+## Složenost
+
+Sve tri operacije idu **jednom putanjom**: $O(h + 1)$.
+
+<div class="tab-mali">
+
+| operacija | sortiran niz | sortirana lista | stablo visine $h$ |
+| --- | ---: | ---: | ---: |
+| `sadrzi` | $O(\log n)$ | $O(n)$ | $O(h+1)$ |
+| `umetni` | $O(n)$ | $O(n)$ | $O(h+1)$ |
+| `obrisi` | $O(n)$ | $O(n)$ | $O(h+1)$ |
+| ispis rastuće | $O(n)$ | $O(n)$ | $O(n)$ |
+
+</div>
+
+- Niz: brzo nalazi, sporo pomera. Lista: sporo nalazi.
+- Stablo: nalazi duž putanje, menja nekoliko pokazivača.
+
+<div class="okvir">Sve zavisi od toga koliko je duga putanja: $\lfloor \log_2 n \rfloor \le h \le n-1$.</div>
+
+---
+
+<!-- [129] Isti ključevi, različite visine -->
+## Isti ključevi, različite visine
+
+<div class="dve"><div><div class="stb" data-id="dg1" style="width:540px;height:260px;"><svg class="iv" width="540" height="260" viewBox="0 0 540 260"><line x1="225.1" y1="48.9" x2="130.9" y2="105.1"/><line x1="274.9" y1="48.9" x2="369.1" y2="105.1"/><line x1="87.4" y1="142.2" x2="52.6" y2="183.8"/><line x1="124.6" y1="142.2" x2="159.4" y2="183.8"/><line x1="375.4" y1="142.2" x2="340.6" y2="183.8"/><line x1="412.6" y1="142.2" x2="447.4" y2="183.8"/></svg><div class="cv " data-id="dg1k4" style="left:221px;top:5px">4</div><div class="cv " data-id="dg1k2" style="left:77px;top:91px">2</div><div class="cv " data-id="dg1k1" style="left:5px;top:177px">1</div><div class="cv " data-id="dg1k3" style="left:149px;top:177px">3</div><div class="cv " data-id="dg1k6" style="left:365px;top:91px">6</div><div class="cv " data-id="dg1k5" style="left:293px;top:177px">5</div><div class="cv " data-id="dg1k7" style="left:437px;top:177px">7</div></div><p class="opis">umetanje 4, 2, 6, 1, 3, 5, 7: visina 2</p></div><div><div class="stb" data-id="dg2" style="width:540px;height:440px;"><svg class="iv" width="540" height="440" viewBox="0 0 540 440"><line x1="56.0" y1="52.9" x2="84.0" y2="77.1"/><line x1="128.0" y1="114.9" x2="156.0" y2="139.1"/><line x1="200.0" y1="176.9" x2="228.0" y2="201.1"/><line x1="272.0" y1="238.9" x2="300.0" y2="263.1"/><line x1="344.0" y1="300.9" x2="372.0" y2="325.1"/><line x1="416.0" y1="362.9" x2="444.0" y2="387.1"/></svg><div class="cv " data-id="dg2k1" style="left:5px;top:5px">1</div><div class="cv " data-id="dg2k2" style="left:77px;top:67px">2</div><div class="cv " data-id="dg2k3" style="left:149px;top:129px">3</div><div class="cv " data-id="dg2k4" style="left:221px;top:191px">4</div><div class="cv " data-id="dg2k5" style="left:293px;top:253px">5</div><div class="cv " data-id="dg2k6" style="left:365px;top:315px">6</div><div class="cv " data-id="dg2k7" style="left:437px;top:377px">7</div></div><p class="opis">umetanje 1, 2, …, 7: visina 6</p></div></div>
+
+---
+
+<!-- [130] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+Ključevi $1, 2, \dots, n$ umeću se u prazno stablo **rastućim** redosledom.
+
+Koliko traje izgradnja celog stabla?
+
+<ul class="opcije">
+<li><b>A</b>$O(n)$</li><li><b>B</b>$O(n \log n)$</li><li><b>C</b>$O(n^2)$</li><li><b>D</b>$O(\log n)$</li>
+</ul>
+
+---
+
+<!-- [131] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">C</span> — $O(n^2)$.
+
+Svaki novi ključ je veći od svih — ide do **dna** lanca. Posete:
+
+<div class="f">$$0 + 1 + 2 + \dots + (n-1) = \frac{n(n-1)}{2}$$</div>
+
+- **Degenerisano stablo** (eng. *degenerate tree*): lanac. Sve operacije $O(n)$ — kao lista, samo sa više memorije.
+- Rekurzija u `umetni`, `obrisi`, `visina`, `unisti` ide duboko kao lanac.
+
+<p class="sitno">Isto važi i za opadajući redosled, i za „skoro sortiran" ulaz.</p>
+
+---
+
+<!-- [132] Pokrećemo: primer_08_2 -->
+<span class="oznaka p">Pokrećemo</span>
+
+## `primer_08_2.cpp`
+
+20 000 različitih ključeva, slučajan redosled. Merimo vreme izgradnje i visinu.
+
+```cpp
+void izmeri(const std::string&amp; opis, const std::vector<int>&amp; kljucevi);
+...
+izmeri("slucajan redosled", slucajni);
+```
+
+Dopisujemo isto za rastući redosled:
+
+```cpp
+std::vector<int> rastuci(n);
+std::iota(rastuci.begin(), rastuci.end(), 0);
+izmeri("rastuci redosled ", rastuci);
+```
+
+---
+
+<!-- [133] Rezultat primer_08_2 -->
+## Rezultat
+
+<div class="izlaz">
+
+```text
+slucajan redosled: visina 34, 2.8 ms
+rastuci redosled : visina 19999, 259 ms
+```
+
+</div>
+
+- Slučajan redosled: visina 34 — više od najmanje moguće (14), ali daleko od lanca.
+- Rastući: lanac, stotinak puta sporije. Za $10^5$ ključeva posla je 25 puta više.
+
+<div class="okvir">Ulaz koji je već sortiran — najčešći „slučajni" ulaz u praksi — je najgori.</div>
+
+---
+
+<!-- [134] Pogled unapred: std::set -->
+<span class="oznaka p">Pokrećemo</span>
+
+## Pogled unapred: `std::set`
+
+Dopisujemo još jedan red:
+
+```cpp
+izmeri_set("std::set, rastuci", rastuci);
+```
+
+<div class="izlaz">
+
+```text
+std::set, rastuci: 1.2 ms
+```
+
+</div>
+
+- `std::set` je takođe stablo pretrage — ali **balansirano**: pri izmenama čuva visinu $O(\log n)$.
+- Kako se to postiže: sledeća glava.
+
+---
+
+<!-- [135] Blok 3 — ukratko -->
+## Blok 3 — ukratko
+
+- **Brisanje**: list i jedno dete — na mesto čvora dolazi njegovo (jedino) podstablo.
+- **Dva deteta**: ključ se zamenjuje **sledbenikom** (najmanji u desnom podstablu), pa se sledbenik briše iz desnog podstabla.
+- Sve operacije $O(h+1)$.
+- **Degenerisano stablo**: sortiran ulaz daje lanac — $O(n)$ po operaciji, $O(n^2)$ za izgradnju.
+
+<p class="sitno">U knjizi: „Brisanje", „Složenost i degenerisano stablo".</p>
+
+---
+
+<!-- [136] Glava 8 — šta poneti -->
+## Glava 8 — šta poneti
+
+1. Stablo pretrage je binarna pretraga zapisana u **vezama**: levo manji, desno veći — za sve potomke.
+2. Pretraga, umetanje i brisanje idu jednom putanjom: $O(h+1)$.
+3. `Cvor*&`: menjamo baš polje u roditelju (ili koren) — bez posebnih slučajeva.
+4. Obilasci: prefiksni, infiksni (sortirano!), postfiksni (destruktor), po nivoima (red).
+5. Visina je sve: $\log_2 n$ ili $n$, zavisno od redosleda umetanja.
+
+<p class="sitno">Sledeće: balansirana stabla — kako održati visinu $O(\log n)$ pri svakom umetanju i brisanju.</p>
+
+</textarea>
+</section>
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/markdown/markdown.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/math/math.js"></script>
+<script>
+Reveal.initialize({
+  width: 1280,
+  height: 760,
+  margin: 0.05,
+  hash: true,
+  slideNumber: "c/t",
+  transition: "fade",
+  autoAnimateDuration: 0.8,
+  plugins: [RevealMarkdown, RevealHighlight, RevealMath.KaTeX]
+});
+</script>
+</body>
+</html>

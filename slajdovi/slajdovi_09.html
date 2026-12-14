@@ -1,0 +1,1671 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balansirana stabla</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap&subset=latin-ext" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/theme/white.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/github.min.css">
+<style>
+:root {
+  --tekst: #1f2328;
+  --blago: #5b6470;
+  --akcenat: #1d5fa8;
+  --element: #dbe8f7;
+  --rezerva: #eef0f3;
+  --novo: #ffe2a8;
+  --lose: #c0392b;
+  --dobro: #1f7a3f;
+  --pitanje-bg: #fdf3dc;
+  --odgovor-bg: #e6f3ea;
+  --r-main-font: "Source Sans 3", system-ui, sans-serif;
+  --r-heading-font: "Source Sans 3", system-ui, sans-serif;
+  --r-code-font: "JetBrains Mono", ui-monospace, monospace;
+  --r-main-color: var(--tekst);
+  --r-heading-color: var(--tekst);
+  --r-link-color: var(--akcenat);
+  --r-main-font-size: 34px;
+}
+body { background: #fff; }
+.reveal h1, .reveal h2, .reveal h3 { text-transform: none; font-weight: 700; letter-spacing: 0; }
+.reveal h2 { font-size: 1.45em; margin-bottom: 0.6em; }
+.reveal h3 { font-size: 1.05em; color: var(--blago); }
+.reveal p, .reveal li { line-height: 1.35; }
+.reveal .slides section { text-align: left; }
+.reveal .centar { text-align: center; }
+.reveal pre { width: 100%; font-size: 0.74em; box-shadow: none; border: 1px solid #d8dde3; border-radius: 6px; }
+.reveal pre code { background: #fff; max-height: 560px; padding: 14px 18px; line-height: 1.45; }
+.reveal code { font-family: var(--r-code-font); font-variant-ligatures: none; }
+.reveal :not(pre) > code { background: #eef1f5; padding: 0 0.2em; border-radius: 4px; font-size: 0.9em; white-space: nowrap; }
+.reveal .hljs-ln-numbers { color: #aab; padding-right: 0.8em !important; }
+.reveal pre table, .reveal table.hljs-ln { font-size: 1em !important; margin: 0 !important; }
+.reveal pre table td { padding: 0 !important; border: 0 !important; }
+.reveal .mali pre { font-size: 0.6em; }
+.reveal .hljs.has-highlights tr:not(.highlight-line) { opacity: 0.8 !important; }
+.reveal .hljs.has-highlights tr.highlight-line td.hljs-ln-code { background: #fff1bf; }
+.reveal .mali pre code { line-height: 1.3; max-height: 600px; }
+.reveal h2 code { background: none !important; padding: 0 !important; font-size: 0.95em; }
+.reveal .sitno { font-size: 0.7em; color: var(--blago); }
+.reveal .oznaka { display: inline-block; font-size: 0.55em; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 0.15em 0.6em; border-radius: 999px; margin-bottom: 0.4em; }
+.reveal .oznaka.p { background: #f5d48a; color: #5a3d00; }
+.reveal .oznaka.o { background: #a9dbb9; color: #0f4424; }
+.reveal .opcije { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4em 1.2em; list-style: none; margin: 0.6em 0 0; padding: 0; }
+.reveal .opcije li { background: #fff; border: 2px solid #e2c98f; border-radius: 8px; padding: 0.3em 0.6em; font-size: 0.85em; }
+.reveal .opcije li b { color: var(--akcenat); margin-right: 0.4em; }
+.reveal .tacno { color: var(--dobro); font-weight: 700; }
+.reveal .netacno { color: var(--lose); font-weight: 700; }
+.reveal .okvir { border-left: 6px solid var(--akcenat); background: #f3f7fc; padding: 0.5em 0.8em; border-radius: 0 8px 8px 0; }
+.reveal .dve { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; align-items: start; }
+.reveal .f { font-size: 0.9em; }
+.reveal table { font-size: 0.85em; margin: 0.4em 0; }
+.reveal table th { border-bottom: 2px solid #bbb; }
+.reveal table td, .reveal table th { padding: 0.25em 0.8em; }
+.reveal .tab-mali table { font-size: 0.72em; }
+.reveal .izlaz pre { font-size: 0.66em; }
+
+/* mapa casa */
+.reveal .mapa { list-style: none; padding: 0; margin: 0.4em 0 0; }
+.reveal .mapa li { padding: 0.35em 0.7em; margin: 0.25em 0; border-radius: 8px; color: #9aa1a9; border: 2px solid transparent; }
+.reveal .mapa li.sad { color: var(--tekst); border-color: var(--akcenat); background: #f3f7fc; font-weight: 600; }
+.reveal .mapa li.gotovo { color: var(--blago); }
+.reveal .mapa li.gotovo::before { content: "\2713  "; color: var(--dobro); }
+
+/* niz kao kutije */
+.reveal .niz { display: flex; gap: 0; margin: 0.3em 0 1.1em; align-items: flex-end; }
+.reveal .niz .ime { font-family: var(--r-code-font); font-size: 0.6em; color: var(--blago); width: 6.5em; align-self: center; }
+.reveal .c { position: relative; width: 74px; height: 64px; border: 2px solid #3d4650; margin-left: -2px;
+  display: flex; align-items: center; justify-content: center; font-family: var(--r-code-font); font-size: 0.72em;
+  background: var(--element); }
+.reveal .c[data-i]::after { content: attr(data-i); position: absolute; bottom: -1.5em; font-size: 0.6em; color: var(--blago); }
+.reveal .c.r { background: repeating-linear-gradient(45deg, var(--rezerva), var(--rezerva) 6px, #e1e4e8 6px, #e1e4e8 12px); color: #9aa1a9; }
+.reveal .c.n { background: var(--novo); }
+.reveal .c.x { background: #fff; border-style: dashed; color: #c3c8ce; }
+.reveal .c.z { background: #3d4650; color: #fff; }
+.reveal .c.hi { background: #fff1bf; outline: 3px solid #d9822b; outline-offset: -5px; }
+.reveal .c.s { width: 104px; }
+.reveal .niz.gore { margin-top: 1.5em; margin-bottom: 1.6em; }
+.reveal .c[data-g]::before { content: attr(data-g); position: absolute; top: -1.55em; font-size: 0.72em; color: var(--akcenat); white-space: nowrap; }
+.reveal .opis { font-size: 0.7em; color: var(--blago); margin-top: -0.4em; }
+
+/* stablo: cvorovi su div-ovi, grane svg */
+.reveal .stuz { display: grid; grid-template-columns: 730px 1fr; gap: 24px; align-items: start; }
+.reveal .stuz .kor { font-size: 0.78em; line-height: 1.35; padding-top: 0.4em; }
+.reveal .stuz .kor p { margin: 0 0 0.55em; }
+.reveal .stuz .kor .kor-k { font-size: 0.8em; color: var(--blago); }
+.reveal .stb { position: relative; font-family: var(--r-code-font); font-size: 25px; }
+.reveal .stb svg.iv { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.reveal .stb svg.iv line { stroke: #3d4650; stroke-width: 2.5; }
+.reveal .stb svg.iv line.hi { stroke: #d9822b; stroke-width: 5; }
+.reveal .stb svg.iv line.gh { stroke: #9aa1a9; stroke-width: 2; stroke-dasharray: 6 5; }
+.reveal .stb svg.iv rect.ok { fill: none; stroke: var(--akcenat); stroke-width: 2.5; stroke-dasharray: 8 6; }
+.reveal .stb .cv { position: absolute; width: 58px; height: 58px; border-radius: 50%; border: 2.5px solid #3d4650; box-sizing: border-box;
+  background: var(--element); display: flex; align-items: center; justify-content: center; }
+.reveal .stb .cv.n { background: var(--novo); }
+.reveal .stb .cv.hi { background: #fff1bf; border: 5px solid #d9822b; }
+.reveal .stb .cv.h2 { background: #fff1bf; border: 3px dashed #d9822b; }
+.reveal .stb .cv.lo { background: #f5b7ae; border: 4px solid #c0392b; }
+.reveal .stb .cv.l { background: #eef0f3; border-color: #c3c8ce; color: #b0b6bd; }
+.reveal .stb .cv.g { background: #cfe9d7; }
+.reveal .stb .cv.nul { background: #fff; border: 2.5px dashed #9aa1a9; }
+.reveal .stb .ptr { position: absolute; width: 74px; height: 74px; border-radius: 50%; border: 4px solid #d9822b; box-sizing: border-box; }
+.reveal .stb .ptr span { position: absolute; left: 62px; top: -24px; font-size: 17px; color: #b5651d; font-weight: 600; }
+.reveal .stb .lbl { position: absolute; font-family: var(--r-main-font); font-size: 18px; color: var(--blago); white-space: nowrap; }
+.reveal .stb .lbl.ac { color: #b5651d; font-weight: 600; }
+.reveal .niz.kut { margin: 0.2em 0 0.3em; align-items: center; }
+.reveal .niz.kut .ime { width: 3.6em; font-size: 0.75em; }
+.reveal .niz.kut .c { width: 54px; height: 48px; font-size: 0.8em; }
+.reveal .niz.kut .prazno { font-size: 0.75em; color: var(--blago); font-style: italic; }
+.reveal pre.izl { width: auto; font-size: 0.85em; margin: 0.2em 0; padding: 0.3em 0.6em; line-height: 1.3; background: #f6f8fa; }
+.reveal svg.mini line { stroke: #3d4650; stroke-width: 2; }
+.reveal svg.mini text { font-family: var(--r-code-font); font-size: 15px; }
+.reveal .opcije li svg.mini { display: block; margin: 0 auto; }
+.reveal svg.lst text { font-family: var(--r-code-font); font-size: 22px; }
+.reveal svg.lst text.sv { font-family: var(--r-main-font); font-size: 15px; fill: var(--blago); }
+
+/* glava 9 */
+.reveal .stb .lbl.fl { font-size: 16px; color: var(--akcenat); font-weight: 600; }
+.reveal .stb .lbl.fl.bad { color: #c0392b; font-weight: 700; }
+.reveal .stb .lbl.fl.stari { color: #9aa1a9; }
+.reveal .stb .lbl.vr { font-size: 22px; font-style: italic; font-family: var(--r-main-font); }
+.reveal .stb svg.iv line[marker-end] { stroke-width: 2.5; }
+.reveal .stb svg.iv line.hi[marker-end] { stroke-width: 4; }
+.reveal .stb .kp { position: absolute; font-family: var(--r-code-font); font-size: 17px; border: 2px solid #3d4650;
+  background: #fff; border-radius: 5px; padding: 2px 8px; }
+.reveal .stb .tr { position: absolute; }
+.reveal .stb .tr svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.reveal .stb .tr polygon { fill: #eef3fa; stroke: #3d4650; stroke-width: 2.5; stroke-linejoin: round; }
+.reveal .stb .tr.hi polygon { fill: #fff1bf; stroke: #d9822b; stroke-width: 3.5; }
+.reveal .stb .tr span { position: absolute; left: 0; width: 100%; text-align: center; font-family: var(--r-main-font); }
+.reveal .stb .tr .tn { bottom: 26px; font-size: 22px; }
+.reveal .stb .tr .th { bottom: 4px; font-size: 16px; color: var(--blago); }
+.reveal pre.kodk { font-family: var(--r-code-font); font-variant-ligatures: none; width: auto; font-size: 0.62em; line-height: 1.45; margin: 0 0 0.6em; padding: 0.4em 0.7em;
+  background: #f6f8fa; box-shadow: none; border: 1px solid #d8dde3; border-radius: 6px; }
+.reveal pre.kodk span { display: block; color: #9aa1a9; }
+.reveal pre.kodk span.bilo { color: #5b6470; }
+.reveal pre.kodk span.tek { color: var(--tekst); background: #fff1bf; font-weight: 600; }
+.reveal .opcije li svg.mini { display: block; margin: 0 auto; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<marker id="mk" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#3d4650"/></marker>
+<marker id="mkh" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L14,7 L0,14 z" fill="#d9822b"/></marker>
+</defs></svg>
+<div class="reveal"><div class="slides">
+<section data-markdown data-separator="^\n---\n$" data-separator-vertical="^\n--\n$">
+<textarea data-template>
+<!-- [1] Balansirana stabla -->
+<!-- .slide: class="centar" -->
+# Balansirana stabla
+
+### Uvod u strukture podataka · Glava 9
+
+---
+
+<!-- [2] Plan -->
+## Plan
+
+<ol class="mapa">
+<li class="sad">1. AVL uslov i visina stabla</li>
+<li class="">2. Rotacije</li>
+<li class="">3. Umetanje, brisanje, <code>std::set</code> i <code>std::map</code></li>
+</ol>
+
+---
+
+<!-- [3] Podsetnik -->
+## Podsetnik: isti ključevi, različite visine
+
+<div class="dve"><div><div class="stb" data-id="pd1" style="width:460px;height:240px;"><svg class="iv" width="460" height="240" viewBox="0 0 460 240"><line x1="195.9" y1="48.1" x2="124.1" y2="95.9"/><line x1="82.6" y1="135.2" x2="57.4" y2="168.8"/><line x1="117.4" y1="135.2" x2="142.6" y2="168.8"/><line x1="244.1" y1="48.1" x2="315.9" y2="95.9"/><line x1="322.6" y1="135.2" x2="297.4" y2="168.8"/><line x1="357.4" y1="135.2" x2="382.6" y2="168.8"/></svg><div class="cv " data-id="pd1k1" style="left:11px;top:163px">1</div><div class="cv " data-id="pd1k2" style="left:71px;top:83px">2</div><div class="cv " data-id="pd1k3" style="left:131px;top:163px">3</div><div class="cv " data-id="pd1k4" style="left:191px;top:3px">4</div><div class="cv " data-id="pd1k5" style="left:251px;top:163px">5</div><div class="cv " data-id="pd1k6" style="left:311px;top:83px">6</div><div class="cv " data-id="pd1k7" style="left:371px;top:163px">7</div></div><p class="opis">umetanje 4, 2, 6, 1, 3, 5, 7: visina 2</p></div><div><div class="stb" data-id="pd2" style="width:480px;height:400px;"><svg class="iv" width="480" height="400" viewBox="0 0 480 400"><line x1="53.8" y1="51.1" x2="76.2" y2="70.9"/><line x1="119.8" y1="109.1" x2="142.2" y2="128.9"/><line x1="185.8" y1="167.1" x2="208.2" y2="186.9"/><line x1="251.8" y1="225.1" x2="274.2" y2="244.9"/><line x1="317.8" y1="283.1" x2="340.2" y2="302.9"/><line x1="383.8" y1="341.1" x2="406.2" y2="360.9"/></svg><div class="cv " data-id="pd2k1" style="left:3px;top:3px">1</div><div class="cv " data-id="pd2k2" style="left:69px;top:61px">2</div><div class="cv " data-id="pd2k3" style="left:135px;top:119px">3</div><div class="cv " data-id="pd2k4" style="left:201px;top:177px">4</div><div class="cv " data-id="pd2k5" style="left:267px;top:235px">5</div><div class="cv " data-id="pd2k6" style="left:333px;top:293px">6</div><div class="cv " data-id="pd2k7" style="left:399px;top:351px">7</div></div><p class="opis">umetanje 1, 2, …, 7: visina 6</p></div></div>
+
+- Sve operacije stabla pretrage traju $O(h+1)$.
+- Visina zavisi od **redosleda** umetanja, a sortiran ulaz je čest.
+
+<div class="okvir">Cilj: visina $O(\log n)$ za <b>svaki</b> redosled operacija.</div>
+
+---
+
+<!-- [4] Savršen oblik -->
+<!-- .slide: data-auto-animate -->
+## Ideja 1: savršen oblik
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="sv" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="260.3" y1="47.5" x2="147.7" y2="106.5"/><line x1="102.0" y1="141.0" x2="60.0" y2="185.0"/><line x1="142.0" y1="141.0" x2="184.0" y2="185.0"/><line x1="311.7" y1="47.5" x2="424.3" y2="106.5"/><line x1="430.0" y1="141.0" x2="388.0" y2="185.0"/><line x1="470.0" y1="141.0" x2="512.0" y2="185.0"/><line x1="552.0" y1="227.0" x2="594.0" y2="271.0"/></svg><div class="cv " data-id="svk1" style="left:11px;top:177px">1</div><div class="cv " data-id="svk2" style="left:93px;top:91px">2</div><div class="cv " data-id="svk3" style="left:175px;top:177px">3</div><div class="cv " data-id="svk4" style="left:257px;top:5px">4</div><div class="cv " data-id="svk5" style="left:339px;top:177px">5</div><div class="cv " data-id="svk6" style="left:421px;top:91px">6</div><div class="cv " data-id="svk7" style="left:503px;top:177px">7</div><div class="cv n" data-id="svk8" style="left:585px;top:263px">8</div></div><div class="kor"><p>Ideja: održavati <b>savršen oblik</b>, kao kod hipa — svi nivoi puni, poslednji popunjen sleva.</p><p>Visina bi uvek bila $\lfloor \log_2 n \rfloor$.</p><p>Umećemo <b>8</b>: oblik hipa više ne važi.</p></div></div>
+
+---
+
+<!-- [5] Savršen oblik -->
+<!-- .slide: data-auto-animate -->
+## Ideja 1: savršen oblik
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="sv" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="342.3" y1="47.5" x2="229.7" y2="106.5"/><line x1="184.0" y1="141.0" x2="142.0" y2="185.0"/><line x1="102.0" y1="227.0" x2="60.0" y2="271.0"/><line x1="224.0" y1="141.0" x2="266.0" y2="185.0"/><line x1="393.7" y1="47.5" x2="506.3" y2="106.5"/><line x1="512.0" y1="141.0" x2="470.0" y2="185.0"/><line x1="552.0" y1="141.0" x2="594.0" y2="185.0"/></svg><div class="cv h2" data-id="svk1" style="left:11px;top:263px">1</div><div class="cv h2" data-id="svk2" style="left:93px;top:177px">2</div><div class="cv h2" data-id="svk3" style="left:175px;top:91px">3</div><div class="cv h2" data-id="svk4" style="left:257px;top:177px">4</div><div class="cv h2" data-id="svk5" style="left:339px;top:5px">5</div><div class="cv h2" data-id="svk6" style="left:421px;top:177px">6</div><div class="cv h2" data-id="svk7" style="left:503px;top:91px">7</div><div class="cv h2" data-id="svk8" style="left:585px;top:177px">8</div></div><div class="kor"><p>Jedino stablo pretrage sa ključevima 1..8 koje ima oblik hipa.</p><p><b>Svaki</b> čvor je promenio mesto (isprekidano).</p><div class="okvir">Jedno umetanje — $O(n)$ premeštanja. Uslov je <b>prestrog</b>.</div></div></div>
+
+---
+
+<!-- [6] Slabiji uslov -->
+## Potreban je slabiji uslov
+
+Uslov ravnoteže mora da bude:
+
+1. dovoljno **jak**: visina stabla sa $n$ čvorova je $O(\log n)$;
+2. dovoljno **slab**: posle umetanja ili brisanja popravlja se **lokalnim** izmenama duž jedne putanje, u $O(\log n)$, bez kvarenja invarijante stabla pretrage.
+
+Takva stabla: **balansirana stabla pretrage** (eng. *balanced search trees*).
+
+<div class="okvir"><b>AVL stablo</b> (Adelson-Velski i Landis, 1962): visine levog i desnog podstabla <b>svakog</b> čvora razlikuju se najviše za 1.</div>
+
+<p class="sitno">Pogled unapred: B-stabla, u kojima čvor ima više od dvoje dece — glava 13.</p>
+
+---
+
+<!-- [7] Faktor ravnoteze -->
+## Faktor ravnoteže (eng. *balance factor*)
+
+<div class="f">$$f(u) = h_L - h_D$$</div>
+
+- $h_L$, $h_D$: visine levog i desnog podstabla čvora $u$.
+- $f > 0$: više je levo; $f < 0$: više je desno.
+- Prazno stablo ima visinu $-1$, pa je za list $f = -1 - (-1) = 0$.
+
+<div class="okvir">
+
+**Invarijanta AVL stabla**: stablo pretrage u kome za **svaki** čvor važi $|f(u)| \le 1$, tj. $f(u) \in \\{-1, 0, 1\\}$.
+
+</div>
+
+---
+
+<!-- [8] Primer AVL stabla -->
+## Primer AVL stabla
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="pr" style="width:720px;height:360px;"><svg class="iv" width="720" height="360" viewBox="0 0 720 360"><line x1="364.1" y1="73.0" x2="243.9" y2="133.0"/><line x1="197.5" y1="166.5" x2="152.5" y2="211.5"/><line x1="111.5" y1="252.5" x2="66.5" y2="297.5"/><line x1="238.5" y1="166.5" x2="283.5" y2="211.5"/><line x1="415.9" y1="73.0" x2="536.1" y2="133.0"/><line x1="541.5" y1="166.5" x2="496.5" y2="211.5"/><line x1="582.5" y1="166.5" x2="627.5" y2="211.5"/></svg><div class="cv " data-id="prk5" style="left:17px;top:289px">5</div><div class="cv " data-id="prk7" style="left:103px;top:203px">7</div><div class="cv " data-id="prk13" style="left:189px;top:117px">13</div><div class="cv " data-id="prk16" style="left:275px;top:203px">16</div><div class="cv " data-id="prk21" style="left:361px;top:31px">21</div><div class="cv " data-id="prk23" style="left:447px;top:203px">23</div><div class="cv " data-id="prk27" style="left:533px;top:117px">27</div><div class="cv " data-id="prk30" style="left:619px;top:203px">30</div><div class="lbl fl " data-id="prf5" style="left:68px;top:271px">v=0 f=0</div><div class="lbl fl " data-id="prf7" style="left:47px;top:185px;width:63px;text-align:right">v=1 f=1</div><div class="lbl fl " data-id="prf13" style="left:133px;top:99px;width:63px;text-align:right">v=2 f=1</div><div class="lbl fl " data-id="prf16" style="left:326px;top:185px">v=0 f=0</div><div class="lbl fl " data-id="prf21" style="left:412px;top:13px">v=3 f=1</div><div class="lbl fl " data-id="prf23" style="left:391px;top:185px;width:63px;text-align:right">v=0 f=0</div><div class="lbl fl " data-id="prf27" style="left:584px;top:99px">v=1 f=0</div><div class="lbl fl " data-id="prf30" style="left:670px;top:185px">v=0 f=0</div></div><div class="kor"><p>Uz svaki čvor: visina $v$ njegovog podstabla i faktor $f$.</p><p>Čvor 7: levo visina 0, desno prazno ($-1$) → $f = 1$.</p><p>Koren 21: podstabla visina 2 i 1 → $f = 1$.</p><p>Svi faktori su u $\{-1, 0, 1\}$.</p></div></div>
+
+---
+
+<!-- [9] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+Koje od ovih stabala **jeste** AVL stablo?
+
+<ul class="opcije" style="grid-template-columns:repeat(4,1fr)">
+<li><b>A</b><svg class="mini" width="250" height="150" viewBox="0 0 250 150"><line x1="214.2" y1="26.3" x2="140.8" y2="55.7"/><line x1="109.2" y1="68.3" x2="35.8" y2="97.7"/><circle cx="20.0" cy="104.0" r="17" fill="#dbe8f7" stroke="#3d4650" stroke-width="2"/><text x="20.0" y="110.0" text-anchor="middle">2</text><circle cx="125.0" cy="62.0" r="17" fill="#dbe8f7" stroke="#3d4650" stroke-width="2"/><text x="125.0" y="68.0" text-anchor="middle">5</text><circle cx="230.0" cy="20.0" r="17" fill="#dbe8f7" stroke="#3d4650" stroke-width="2"/><text x="230.0" y="26.0" text-anchor="middle">10</text></svg></li><li><b>B</b><svg class="mini" width="250" height="170" viewBox="0 0 250 170"><line x1="114.1" y1="33.1" x2="100.9" y2="48.9"/><line x1="79.1" y1="75.1" x2="65.9" y2="90.9"/><line x1="44.1" y1="117.1" x2="30.9" y2="132.9"/><line x1="135.9" y1="33.1" x2="149.1" y2="48.9"/><line x1="170.9" y1="75.1" x2="184.1" y2="90.9"/><line x1="205.9" y1="117.1" x2="219.1" y2="132.9"/><circle cx="20.0" cy="146.0" r="17" fill="#dbe8f7" stroke="#3d4650" stroke-width="2"/><text x="20.0" y="152.0" text-anchor="middle">1</text><circle cx="55.0" cy="104.0" r="17" fill="#dbe8f7" stroke="#3d4650" stroke-width="2"/><text x="55.0" y="110.0" text-anchor="middle">2</text><circle cx="90.0" cy="62.0" r="17" fill="#dbe8f7" stroke="#3d4650" stroke-width="2"/><text x="90.0" y="68.0" text-anchor="middle">5</text><circle cx="125.0" cy="20.0" r="17" fill="#dbe8f7" stroke="#3d4650" stroke-width="2"/><text x="125.0" y="26.0" text-anchor="middle">10</text><circle cx="160.0" cy="62.0" r="17" fill="#dbe8f7" stroke="#3d4650" stroke-width="2"/><text x="160.0" y="68.0" text-anchor="middle">15</text><circle cx="195.0" cy="104.0" r="17" fill="#dbe8f7" stroke="#3d4650" stroke-width="2"/><text x="195.0" y="110.0" text-anchor="middle">20</text><circle cx="230.0" cy="146.0" r="17" fill="#dbe8f7" stroke="#3d4650" stroke-width="2"/><text x="230.0" y="152.0" text-anchor="middle">25</text></svg></li><li><b>C</b><svg class="mini" width="250" height="150" viewBox="0 0 250 150"><line x1="130.8" y1="27.6" x2="77.2" y2="54.4"/><line x1="50.0" y1="74.0" x2="32.0" y2="92.0"/><line x1="74.0" y1="74.0" x2="92.0" y2="92.0"/><line x1="158.0" y1="32.0" x2="176.0" y2="50.0"/><line x1="200.0" y1="74.0" x2="218.0" y2="92.0"/><circle cx="20.0" cy="104.0" r="17" fill="#dbe8f7" stroke="#3d4650" stroke-width="2"/><text x="20.0" y="110.0" text-anchor="middle">2</text><circle cx="62.0" cy="62.0" r="17" fill="#dbe8f7" stroke="#3d4650" stroke-width="2"/><text x="62.0" y="68.0" text-anchor="middle">5</text><circle cx="104.0" cy="104.0" r="17" fill="#dbe8f7" stroke="#3d4650" stroke-width="2"/><text x="104.0" y="110.0" text-anchor="middle">7</text><circle cx="146.0" cy="20.0" r="17" fill="#dbe8f7" stroke="#3d4650" stroke-width="2"/><text x="146.0" y="26.0" text-anchor="middle">10</text><circle cx="188.0" cy="62.0" r="17" fill="#dbe8f7" stroke="#3d4650" stroke-width="2"/><text x="188.0" y="68.0" text-anchor="middle">15</text><circle cx="230.0" cy="104.0" r="17" fill="#dbe8f7" stroke="#3d4650" stroke-width="2"/><text x="230.0" y="110.0" text-anchor="middle">20</text></svg></li><li><b>D</b><svg class="mini" width="250" height="150" viewBox="0 0 250 150"><line x1="111.7" y1="30.6" x2="85.8" y2="51.4"/><line x1="59.2" y1="72.6" x2="33.3" y2="93.4"/><line x1="88.3" y1="68.3" x2="161.7" y2="97.7"/><line x1="140.8" y1="26.3" x2="214.2" y2="55.7"/><circle cx="20.0" cy="104.0" r="17" fill="#dbe8f7" stroke="#3d4650" stroke-width="2"/><text x="20.0" y="110.0" text-anchor="middle">2</text><circle cx="72.5" cy="62.0" r="17" fill="#dbe8f7" stroke="#3d4650" stroke-width="2"/><text x="72.5" y="68.0" text-anchor="middle">5</text><circle cx="125.0" cy="20.0" r="17" fill="#dbe8f7" stroke="#3d4650" stroke-width="2"/><text x="125.0" y="26.0" text-anchor="middle">10</text><circle cx="177.5" cy="104.0" r="17" fill="#dbe8f7" stroke="#3d4650" stroke-width="2"/><text x="177.5" y="110.0" text-anchor="middle">12</text><circle cx="230.0" cy="62.0" r="17" fill="#dbe8f7" stroke="#3d4650" stroke-width="2"/><text x="230.0" y="68.0" text-anchor="middle">15</text></svg></li>
+</ul>
+
+---
+
+<!-- [10] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">C</span>.
+
+- **A**: $f(10) = 1 - (-1) = 2$.
+- **B**: koren ima $f = 0$, ali $f(5) = 2$ i $f(15) = -2$. Uslov mora da važi u **svakom** čvoru — inače dva duga lanca prolaze.
+- **D**: oblik je savršen, ali 12 je u **levom** podstablu od 10. AVL stablo je pre svega stablo pretrage.
+
+<p class="sitno">Pošto uslov važi u svakom čvoru, svako podstablo AVL stabla je i samo AVL stablo.</p>
+
+---
+
+<!-- [11] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+AVL stablo ima visinu **3**.
+
+Koliko **najmanje** čvorova može da ima?
+
+<ul class="opcije">
+<li><b>A</b>4 — lanac od korena do lista</li><li><b>B</b>7</li><li><b>C</b>8</li><li><b>D</b>15</li>
+</ul>
+
+---
+
+<!-- [12] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">B</span> — 7.
+
+<div class="stuz" style="grid-template-columns:650px 1fr"><div class="stb" data-id="fa" style="width:640px;height:380px;"><svg class="iv" width="640" height="380" viewBox="0 0 640 380"><line x1="346.6" y1="54.0" x2="241.4" y2="112.0"/><line x1="190.6" y1="140.0" x2="85.4" y2="198.0"/><line x1="79.5" y1="233.5" x2="118.5" y2="276.5"/><line x1="235.5" y1="147.5" x2="274.5" y2="190.5"/><line x1="391.5" y1="61.5" x2="430.5" y2="104.5"/><line x1="469.5" y1="147.5" x2="508.5" y2="190.5"/><rect class="ok" x="16" y="82" width="322" height="260" rx="14"/><rect class="ok" x="406" y="82" width="166" height="174" rx="14"/></svg><div class="cv " data-id="fak1" style="left:31px;top:183px">1</div><div class="cv " data-id="fak2" style="left:109px;top:269px">2</div><div class="cv " data-id="fak3" style="left:187px;top:97px">3</div><div class="cv " data-id="fak4" style="left:265px;top:183px">4</div><div class="cv " data-id="fak5" style="left:343px;top:11px">5</div><div class="cv " data-id="fak6" style="left:421px;top:97px">6</div><div class="cv " data-id="fak7" style="left:499px;top:183px">7</div><div class="lbl fl " data-id="faf1" style="left:2px;top:165px;width:36px;text-align:right">f=-1</div><div class="lbl fl " data-id="faf2" style="left:160px;top:251px">f=0</div><div class="lbl fl " data-id="faf3" style="left:167px;top:79px;width:27px;text-align:right">f=1</div><div class="lbl fl " data-id="faf4" style="left:316px;top:165px">f=0</div><div class="lbl fl " data-id="faf5" style="left:394px;top:-7px">f=1</div><div class="lbl fl " data-id="faf6" style="left:472px;top:79px">f=-1</div><div class="lbl fl " data-id="faf7" style="left:550px;top:165px">f=0</div><div class="lbl" style="left:16px;top:346px">levo: visina 2, 4 čvora</div><div class="lbl" style="left:406px;top:260px">desno: visina 1, 2 čvora</div></div><div class="kor"><p>Jedno podstablo mora imati visinu 2, drugo bar 1.</p><p>Oba sa <b>najmanje</b> čvorova: $1 + 4 + 2 = 7$.</p><p>A: lanac nije AVL — $f = \pm 2$ već kod korena.</p></div></div>
+
+---
+
+<!-- [13] Fibonacijeva stabla -->
+## Najmanja AVL stabla date visine
+
+<div class="stb" style="width:1100px;height:380px;"><svg class="iv" width="1100" height="380" viewBox="0 0 1100 380"><line x1="227.3" y1="57.3" x2="256.7" y2="96.7"/><line x1="543.9" y1="50.2" x2="464.1" y2="103.8"/><line x1="457.3" y1="143.3" x2="486.7" y2="182.7"/><line x1="585.3" y1="57.3" x2="614.7" y2="96.7"/><line x1="991.9" y1="50.2" x2="912.1" y2="103.8"/><line x1="863.9" y1="136.2" x2="784.1" y2="189.8"/><line x1="777.3" y1="229.3" x2="806.7" y2="268.7"/><line x1="905.3" y1="143.3" x2="934.7" y2="182.7"/><line x1="1033.3" y1="57.3" x2="1062.7" y2="96.7"/><line x1="1097.3" y1="143.3" x2="1126.7" y2="182.7"/></svg><div class="cv" style="left:21px;top:5px"></div><div class="lbl" style="left:20px;top:340px;font-size:22px">T<sub>0</sub>, $n_0 = 1$</div><div class="cv" style="left:181px;top:5px"></div><div class="cv" style="left:245px;top:91px"></div><div class="lbl" style="left:180px;top:340px;font-size:22px">T<sub>1</sub>, $n_1 = 2$</div><div class="cv" style="left:411px;top:91px"></div><div class="cv" style="left:475px;top:177px"></div><div class="cv" style="left:539px;top:5px"></div><div class="cv" style="left:603px;top:91px"></div><div class="lbl" style="left:410px;top:340px;font-size:22px">T<sub>2</sub>, $n_2 = 4$</div><div class="cv" style="left:731px;top:177px"></div><div class="cv" style="left:795px;top:263px"></div><div class="cv" style="left:859px;top:91px"></div><div class="cv" style="left:923px;top:177px"></div><div class="cv" style="left:987px;top:5px"></div><div class="cv" style="left:1051px;top:91px"></div><div class="cv" style="left:1115px;top:177px"></div><div class="lbl" style="left:730px;top:340px;font-size:22px">T<sub>3</sub>, $n_3 = 7$</div></div>
+
+$T_h$: koren, levo $T_{h-1}$, desno $T_{h-2}$ — **Fibonačijeva stabla** (eng. *Fibonacci trees*).
+
+---
+
+<!-- [14] Rekurencija -->
+## Koliko čvorova ima $T_h$?
+
+<div class="f">$$n_0 = 1,\quad n_1 = 2,\quad n_h = 1 + n_{h-1} + n_{h-2}$$</div>
+
+<div class="tab-mali">
+
+| $h$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| najmanje, $n_h$ | 1 | 2 | 4 | 7 | 12 | 20 | 33 | 54 | 88 |
+| najviše, $2^{h+1}-1$ | 1 | 3 | 7 | 15 | 31 | 63 | 127 | 255 | 511 |
+
+</div>
+
+- Najmanji broj raste **eksponencijalno**, samo sporije od punog stabla.
+- $n_h + 1$: 2, 3, 5, 8, 13, 21… — Fibonačijevi brojevi.
+
+---
+
+<!-- [15] Teorema -->
+## Teorema: visina AVL stabla
+
+<div class="okvir">AVL stablo sa $n \ge 1$ čvorova ima visinu $h \le 2 \log_2 n$.</div>
+
+Niz $n_h$ raste, pa je $n_{h-1} \ge n_{h-2}$:
+
+<div class="f">$$n_h = 1 + n_{h-1} + n_{h-2} > 2\, n_{h-2}$$</div>
+
+- Na svaka **dva** nivoa broj čvorova se bar udvostruči.
+- Indukcijom: $n_h \ge 2^{h/2}$, odnosno $h \le 2 \log_2 n_h \le 2 \log_2 n$.
+
+Lokalni uslov $|f| \le 1$ daje globalnu visinu $O(\log n)$.
+
+---
+
+<!-- [16] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+AVL stablo ima **1000** čvorova.
+
+Kolika je **najveća moguća** visina? (tabela $n_h$ sa prošlog slajda se nastavlja: 143, 232, 376, 609, 986, 1596…)
+
+<ul class="opcije">
+<li><b>A</b>9</li><li><b>B</b>13</li><li><b>C</b>19</li><li><b>D</b>999</li>
+</ul>
+
+---
+
+<!-- [17] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">B</span> — 13.
+
+<div class="tab-mali">
+
+| $h$ | 9 | 10 | 11 | 12 | 13 | 14 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| $n_h$ | 143 | 232 | 376 | 609 | **986** | 1596 |
+
+</div>
+
+- $n_{13} = 986 \le 1000$, a za visinu 14 treba bar 1596 čvorova.
+- **A**: 9 je **najmanja** moguća visina.
+- **C**: 19 je granica iz teoreme, $2 \log_2 1000 \approx 19{,}9$ — tačna, ali gruba.
+- **D**: lanac nije AVL stablo.
+
+---
+
+<!-- [18] Posledica -->
+## Šta to znači za operacije
+
+- `sadrzi`: **ista** funkcija kao kod stabla pretrage — sada $O(\log n)$ u najgorem slučaju.
+- Destruktor: isti.
+- `umetni` i `obrisi`: isti put kao ranije, ali posle izmene uslov $|f| \le 1$ mora ponovo da važi **u svim čvorovima**.
+
+| | `StabloPretrage<T>` | `AVLStablo<T>` |
+| --- | --- | --- |
+| čvor | podatak, `levo`, `desno` | + `visina` |
+| `sadrzi`, destruktor | | isto |
+| `umetni`, `obrisi` | | isto + `uravnotezi` na povratku |
+
+---
+
+<!-- [19] Cvor -->
+## Čvor pamti visinu
+
+```cpp
+struct Cvor {
+    T podatak;
+    Cvor* levo = nullptr;
+    Cvor* desno = nullptr;
+    int visina = 0;
+};
+```
+
+- Faktor ravnoteže treba stalno proveravati. Računanje visine obilaskom je $O(n)$ — preskupo.
+- Zato svaki čvor **čuva** visinu svog podstabla: jedan `int` više po čvoru.
+- Novi čvor je uvek list: `visina = 0`, `new Cvor{x}` i dalje radi.
+
+---
+
+<!-- [20] Pomocne funkcije -->
+<!-- .slide: class="mali" -->
+## Tri pomoćne funkcije, sve $O(1)$
+
+```cpp [1-2|4-5|7-8]
+static int visina(const Cvor* cvor)
+{ return cvor == nullptr ? -1 : cvor->visina; }
+
+static void azuriraj_visinu(Cvor* cvor)
+{ cvor->visina = 1 + std::max(visina(cvor->levo), visina(cvor->desno)); }
+
+static int faktor_ravnoteze(const Cvor* cvor)
+{ return visina(cvor->levo) - visina(cvor->desno); }
+```
+
+- `visina(nullptr)` je $-1$: ostale funkcije ne proveravaju prazno podstablo.
+- `azuriraj_visinu` je tačna samo ako su visine **dece** već tačne → visine se osvežavaju **odozdo naviše**.
+- `static`: rade samo sa čvorovima, ne sa `koren_` i `velicina_`.
+
+---
+
+<!-- [21] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+Čvor ima samo **desno** dete, i ono je list. Polja `visina` su ispravna.
+
+Šta vraća `faktor_ravnoteze` za taj čvor?
+
+<ul class="opcije">
+<li><b>A</b>1</li><li><b>B</b>−1</li><li><b>C</b>0</li><li><b>D</b>program pada: levo je <code>nullptr</code></li>
+</ul>
+
+---
+
+<!-- [22] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">B</span> — $-1$: visina levog je $-1$ (prazno), desnog $0$, pa $-1 - 0 = -1$.
+
+- **A**: obrnut znak — dogovor je *levo minus desno*.
+- **C**: kao da prazno podstablo ima visinu 0.
+- **D**: `visina(cvor->levo)` za `nullptr` vraća $-1$ i ne čita polje.
+
+---
+
+<!-- [23] Neravnoteza -->
+<!-- .slide: data-auto-animate -->
+## Gde nastaje neravnoteža?
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="gn" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="423.4" y1="45.5" x2="276.6" y2="108.5"/><line x1="228.0" y1="138.9" x2="172.0" y2="187.1"/><line x1="272.0" y1="138.9" x2="328.0" y2="187.1"/><line x1="472.0" y1="52.9" x2="528.0" y2="101.1"/></svg><div class="cv " data-id="gnk2" style="left:121px;top:177px">2</div><div class="cv " data-id="gnk4" style="left:221px;top:91px">4</div><div class="cv " data-id="gnk6" style="left:321px;top:177px">6</div><div class="cv " data-id="gnk8" style="left:421px;top:5px">8</div><div class="cv " data-id="gnk10" style="left:521px;top:91px">10</div><div class="lbl fl " data-id="gnf2" style="left:101px;top:159px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="gnf4" style="left:201px;top:73px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="gnf6" style="left:372px;top:159px">f=0</div><div class="lbl fl " data-id="gnf8" style="left:472px;top:-13px">f=1</div><div class="lbl fl " data-id="gnf10" style="left:572px;top:73px">f=0</div></div><div class="kor"><p>AVL stablo. <code>umetni(1)</code>: put 8 → 4 → 2, novi list levo od 2.</p><p>Visina može da poraste samo čvorovima na tom putu.</p></div></div>
+
+---
+
+<!-- [24] Neravnoteza -->
+<!-- .slide: data-auto-animate -->
+## Gde nastaje neravnoteža?
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="gn" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="423.4" y1="45.5" x2="276.6" y2="108.5" class="hi"/><line x1="228.0" y1="138.9" x2="172.0" y2="187.1" class="hi"/><line x1="128.0" y1="224.9" x2="72.0" y2="273.1" class="hi"/><line x1="272.0" y1="138.9" x2="328.0" y2="187.1"/><line x1="472.0" y1="52.9" x2="528.0" y2="101.1"/></svg><div class="cv n" data-id="gnk1" style="left:21px;top:263px">1</div><div class="cv " data-id="gnk2" style="left:121px;top:177px">2</div><div class="cv " data-id="gnk4" style="left:221px;top:91px">4</div><div class="cv " data-id="gnk6" style="left:321px;top:177px">6</div><div class="cv " data-id="gnk8" style="left:421px;top:5px">8</div><div class="cv " data-id="gnk10" style="left:521px;top:91px">10</div><div class="lbl fl " data-id="gnf1" style="left:1px;top:245px;width:27px;text-align:right">f=0</div><div class="lbl fl stari" data-id="gnf2" style="left:101px;top:159px;width:27px;text-align:right">f=?</div><div class="lbl fl stari" data-id="gnf4" style="left:201px;top:73px;width:27px;text-align:right">f=?</div><div class="lbl fl " data-id="gnf6" style="left:372px;top:159px">f=0</div><div class="lbl fl stari" data-id="gnf8" style="left:472px;top:-13px">f=?</div><div class="lbl fl " data-id="gnf10" style="left:572px;top:73px">f=0</div></div><div class="kor"><p>Novi list 1, $f = 0$.</p><p>Faktori na putu se proveravaju <b>odozdo naviše</b>, na povratku iz rekurzije.</p></div></div>
+
+---
+
+<!-- [25] Neravnoteza -->
+<!-- .slide: data-auto-animate -->
+## Gde nastaje neravnoteža?
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="gn" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="423.4" y1="45.5" x2="276.6" y2="108.5" class="hi"/><line x1="228.0" y1="138.9" x2="172.0" y2="187.1" class="hi"/><line x1="128.0" y1="224.9" x2="72.0" y2="273.1" class="hi"/><line x1="272.0" y1="138.9" x2="328.0" y2="187.1"/><line x1="472.0" y1="52.9" x2="528.0" y2="101.1"/></svg><div class="cv n" data-id="gnk1" style="left:21px;top:263px">1</div><div class="cv hi" data-id="gnk2" style="left:121px;top:177px">2</div><div class="cv " data-id="gnk4" style="left:221px;top:91px">4</div><div class="cv " data-id="gnk6" style="left:321px;top:177px">6</div><div class="cv " data-id="gnk8" style="left:421px;top:5px">8</div><div class="cv " data-id="gnk10" style="left:521px;top:91px">10</div><div class="lbl fl " data-id="gnf1" style="left:1px;top:245px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="gnf2" style="left:101px;top:159px;width:27px;text-align:right">f=1</div><div class="lbl fl stari" data-id="gnf4" style="left:201px;top:73px;width:27px;text-align:right">f=?</div><div class="lbl fl " data-id="gnf6" style="left:372px;top:159px">f=0</div><div class="lbl fl stari" data-id="gnf8" style="left:472px;top:-13px">f=?</div><div class="lbl fl " data-id="gnf10" style="left:572px;top:73px">f=0</div></div><div class="kor"><p>Čvor 2: bio je $f = 0$, sada $f = 1$.</p><p>U redu, ali njegova visina je porasla (0 → 1) — idemo dalje gore.</p></div></div>
+
+---
+
+<!-- [26] Neravnoteza -->
+<!-- .slide: data-auto-animate -->
+## Gde nastaje neravnoteža?
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="gn" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="423.4" y1="45.5" x2="276.6" y2="108.5" class="hi"/><line x1="228.0" y1="138.9" x2="172.0" y2="187.1" class="hi"/><line x1="128.0" y1="224.9" x2="72.0" y2="273.1" class="hi"/><line x1="272.0" y1="138.9" x2="328.0" y2="187.1"/><line x1="472.0" y1="52.9" x2="528.0" y2="101.1"/></svg><div class="cv n" data-id="gnk1" style="left:21px;top:263px">1</div><div class="cv " data-id="gnk2" style="left:121px;top:177px">2</div><div class="cv hi" data-id="gnk4" style="left:221px;top:91px">4</div><div class="cv " data-id="gnk6" style="left:321px;top:177px">6</div><div class="cv " data-id="gnk8" style="left:421px;top:5px">8</div><div class="cv " data-id="gnk10" style="left:521px;top:91px">10</div><div class="lbl fl " data-id="gnf1" style="left:1px;top:245px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="gnf2" style="left:101px;top:159px;width:27px;text-align:right">f=1</div><div class="lbl fl " data-id="gnf4" style="left:201px;top:73px;width:27px;text-align:right">f=1</div><div class="lbl fl " data-id="gnf6" style="left:372px;top:159px">f=0</div><div class="lbl fl stari" data-id="gnf8" style="left:472px;top:-13px">f=?</div><div class="lbl fl " data-id="gnf10" style="left:572px;top:73px">f=0</div></div><div class="kor"><p>Čvor 4: bio je $f = 0$, sada $f = 1$.</p><p>Visina opet porasla (1 → 2) — dalje gore.</p></div></div>
+
+---
+
+<!-- [27] Neravnoteza -->
+<!-- .slide: data-auto-animate -->
+## Gde nastaje neravnoteža?
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="gn" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="423.4" y1="45.5" x2="276.6" y2="108.5" class="hi"/><line x1="228.0" y1="138.9" x2="172.0" y2="187.1" class="hi"/><line x1="128.0" y1="224.9" x2="72.0" y2="273.1" class="hi"/><line x1="272.0" y1="138.9" x2="328.0" y2="187.1"/><line x1="472.0" y1="52.9" x2="528.0" y2="101.1"/></svg><div class="cv n" data-id="gnk1" style="left:21px;top:263px">1</div><div class="cv " data-id="gnk2" style="left:121px;top:177px">2</div><div class="cv " data-id="gnk4" style="left:221px;top:91px">4</div><div class="cv " data-id="gnk6" style="left:321px;top:177px">6</div><div class="cv lo" data-id="gnk8" style="left:421px;top:5px">8</div><div class="cv " data-id="gnk10" style="left:521px;top:91px">10</div><div class="lbl fl " data-id="gnf1" style="left:1px;top:245px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="gnf2" style="left:101px;top:159px;width:27px;text-align:right">f=1</div><div class="lbl fl " data-id="gnf4" style="left:201px;top:73px;width:27px;text-align:right">f=1</div><div class="lbl fl " data-id="gnf6" style="left:372px;top:159px">f=0</div><div class="lbl fl bad" data-id="gnf8" style="left:472px;top:-13px">f=2</div><div class="lbl fl " data-id="gnf10" style="left:572px;top:73px">f=0</div></div><div class="kor"><p>Čvor 8: levo visina 2, desno 0 → $f = 2$.</p><div class="okvir"><b>Kritični čvor</b>: prvi čvor na putu od novog lista naviše čiji je $f = \pm 2$.</div><p>Njegova podstabla su i dalje AVL — samo im se visine razlikuju za 2.</p></div></div>
+
+---
+
+<!-- [28] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+U AVL stablo `8 / 4 10 / 2 6 9 12` (po nivoima) umećemo **1**.
+
+Koji čvor je kritični?
+
+<ul class="opcije">
+<li><b>A</b>2</li><li><b>B</b>4</li><li><b>C</b>8</li><li><b>D</b>nijedan</li>
+</ul>
+
+---
+
+<!-- [29] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">D</span> — nijedan.
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="aq" style="width:720px;height:360px;"><svg class="iv" width="720" height="360" viewBox="0 0 720 360"><line x1="383.8" y1="46.5" x2="256.2" y2="107.5"/><line x1="209.0" y1="140.0" x2="161.0" y2="186.0"/><line x1="119.0" y1="226.0" x2="71.0" y2="272.0"/><line x1="251.0" y1="140.0" x2="299.0" y2="186.0"/><line x1="436.2" y1="46.5" x2="563.8" y2="107.5"/><line x1="569.0" y1="140.0" x2="521.0" y2="186.0"/><line x1="611.0" y1="140.0" x2="659.0" y2="186.0"/></svg><div class="cv n" data-id="aqk1" style="left:21px;top:263px">1</div><div class="cv " data-id="aqk2" style="left:111px;top:177px">2</div><div class="cv " data-id="aqk4" style="left:201px;top:91px">4</div><div class="cv " data-id="aqk6" style="left:291px;top:177px">6</div><div class="cv " data-id="aqk8" style="left:381px;top:5px">8</div><div class="cv " data-id="aqk9" style="left:471px;top:177px">9</div><div class="cv " data-id="aqk10" style="left:561px;top:91px">10</div><div class="cv " data-id="aqk12" style="left:651px;top:177px">12</div><div class="lbl fl " data-id="aqf1" style="left:1px;top:245px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="aqf2" style="left:91px;top:159px;width:27px;text-align:right">f=1</div><div class="lbl fl " data-id="aqf4" style="left:181px;top:73px;width:27px;text-align:right">f=1</div><div class="lbl fl " data-id="aqf6" style="left:342px;top:159px">f=0</div><div class="lbl fl " data-id="aqf8" style="left:432px;top:-13px">f=1</div><div class="lbl fl " data-id="aqf9" style="left:451px;top:159px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="aqf10" style="left:612px;top:73px">f=0</div><div class="lbl fl " data-id="aqf12" style="left:702px;top:159px">f=0</div></div><div class="kor"><p>Na putu: $f(2) = 1$, $f(4) = 1$, $f(8) = 1$.</p><p>Visina celog stabla je porasla sa 2 na 3 — to je dozvoljeno.</p><p>Zabluda: „dodat je nivo, nešto mora da se rotira”. Bitna je <b>razlika</b> visina, ne sama visina.</p></div></div>
+
+---
+
+<!-- [30] Blok 1 ukratko -->
+## Blok 1 — ukratko
+
+- Savršen oblik je prestrog: jedno umetanje može da pomeri sve ključeve.
+- **AVL**: u svakom čvoru $|f| \le 1$, gde je $f = h_L - h_D$.
+- Najmanja AVL stabla su Fibonačijeva: $n_h = 1 + n_{h-1} + n_{h-2}$, pa je $h \le 2 \log_2 n$.
+- Čvor čuva `visina`; faktor se računa u $O(1)$, visine se osvežavaju odozdo naviše.
+- **Kritični čvor**: prvi čvor naviše od novog lista sa $f = \pm 2$.
+
+<p class="sitno">U knjizi: uvod glave, „AVL stablo i njegova visina”, „Reprezentacija”.</p>
+
+---
+
+<!-- [31] Plan -->
+## Plan
+
+<ol class="mapa">
+<li class="gotovo">1. AVL uslov i visina stabla</li>
+<li class="sad">2. Rotacije</li>
+<li class="">3. Umetanje, brisanje, <code>std::set</code> i <code>std::map</code></li>
+</ol>
+
+---
+
+<!-- [32] LL opste -->
+<!-- .slide: data-auto-animate -->
+## LL slučaj: rotacija udesno
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="ll" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="463.0" y1="50.6" x2="237.0" y2="139.4"/><line x1="186.4" y1="166.9" x2="70.0" y2="250.0"/><line x1="233.6" y1="166.9" x2="350.0" y2="250.0"/><line x1="513.6" y1="56.9" x2="630.0" y2="140.0"/></svg><div class="tr " data-id="llt1" style="left:22px;top:250px;width:96px;height:170px"><svg width="96" height="170"><polygon points="48,0 0,170 96,170"/></svg><span class="tn">T<sub>1</sub></span><span class="th">h+1</span></div><div class="tr " data-id="llt2" style="left:302px;top:250px;width:96px;height:90px"><svg width="96" height="90"><polygon points="48,0 0,90 96,90"/></svg><span class="tn">T<sub>2</sub></span><span class="th">h</span></div><div class="tr " data-id="llt3" style="left:582px;top:140px;width:96px;height:90px"><svg width="96" height="90"><polygon points="48,0 0,90 96,90"/></svg><span class="tn">T<sub>3</sub></span><span class="th">h</span></div><div class="cv lo" data-id="llkA" style="left:461px;top:11px">A</div><div class="cv " data-id="llkB" style="left:181px;top:121px">B</div><div class="lbl fl bad" data-id="llfA" style="left:512px;top:-7px">f=2</div><div class="lbl fl " data-id="llfB" style="left:232px;top:103px">f=1</div></div><div class="kor"><p>$f(A) = 2$: levo je više za 2. $B$ je levo dete, $f(B) = 1$.</p><p><b>LL slučaj</b>: višak je levo od $A$, pa još jednom levo od $B$.</p><p>Trouglovi su cela podstabla; ispod je njihova visina.</p></div></div>
+
+---
+
+<!-- [33] LL opste -->
+<!-- .slide: data-auto-animate -->
+## LL slučaj: rotacija udesno
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="ll" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="463.0" y1="50.6" x2="237.0" y2="139.4"/><line x1="186.4" y1="166.9" x2="70.0" y2="250.0"/><line x1="233.6" y1="166.9" x2="350.0" y2="250.0"/><line x1="513.6" y1="56.9" x2="630.0" y2="140.0"/></svg><div class="tr " data-id="llt1" style="left:22px;top:250px;width:96px;height:170px"><svg width="96" height="170"><polygon points="48,0 0,170 96,170"/></svg><span class="tn">T<sub>1</sub></span><span class="th">h+1</span></div><div class="tr hi" data-id="llt2" style="left:302px;top:250px;width:96px;height:90px"><svg width="96" height="90"><polygon points="48,0 0,90 96,90"/></svg><span class="tn">T<sub>2</sub></span><span class="th">h</span></div><div class="tr " data-id="llt3" style="left:582px;top:140px;width:96px;height:90px"><svg width="96" height="90"><polygon points="48,0 0,90 96,90"/></svg><span class="tn">T<sub>3</sub></span><span class="th">h</span></div><div class="cv lo" data-id="llkA" style="left:461px;top:11px">A</div><div class="cv " data-id="llkB" style="left:181px;top:121px">B</div><div class="lbl fl bad" data-id="llfA" style="left:512px;top:-7px">f=2</div><div class="lbl fl " data-id="llfB" style="left:232px;top:103px">f=1</div></div><div class="kor"><p>Infiksni redosled:</p><div class="niz kut"><span class="c ">T<sub>1</sub></span><span class="c n">B</span><span class="c hi">T<sub>2</sub></span><span class="c n">A</span><span class="c ">T<sub>3</sub></span></div><p>$T_2$ je desno od $B$, ali i levo od $A$ — svi ključevi u $T_2$ su <b>između</b> $B$ i $A$.</p></div></div>
+
+---
+
+<!-- [34] LL opste -->
+<!-- .slide: data-auto-animate -->
+## LL slučaj: rotacija udesno
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="ll" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="237.0" y1="50.6" x2="463.0" y2="139.4"/><line x1="186.4" y1="56.9" x2="70.0" y2="140.0"/><line x1="466.4" y1="166.9" x2="350.0" y2="250.0"/><line x1="513.6" y1="166.9" x2="630.0" y2="250.0"/></svg><div class="tr " data-id="llt1" style="left:22px;top:140px;width:96px;height:170px"><svg width="96" height="170"><polygon points="48,0 0,170 96,170"/></svg><span class="tn">T<sub>1</sub></span><span class="th">h+1</span></div><div class="tr hi" data-id="llt2" style="left:302px;top:250px;width:96px;height:90px"><svg width="96" height="90"><polygon points="48,0 0,90 96,90"/></svg><span class="tn">T<sub>2</sub></span><span class="th">h</span></div><div class="tr " data-id="llt3" style="left:582px;top:250px;width:96px;height:90px"><svg width="96" height="90"><polygon points="48,0 0,90 96,90"/></svg><span class="tn">T<sub>3</sub></span><span class="th">h</span></div><div class="cv " data-id="llkA" style="left:461px;top:121px">A</div><div class="cv " data-id="llkB" style="left:181px;top:11px">B</div><div class="lbl fl " data-id="llfA" style="left:512px;top:103px">f=0</div><div class="lbl fl " data-id="llfB" style="left:232px;top:-7px">f=0</div></div><div class="kor"><p><b>Rotacija udesno</b> (eng. <i>right rotation</i>) oko $A$:</p><p>$B$ postaje koren, $A$ njegovo desno dete, $T_2$ prelazi kod $A$.</p><div class="niz kut"><span class="c ">T<sub>1</sub></span><span class="c n">B</span><span class="c hi">T<sub>2</sub></span><span class="c n">A</span><span class="c ">T<sub>3</sub></span></div><p>Infiksni redosled je <b>isti</b>. Visina: $h+3$ → $h+2$.</p></div></div>
+
+---
+
+<!-- [35] Sta se menja -->
+## Rotacija: šta se tačno menja
+
+- **Tri veze**: levo od $A$ (sada $T_2$), desno od $B$ (sada $A$), i pokazivač u roditelju (sada $B$).
+- **Dve visine**: $A$ i $B$. Visine $T_1$, $T_2$, $T_3$ se ne menjaju — premeštaju se kao celine.
+- $T_1$ se penje za nivo, $T_3$ spušta, $T_2$ ostaje na istoj dubini.
+- Posle: $f(A) = 0$ (podstabla $h$ i $h$), $f(B) = 0$ (podstabla $h+1$ i $h+1$).
+
+<div class="okvir">Rotacija menja <b>oblik</b>, a čuva <b>redosled</b> — invarijanta stabla pretrage ostaje. Cena: $O(1)$.</div>
+
+<p class="sitno">Na slici: horizontalni položaj svakog dela je njegovo mesto u sortiranom redosledu. Pri rotaciji se delovi pomeraju samo gore-dole.</p>
+
+---
+
+<!-- [36] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+Pri rotaciji udesno podstablo $T_2$ prelazi iz desnog podstabla od $B$ u levo podstablo od $A$.
+
+Zašto to **sme**?
+
+<ul class="opcije">
+<li><b>A</b>zato što $T_2$ i $T_3$ imaju istu visinu</li><li><b>B</b>zato što su svi ključevi u $T_2$ između ključeva $B$ i $A$</li><li><b>C</b>zato što je $T_2$ uvek prazno</li><li><b>D</b>ne sme — tu se kvari uređenost, pa je posle treba popraviti</li>
+</ul>
+
+---
+
+<!-- [37] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">B</span>.
+
+- $T_2$ je u polaznom stablu **desno od $B$** (veći od $B$) i u **levom podstablu od $A$** (manji od $A$).
+- Kao levo podstablo od $A$, koji je sada desno od $B$, $T_2$ je opet između $B$ i $A$.
+- **A**: jednake visine su razlog zašto je posle $f(A) = 0$ — to je ravnoteža, ne uređenost.
+- **C**: $T_2$ može biti prazno (kad je $h = -1$), ali ne mora.
+
+---
+
+<!-- [38] LL korak -->
+<!-- .slide: data-auto-animate -->
+## Rotacija udesno, red po red
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="lk" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="423.4" y1="115.5" x2="279.4" y2="177.4" marker-end="url(#mk)"/><line x1="228.0" y1="208.9" x2="174.3" y2="255.1" marker-end="url(#mk)"/><line x1="128.0" y1="294.9" x2="74.3" y2="341.1" marker-end="url(#mk)"/><line x1="272.0" y1="208.9" x2="325.7" y2="255.1" marker-end="url(#mk)"/><line x1="472.0" y1="122.9" x2="525.7" y2="169.1" marker-end="url(#mk)"/><line x1="450" y1="40" x2="450.0" y2="72.0" marker-end="url(#mk)"/></svg><div class="cv " data-id="lkk1" style="left:21px;top:333px">1</div><div class="cv " data-id="lkk2" style="left:121px;top:247px">2</div><div class="cv " data-id="lkk4" style="left:221px;top:161px">4</div><div class="cv " data-id="lkk6" style="left:321px;top:247px">6</div><div class="cv lo" data-id="lkk8" style="left:421px;top:75px">8</div><div class="cv " data-id="lkk10" style="left:521px;top:161px">10</div><div class="lbl fl " data-id="lkf1" style="left:72px;top:315px">v=0 f=0</div><div class="lbl fl " data-id="lkf2" style="left:65px;top:229px;width:63px;text-align:right">v=1 f=1</div><div class="lbl fl " data-id="lkf4" style="left:165px;top:143px;width:63px;text-align:right">v=2 f=1</div><div class="lbl fl " data-id="lkf6" style="left:372px;top:229px">v=0 f=0</div><div class="lbl fl " data-id="lkf8" style="left:472px;top:57px">v=3 f=2</div><div class="lbl fl " data-id="lkf10" style="left:572px;top:143px">v=0 f=0</div><div class="kp" data-id="lkkp" style="left:410px;top:6px">koren_</div><div class="lbl ac vr" data-id="lkva" style="left:399px;top:90px">a</div><div class="lbl ac vr" data-id="lkvb" style="left:199px;top:176px">b</div></div><div class="kor"><pre class="kodk"><span class="tek">Cvor* a = cvor;</span><span class="tek">Cvor* b = a-&gt;levo;</span><span>a-&gt;levo = b-&gt;desno;</span><span>b-&gt;desno = a;</span><span>azuriraj_visinu(a);</span><span>azuriraj_visinu(b);</span><span>cvor = b;</span></pre><p>Stablo posle umetanja 1. Kritični je 8, a $f(4) = 1$: LL.</p><p><code>cvor</code> je <code>koren_</code>.</p></div></div>
+
+---
+
+<!-- [39] LL korak -->
+<!-- .slide: data-auto-animate -->
+## Rotacija udesno, red po red
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="lk" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="228.0" y1="208.9" x2="174.3" y2="255.1" marker-end="url(#mk)"/><line x1="128.0" y1="294.9" x2="74.3" y2="341.1" marker-end="url(#mk)"/><line x1="272.0" y1="208.9" x2="325.7" y2="255.1" marker-end="url(#mk)"/><line x1="472.0" y1="122.9" x2="525.7" y2="169.1" marker-end="url(#mk)"/><line x1="435.4" y1="129.1" x2="366.1" y2="248.3" class="hi" marker-end="url(#mkh)"/><line x1="450" y1="40" x2="450.0" y2="72.0" marker-end="url(#mk)"/></svg><div class="cv " data-id="lkk1" style="left:21px;top:333px">1</div><div class="cv " data-id="lkk2" style="left:121px;top:247px">2</div><div class="cv " data-id="lkk4" style="left:221px;top:161px">4</div><div class="cv " data-id="lkk6" style="left:321px;top:247px">6</div><div class="cv lo" data-id="lkk8" style="left:421px;top:75px">8</div><div class="cv " data-id="lkk10" style="left:521px;top:161px">10</div><div class="lbl fl " data-id="lkf1" style="left:72px;top:315px">v=0 f=0</div><div class="lbl fl " data-id="lkf2" style="left:65px;top:229px;width:63px;text-align:right">v=1 f=1</div><div class="lbl fl " data-id="lkf4" style="left:165px;top:143px;width:63px;text-align:right">v=2 f=1</div><div class="lbl fl " data-id="lkf6" style="left:372px;top:229px">v=0 f=0</div><div class="lbl fl " data-id="lkf8" style="left:472px;top:57px">v=3 f=2</div><div class="lbl fl " data-id="lkf10" style="left:572px;top:143px">v=0 f=0</div><div class="kp" data-id="lkkp" style="left:410px;top:6px">koren_</div><div class="lbl ac vr" data-id="lkva" style="left:399px;top:90px">a</div><div class="lbl ac vr" data-id="lkvb" style="left:199px;top:176px">b</div></div><div class="kor"><pre class="kodk"><span class="bilo">Cvor* a = cvor;</span><span class="bilo">Cvor* b = a-&gt;levo;</span><span class="tek">a-&gt;levo = b-&gt;desno;</span><span>b-&gt;desno = a;</span><span>azuriraj_visinu(a);</span><span>azuriraj_visinu(b);</span><span>cvor = b;</span></pre><p>Levo od 8 sada je 6.</p><p>Na 6 pokazuju dve veze. Čvorovi 4, 2, 1 dostupni su samo preko <code>b</code>.</p></div></div>
+
+---
+
+<!-- [40] LL korak -->
+<!-- .slide: data-auto-animate -->
+## Rotacija udesno, red po red
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="lk" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="228.0" y1="208.9" x2="174.3" y2="255.1" marker-end="url(#mk)"/><line x1="128.0" y1="294.9" x2="74.3" y2="341.1" marker-end="url(#mk)"/><line x1="472.0" y1="122.9" x2="525.7" y2="169.1" marker-end="url(#mk)"/><line x1="435.4" y1="129.1" x2="366.1" y2="248.3" marker-end="url(#mk)"/><line x1="276.6" y1="178.5" x2="420.6" y2="116.6" class="hi" marker-end="url(#mkh)"/><line x1="450" y1="40" x2="450.0" y2="72.0" marker-end="url(#mk)"/></svg><div class="cv " data-id="lkk1" style="left:21px;top:333px">1</div><div class="cv " data-id="lkk2" style="left:121px;top:247px">2</div><div class="cv " data-id="lkk4" style="left:221px;top:161px">4</div><div class="cv " data-id="lkk6" style="left:321px;top:247px">6</div><div class="cv lo" data-id="lkk8" style="left:421px;top:75px">8</div><div class="cv " data-id="lkk10" style="left:521px;top:161px">10</div><div class="lbl fl " data-id="lkf1" style="left:72px;top:315px">v=0 f=0</div><div class="lbl fl " data-id="lkf2" style="left:65px;top:229px;width:63px;text-align:right">v=1 f=1</div><div class="lbl fl " data-id="lkf4" style="left:165px;top:143px;width:63px;text-align:right">v=2 f=1</div><div class="lbl fl " data-id="lkf6" style="left:372px;top:229px">v=0 f=0</div><div class="lbl fl " data-id="lkf8" style="left:472px;top:57px">v=3 f=2</div><div class="lbl fl " data-id="lkf10" style="left:572px;top:143px">v=0 f=0</div><div class="kp" data-id="lkkp" style="left:410px;top:6px">koren_</div><div class="lbl ac vr" data-id="lkva" style="left:399px;top:90px">a</div><div class="lbl ac vr" data-id="lkvb" style="left:199px;top:176px">b</div></div><div class="kor"><pre class="kodk"><span class="bilo">Cvor* a = cvor;</span><span class="bilo">Cvor* b = a-&gt;levo;</span><span class="bilo">a-&gt;levo = b-&gt;desno;</span><span class="tek">b-&gt;desno = a;</span><span>azuriraj_visinu(a);</span><span>azuriraj_visinu(b);</span><span>cvor = b;</span></pre><p>Desno od 4 sada je 8. Strelica ide <b>naviše</b>.</p><p>Polja <code>visina</code> još su stara.</p></div></div>
+
+---
+
+<!-- [41] LL korak -->
+<!-- .slide: data-auto-animate -->
+## Rotacija udesno, red po red
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="lk" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="228.0" y1="208.9" x2="174.3" y2="255.1" marker-end="url(#mk)"/><line x1="128.0" y1="294.9" x2="74.3" y2="341.1" marker-end="url(#mk)"/><line x1="472.0" y1="122.9" x2="525.7" y2="169.1" marker-end="url(#mk)"/><line x1="435.4" y1="129.1" x2="366.1" y2="248.3" marker-end="url(#mk)"/><line x1="276.6" y1="178.5" x2="420.6" y2="116.6" marker-end="url(#mk)"/><line x1="450" y1="40" x2="450.0" y2="72.0" marker-end="url(#mk)"/></svg><div class="cv " data-id="lkk1" style="left:21px;top:333px">1</div><div class="cv " data-id="lkk2" style="left:121px;top:247px">2</div><div class="cv g" data-id="lkk4" style="left:221px;top:161px">4</div><div class="cv " data-id="lkk6" style="left:321px;top:247px">6</div><div class="cv g" data-id="lkk8" style="left:421px;top:75px">8</div><div class="cv " data-id="lkk10" style="left:521px;top:161px">10</div><div class="lbl fl " data-id="lkf1" style="left:72px;top:315px">v=0 f=0</div><div class="lbl fl " data-id="lkf2" style="left:65px;top:229px;width:63px;text-align:right">v=1 f=1</div><div class="lbl fl " data-id="lkf4" style="left:165px;top:143px;width:63px;text-align:right">v=2 f=0</div><div class="lbl fl " data-id="lkf6" style="left:372px;top:229px">v=0 f=0</div><div class="lbl fl " data-id="lkf8" style="left:472px;top:57px">v=1 f=0</div><div class="lbl fl " data-id="lkf10" style="left:572px;top:143px">v=0 f=0</div><div class="kp" data-id="lkkp" style="left:410px;top:6px">koren_</div><div class="lbl ac vr" data-id="lkva" style="left:399px;top:90px">a</div><div class="lbl ac vr" data-id="lkvb" style="left:199px;top:176px">b</div></div><div class="kor"><pre class="kodk"><span class="bilo">Cvor* a = cvor;</span><span class="bilo">Cvor* b = a-&gt;levo;</span><span class="bilo">a-&gt;levo = b-&gt;desno;</span><span class="bilo">b-&gt;desno = a;</span><span class="tek">azuriraj_visinu(a);</span><span class="tek">azuriraj_visinu(b);</span><span>cvor = b;</span></pre><p>Prvo <code>a</code> (8): deca 6 i 10 → $v = 1$.</p><p>Zatim <code>b</code> (4): deca 2 i 8 → $v = 2$.</p></div></div>
+
+---
+
+<!-- [42] LL korak -->
+<!-- .slide: data-auto-animate -->
+## Rotacija udesno, red po red
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="lk" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="228.0" y1="208.9" x2="174.3" y2="255.1" marker-end="url(#mk)"/><line x1="128.0" y1="294.9" x2="74.3" y2="341.1" marker-end="url(#mk)"/><line x1="472.0" y1="122.9" x2="525.7" y2="169.1" marker-end="url(#mk)"/><line x1="435.4" y1="129.1" x2="366.1" y2="248.3" marker-end="url(#mk)"/><line x1="276.6" y1="178.5" x2="420.6" y2="116.6" marker-end="url(#mk)"/><line x1="450" y1="40" x2="275.6" y2="170.8" class="hi" marker-end="url(#mkh)"/></svg><div class="cv " data-id="lkk1" style="left:21px;top:333px">1</div><div class="cv " data-id="lkk2" style="left:121px;top:247px">2</div><div class="cv g" data-id="lkk4" style="left:221px;top:161px">4</div><div class="cv " data-id="lkk6" style="left:321px;top:247px">6</div><div class="cv g" data-id="lkk8" style="left:421px;top:75px">8</div><div class="cv " data-id="lkk10" style="left:521px;top:161px">10</div><div class="lbl fl " data-id="lkf1" style="left:72px;top:315px">v=0 f=0</div><div class="lbl fl " data-id="lkf2" style="left:65px;top:229px;width:63px;text-align:right">v=1 f=1</div><div class="lbl fl " data-id="lkf4" style="left:165px;top:143px;width:63px;text-align:right">v=2 f=0</div><div class="lbl fl " data-id="lkf6" style="left:372px;top:229px">v=0 f=0</div><div class="lbl fl " data-id="lkf8" style="left:472px;top:57px">v=1 f=0</div><div class="lbl fl " data-id="lkf10" style="left:572px;top:143px">v=0 f=0</div><div class="kp" data-id="lkkp" style="left:410px;top:6px">koren_</div><div class="lbl ac vr" data-id="lkva" style="left:399px;top:90px">a</div><div class="lbl ac vr" data-id="lkvb" style="left:199px;top:176px">b</div></div><div class="kor"><pre class="kodk"><span class="bilo">Cvor* a = cvor;</span><span class="bilo">Cvor* b = a-&gt;levo;</span><span class="bilo">a-&gt;levo = b-&gt;desno;</span><span class="bilo">b-&gt;desno = a;</span><span class="bilo">azuriraj_visinu(a);</span><span class="bilo">azuriraj_visinu(b);</span><span class="tek">cvor = b;</span></pre><p><code>cvor</code> je referenca na <code>koren_</code>: sada pokazuje na 4.</p><p>Gotovo: tri veze, dve visine.</p></div></div>
+
+---
+
+<!-- [43] LL korak -->
+<!-- .slide: data-auto-animate -->
+## Rotacija udesno, red po red
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="lk" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="228.0" y1="122.9" x2="174.3" y2="169.1" marker-end="url(#mk)"/><line x1="128.0" y1="208.9" x2="74.3" y2="255.1" marker-end="url(#mk)"/><line x1="276.6" y1="115.5" x2="420.6" y2="177.4" marker-end="url(#mk)"/><line x1="428.0" y1="208.9" x2="374.3" y2="255.1" marker-end="url(#mk)"/><line x1="472.0" y1="208.9" x2="525.7" y2="255.1" marker-end="url(#mk)"/><line x1="450" y1="40" x2="280.5" y2="94.2" marker-end="url(#mk)"/></svg><div class="cv " data-id="lkk1" style="left:21px;top:247px">1</div><div class="cv " data-id="lkk2" style="left:121px;top:161px">2</div><div class="cv " data-id="lkk4" style="left:221px;top:75px">4</div><div class="cv " data-id="lkk6" style="left:321px;top:247px">6</div><div class="cv " data-id="lkk8" style="left:421px;top:161px">8</div><div class="cv " data-id="lkk10" style="left:521px;top:247px">10</div><div class="lbl fl " data-id="lkf1" style="left:72px;top:229px">v=0 f=0</div><div class="lbl fl " data-id="lkf2" style="left:65px;top:143px;width:63px;text-align:right">v=1 f=1</div><div class="lbl fl " data-id="lkf4" style="left:272px;top:57px">v=2 f=0</div><div class="lbl fl " data-id="lkf6" style="left:265px;top:229px;width:63px;text-align:right">v=0 f=0</div><div class="lbl fl " data-id="lkf8" style="left:472px;top:143px">v=1 f=0</div><div class="lbl fl " data-id="lkf10" style="left:572px;top:229px">v=0 f=0</div><div class="kp" data-id="lkkp" style="left:410px;top:6px">koren_</div><div class="lbl ac vr" data-id="lkva" style="left:487px;top:176px">a</div><div class="lbl ac vr" data-id="lkvb" style="left:199px;top:90px">b</div></div><div class="kor"><p>Isto stablo, nacrtano po nivoima.</p><p>Visina 3 → 2. Infiksno i dalje <code>1 2 4 6 8 10</code>.</p></div></div>
+
+---
+
+<!-- [44] Pisemo zajedno -->
+<span class="oznaka p">Pišemo zajedno</span>
+
+## `rotiraj_udesno` (fajl `demo_09.cpp`)
+
+```cpp
+template <typename T>
+void AVLStablo<T>::rotiraj_udesno(Cvor*&amp; cvor)
+{
+    // TODO uzivo
+}
+```
+
+Šta su `a` i `b`? Koje tri veze se menjaju, i kojim redom? Čije visine, i kojim redom?
+
+<p class="sitno"><code>uravnotezi</code> i <code>umetni</code> su gotovi, pa provere već umeću ključeve i traže rotacije.</p>
+
+---
+
+<!-- [45] rotiraj_udesno -->
+## `rotiraj_udesno`
+
+```cpp [4-5|6|7|9-10|11]
+template <typename T>
+void AVLStablo<T>::rotiraj_udesno(Cvor*&amp; cvor)
+{
+    Cvor* a = cvor;
+    Cvor* b = a->levo;
+    a->levo = b->desno;
+    b->desno = a;
+
+    azuriraj_visinu(a);
+    azuriraj_visinu(b);
+    cvor = b;
+}
+```
+
+- `Cvor*& cvor`: polje u roditelju ili `koren_` — roditelja ne treba znati.
+- `a` je sada dete od `b`: prvo visina deteta, pa roditelja.
+
+---
+
+<!-- [46] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+U `rotiraj_udesno` student je zaboravio poslednji red, `cvor = b;`.
+
+U AVL stablo umeće 8, 4, 10, 2, 6, 1. Šta ispisuje ispis po nivoima?
+
+<ul class="opcije">
+<li><b>A</b><code>4 / 2 8 / 1 6 10</code></li><li><b>B</b><code>8 / 6 10</code></li><li><b>C</b><code>8 / 4 10 / 2 6 / 1</code></li><li><b>D</b>program pada</li>
+</ul>
+
+---
+
+<!-- [47] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">B</span> — `8 / 6 10`.
+
+- Veze su promenjene, ali `koren_` i dalje pokazuje na 8 — a levo od 8 je sada 6.
+- Čvorovi 4, 2 i 1 nisu dostupni iz korena: izgubljeni su i **cure** (sanitajzer ih prijavljuje).
+- **A** bi bio tačan da roditelj (ovde `koren_`) dobije novi koren podstabla — upravo to radi `cvor = b`.
+
+---
+
+<!-- [48] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+U `rotiraj_udesno` zamenjena su dva reda:
+
+```cpp
+    azuriraj_visinu(b);
+    azuriraj_visinu(a);
+```
+
+U AVL stablo umećemo 8, 4, 10, 2, 6, 1. Oblik je ispravan: `4 / 2 8 / 1 6 10`.
+
+Koju visinu je zapisao koren 4?
+
+<ul class="opcije">
+<li><b>A</b>2</li><li><b>B</b>3</li><li><b>C</b>4</li><li><b>D</b>1</li>
+</ul>
+
+---
+
+<!-- [49] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">C</span> — 4, a prava visina je 2.
+
+- `b` (4) računa visinu dok `a` (8) još ima **staru** visinu 3: $1 + \max(1, 3) = 4$.
+- Tek posle toga `a` dobija tačnu visinu 1 — ali 4 to više ne vidi.
+- Oblik je dobar, ali zapisane visine lažu. Sledeće odluke o rotacijama bile bi pogrešne.
+
+<p class="sitno">Visina roditelja se računa iz visina dece — zato odozdo naviše.</p>
+
+---
+
+<!-- [50] rotiraj_ulevo -->
+## Rotacija ulevo: ogledalo
+
+```cpp [4-5|6-7|9-11]
+template <typename T>
+void AVLStablo<T>::rotiraj_ulevo(Cvor*&amp; cvor)
+{
+    Cvor* a = cvor;
+    Cvor* b = a->desno;
+    a->desno = b->levo;
+    b->levo = a;
+
+    azuriraj_visinu(a);
+    azuriraj_visinu(b);
+    cvor = b;
+}
+```
+
+- Isti kod, `levo` ↔ `desno`. **RR slučaj**: $f(A) = -2$, $f(B) = -1$, gde je $B$ desno dete.
+- Levo podstablo od $B$ prelazi kao desno podstablo od $A$.
+
+---
+
+<!-- [51] RR primer -->
+<!-- .slide: data-auto-animate -->
+## RR primer: umetanje 1, 2, 3
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="rr" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="204.1" y1="56.1" x2="305.9" y2="123.9"/><line x1="354.1" y1="156.1" x2="455.9" y2="223.9"/></svg><div class="cv lo" data-id="rrk1" style="left:151px;top:11px">1</div><div class="cv " data-id="rrk2" style="left:301px;top:111px">2</div><div class="cv n" data-id="rrk3" style="left:451px;top:211px">3</div><div class="lbl fl bad" data-id="rrf1" style="left:202px;top:-7px">f=-2</div><div class="lbl fl " data-id="rrf2" style="left:352px;top:93px">f=-1</div><div class="lbl fl " data-id="rrf3" style="left:502px;top:193px">f=0</div><div class="lbl ac vr" data-id="rrvA" style="left:129px;top:26px">A</div><div class="lbl ac vr" data-id="rrvB" style="left:367px;top:126px">B</div></div><div class="kor"><p>Umetanje 1, 2, 3. Posle 3: $f(1) = -2$, $f(2) = -1$.</p><p>Desno, pa desno: <b>RR</b> → rotacija <b>ulevo</b> oko 1.</p></div></div>
+
+---
+
+<!-- [52] RR primer -->
+<!-- .slide: data-auto-animate -->
+## RR primer: umetanje 1, 2, 3
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="rr" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="305.9" y1="56.1" x2="204.1" y2="123.9"/><line x1="354.1" y1="56.1" x2="455.9" y2="123.9"/></svg><div class="cv " data-id="rrk1" style="left:151px;top:111px">1</div><div class="cv " data-id="rrk2" style="left:301px;top:11px">2</div><div class="cv n" data-id="rrk3" style="left:451px;top:111px">3</div><div class="lbl fl " data-id="rrf1" style="left:131px;top:93px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="rrf2" style="left:352px;top:-7px">f=0</div><div class="lbl fl " data-id="rrf3" style="left:502px;top:93px">f=0</div><div class="lbl ac vr" data-id="rrvA" style="left:129px;top:126px">A</div><div class="lbl ac vr" data-id="rrvB" style="left:279px;top:26px">B</div></div><div class="kor"><p>2 je koren, 1 levo dete. Levo podstablo od 2 (prazno) postalo je desno podstablo od 1.</p><p>Ključevi se pomeraju samo gore-dole.</p></div></div>
+
+---
+
+<!-- [52a] RR korak -->
+<!-- .slide: data-auto-animate -->
+## Rotacija ulevo, red po red
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="rk" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="138.0" y1="122.9" x2="84.3" y2="169.1" marker-end="url(#mk)"/><line x1="186.6" y1="115.5" x2="330.6" y2="177.4" marker-end="url(#mk)"/><line x1="338.0" y1="208.9" x2="284.3" y2="255.1" marker-end="url(#mk)"/><line x1="382.0" y1="208.9" x2="435.7" y2="255.1" marker-end="url(#mk)"/><line x1="482.0" y1="294.9" x2="535.7" y2="341.1" marker-end="url(#mk)"/><line x1="160" y1="40" x2="160.0" y2="72.0" marker-end="url(#mk)"/></svg><div class="cv " data-id="rkk2" style="left:31px;top:161px">2</div><div class="cv lo" data-id="rkk4" style="left:131px;top:75px">4</div><div class="cv " data-id="rkk6" style="left:231px;top:247px">6</div><div class="cv " data-id="rkk8" style="left:331px;top:161px">8</div><div class="cv " data-id="rkk9" style="left:431px;top:247px">9</div><div class="cv " data-id="rkk10" style="left:531px;top:333px">10</div><div class="lbl fl " data-id="rkf2" style="left:82px;top:143px">v=0 f=0</div><div class="lbl fl " data-id="rkf4" style="left:182px;top:57px">v=3 f=-2</div><div class="lbl fl " data-id="rkf6" style="left:175px;top:229px;width:63px;text-align:right">v=0 f=0</div><div class="lbl fl " data-id="rkf8" style="left:382px;top:143px">v=2 f=-1</div><div class="lbl fl " data-id="rkf9" style="left:482px;top:229px">v=1 f=-1</div><div class="lbl fl " data-id="rkf10" style="left:582px;top:315px">v=0 f=0</div><div class="kp" data-id="rkkp" style="left:120px;top:6px">koren_</div><div class="lbl ac vr" data-id="rkva" style="left:109px;top:90px">a</div><div class="lbl ac vr" data-id="rkvb" style="left:397px;top:176px">b</div></div><div class="kor"><pre class="kodk"><span class="tek">Cvor* a = cvor;</span><span class="tek">Cvor* b = a-&gt;desno;</span><span>a-&gt;desno = b-&gt;levo;</span><span>b-&gt;levo = a;</span><span>azuriraj_visinu(a);</span><span>azuriraj_visinu(b);</span><span>cvor = b;</span></pre><p>Umetnut je 10. Kritični je 4, a $f(8) = -1$: <b>RR</b>.</p><p>Ogledalo primera 8, 4, 10, 2, 6, 1.</p></div></div>
+
+---
+
+<!-- [52b] RR korak -->
+<!-- .slide: data-auto-animate -->
+## Rotacija ulevo, red po red
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="rk" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="138.0" y1="122.9" x2="84.3" y2="169.1" marker-end="url(#mk)"/><line x1="338.0" y1="208.9" x2="284.3" y2="255.1" marker-end="url(#mk)"/><line x1="382.0" y1="208.9" x2="435.7" y2="255.1" marker-end="url(#mk)"/><line x1="482.0" y1="294.9" x2="535.7" y2="341.1" marker-end="url(#mk)"/><line x1="174.6" y1="129.1" x2="243.9" y2="248.3" class="hi" marker-end="url(#mkh)"/><line x1="160" y1="40" x2="160.0" y2="72.0" marker-end="url(#mk)"/></svg><div class="cv " data-id="rkk2" style="left:31px;top:161px">2</div><div class="cv lo" data-id="rkk4" style="left:131px;top:75px">4</div><div class="cv " data-id="rkk6" style="left:231px;top:247px">6</div><div class="cv " data-id="rkk8" style="left:331px;top:161px">8</div><div class="cv " data-id="rkk9" style="left:431px;top:247px">9</div><div class="cv " data-id="rkk10" style="left:531px;top:333px">10</div><div class="lbl fl " data-id="rkf2" style="left:82px;top:143px">v=0 f=0</div><div class="lbl fl " data-id="rkf4" style="left:182px;top:57px">v=3 f=-2</div><div class="lbl fl " data-id="rkf6" style="left:175px;top:229px;width:63px;text-align:right">v=0 f=0</div><div class="lbl fl " data-id="rkf8" style="left:382px;top:143px">v=2 f=-1</div><div class="lbl fl " data-id="rkf9" style="left:482px;top:229px">v=1 f=-1</div><div class="lbl fl " data-id="rkf10" style="left:582px;top:315px">v=0 f=0</div><div class="kp" data-id="rkkp" style="left:120px;top:6px">koren_</div><div class="lbl ac vr" data-id="rkva" style="left:109px;top:90px">a</div><div class="lbl ac vr" data-id="rkvb" style="left:397px;top:176px">b</div></div><div class="kor"><pre class="kodk"><span class="bilo">Cvor* a = cvor;</span><span class="bilo">Cvor* b = a-&gt;desno;</span><span class="tek">a-&gt;desno = b-&gt;levo;</span><span>b-&gt;levo = a;</span><span>azuriraj_visinu(a);</span><span>azuriraj_visinu(b);</span><span>cvor = b;</span></pre><p>Desno od 4 sada je 6 — levo podstablo od <code>b</code>.</p><p>Čvorovi 8, 9, 10 dostupni su samo preko <code>b</code>.</p></div></div>
+
+---
+
+<!-- [52c] RR korak -->
+<!-- .slide: data-auto-animate -->
+## Rotacija ulevo, red po red
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="rk" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="138.0" y1="122.9" x2="84.3" y2="169.1" marker-end="url(#mk)"/><line x1="382.0" y1="208.9" x2="435.7" y2="255.1" marker-end="url(#mk)"/><line x1="482.0" y1="294.9" x2="535.7" y2="341.1" marker-end="url(#mk)"/><line x1="174.6" y1="129.1" x2="243.9" y2="248.3" marker-end="url(#mk)"/><line x1="333.4" y1="178.5" x2="189.4" y2="116.6" class="hi" marker-end="url(#mkh)"/><line x1="160" y1="40" x2="160.0" y2="72.0" marker-end="url(#mk)"/></svg><div class="cv " data-id="rkk2" style="left:31px;top:161px">2</div><div class="cv lo" data-id="rkk4" style="left:131px;top:75px">4</div><div class="cv " data-id="rkk6" style="left:231px;top:247px">6</div><div class="cv " data-id="rkk8" style="left:331px;top:161px">8</div><div class="cv " data-id="rkk9" style="left:431px;top:247px">9</div><div class="cv " data-id="rkk10" style="left:531px;top:333px">10</div><div class="lbl fl " data-id="rkf2" style="left:82px;top:143px">v=0 f=0</div><div class="lbl fl " data-id="rkf4" style="left:182px;top:57px">v=3 f=-2</div><div class="lbl fl " data-id="rkf6" style="left:175px;top:229px;width:63px;text-align:right">v=0 f=0</div><div class="lbl fl " data-id="rkf8" style="left:382px;top:143px">v=2 f=-1</div><div class="lbl fl " data-id="rkf9" style="left:482px;top:229px">v=1 f=-1</div><div class="lbl fl " data-id="rkf10" style="left:582px;top:315px">v=0 f=0</div><div class="kp" data-id="rkkp" style="left:120px;top:6px">koren_</div><div class="lbl ac vr" data-id="rkva" style="left:109px;top:90px">a</div><div class="lbl ac vr" data-id="rkvb" style="left:397px;top:176px">b</div></div><div class="kor"><pre class="kodk"><span class="bilo">Cvor* a = cvor;</span><span class="bilo">Cvor* b = a-&gt;desno;</span><span class="bilo">a-&gt;desno = b-&gt;levo;</span><span class="tek">b-&gt;levo = a;</span><span>azuriraj_visinu(a);</span><span>azuriraj_visinu(b);</span><span>cvor = b;</span></pre><p>Levo od 8 sada je 4. Strelica ide <b>naviše</b>.</p><p>Polja <code>visina</code> još su stara.</p></div></div>
+
+---
+
+<!-- [52d] RR korak -->
+<!-- .slide: data-auto-animate -->
+## Rotacija ulevo, red po red
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="rk" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="138.0" y1="122.9" x2="84.3" y2="169.1" marker-end="url(#mk)"/><line x1="382.0" y1="208.9" x2="435.7" y2="255.1" marker-end="url(#mk)"/><line x1="482.0" y1="294.9" x2="535.7" y2="341.1" marker-end="url(#mk)"/><line x1="174.6" y1="129.1" x2="243.9" y2="248.3" marker-end="url(#mk)"/><line x1="333.4" y1="178.5" x2="189.4" y2="116.6" marker-end="url(#mk)"/><line x1="160" y1="40" x2="160.0" y2="72.0" marker-end="url(#mk)"/></svg><div class="cv " data-id="rkk2" style="left:31px;top:161px">2</div><div class="cv g" data-id="rkk4" style="left:131px;top:75px">4</div><div class="cv " data-id="rkk6" style="left:231px;top:247px">6</div><div class="cv g" data-id="rkk8" style="left:331px;top:161px">8</div><div class="cv " data-id="rkk9" style="left:431px;top:247px">9</div><div class="cv " data-id="rkk10" style="left:531px;top:333px">10</div><div class="lbl fl " data-id="rkf2" style="left:82px;top:143px">v=0 f=0</div><div class="lbl fl " data-id="rkf4" style="left:182px;top:57px">v=1 f=0</div><div class="lbl fl " data-id="rkf6" style="left:175px;top:229px;width:63px;text-align:right">v=0 f=0</div><div class="lbl fl " data-id="rkf8" style="left:382px;top:143px">v=2 f=0</div><div class="lbl fl " data-id="rkf9" style="left:482px;top:229px">v=1 f=-1</div><div class="lbl fl " data-id="rkf10" style="left:582px;top:315px">v=0 f=0</div><div class="kp" data-id="rkkp" style="left:120px;top:6px">koren_</div><div class="lbl ac vr" data-id="rkva" style="left:109px;top:90px">a</div><div class="lbl ac vr" data-id="rkvb" style="left:397px;top:176px">b</div></div><div class="kor"><pre class="kodk"><span class="bilo">Cvor* a = cvor;</span><span class="bilo">Cvor* b = a-&gt;desno;</span><span class="bilo">a-&gt;desno = b-&gt;levo;</span><span class="bilo">b-&gt;levo = a;</span><span class="tek">azuriraj_visinu(a);</span><span class="tek">azuriraj_visinu(b);</span><span>cvor = b;</span></pre><p>Prvo <code>a</code> (4): deca 2 i 6 → $v = 1$.</p><p>Zatim <code>b</code> (8): deca 4 i 9 → $v = 2$.</p></div></div>
+
+---
+
+<!-- [52e] RR korak -->
+<!-- .slide: data-auto-animate -->
+## Rotacija ulevo, red po red
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="rk" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="138.0" y1="122.9" x2="84.3" y2="169.1" marker-end="url(#mk)"/><line x1="382.0" y1="208.9" x2="435.7" y2="255.1" marker-end="url(#mk)"/><line x1="482.0" y1="294.9" x2="535.7" y2="341.1" marker-end="url(#mk)"/><line x1="174.6" y1="129.1" x2="243.9" y2="248.3" marker-end="url(#mk)"/><line x1="333.4" y1="178.5" x2="189.4" y2="116.6" marker-end="url(#mk)"/><line x1="160" y1="40" x2="334.4" y2="170.8" class="hi" marker-end="url(#mkh)"/></svg><div class="cv " data-id="rkk2" style="left:31px;top:161px">2</div><div class="cv g" data-id="rkk4" style="left:131px;top:75px">4</div><div class="cv " data-id="rkk6" style="left:231px;top:247px">6</div><div class="cv g" data-id="rkk8" style="left:331px;top:161px">8</div><div class="cv " data-id="rkk9" style="left:431px;top:247px">9</div><div class="cv " data-id="rkk10" style="left:531px;top:333px">10</div><div class="lbl fl " data-id="rkf2" style="left:82px;top:143px">v=0 f=0</div><div class="lbl fl " data-id="rkf4" style="left:182px;top:57px">v=1 f=0</div><div class="lbl fl " data-id="rkf6" style="left:175px;top:229px;width:63px;text-align:right">v=0 f=0</div><div class="lbl fl " data-id="rkf8" style="left:382px;top:143px">v=2 f=0</div><div class="lbl fl " data-id="rkf9" style="left:482px;top:229px">v=1 f=-1</div><div class="lbl fl " data-id="rkf10" style="left:582px;top:315px">v=0 f=0</div><div class="kp" data-id="rkkp" style="left:120px;top:6px">koren_</div><div class="lbl ac vr" data-id="rkva" style="left:109px;top:90px">a</div><div class="lbl ac vr" data-id="rkvb" style="left:397px;top:176px">b</div></div><div class="kor"><pre class="kodk"><span class="bilo">Cvor* a = cvor;</span><span class="bilo">Cvor* b = a-&gt;desno;</span><span class="bilo">a-&gt;desno = b-&gt;levo;</span><span class="bilo">b-&gt;levo = a;</span><span class="bilo">azuriraj_visinu(a);</span><span class="bilo">azuriraj_visinu(b);</span><span class="tek">cvor = b;</span></pre><p><code>koren_</code> sada pokazuje na 8.</p><p>Opet tri veze i dve visine — samo <code>levo</code> ↔ <code>desno</code>.</p></div></div>
+
+---
+
+<!-- [52f] RR korak -->
+<!-- .slide: data-auto-animate -->
+## Rotacija ulevo, red po red
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="rk" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="333.4" y1="115.5" x2="189.4" y2="177.4" marker-end="url(#mk)"/><line x1="138.0" y1="208.9" x2="84.3" y2="255.1" marker-end="url(#mk)"/><line x1="182.0" y1="208.9" x2="235.7" y2="255.1" marker-end="url(#mk)"/><line x1="382.0" y1="122.9" x2="435.7" y2="169.1" marker-end="url(#mk)"/><line x1="482.0" y1="208.9" x2="535.7" y2="255.1" marker-end="url(#mk)"/><line x1="160" y1="40" x2="329.5" y2="94.2" marker-end="url(#mk)"/></svg><div class="cv " data-id="rkk2" style="left:31px;top:247px">2</div><div class="cv " data-id="rkk4" style="left:131px;top:161px">4</div><div class="cv " data-id="rkk6" style="left:231px;top:247px">6</div><div class="cv " data-id="rkk8" style="left:331px;top:75px">8</div><div class="cv " data-id="rkk9" style="left:431px;top:161px">9</div><div class="cv " data-id="rkk10" style="left:531px;top:247px">10</div><div class="lbl fl " data-id="rkf2" style="left:82px;top:229px">v=0 f=0</div><div class="lbl fl " data-id="rkf4" style="left:75px;top:143px;width:63px;text-align:right">v=1 f=0</div><div class="lbl fl " data-id="rkf6" style="left:282px;top:229px">v=0 f=0</div><div class="lbl fl " data-id="rkf8" style="left:382px;top:57px">v=2 f=0</div><div class="lbl fl " data-id="rkf9" style="left:482px;top:143px">v=1 f=-1</div><div class="lbl fl " data-id="rkf10" style="left:582px;top:229px">v=0 f=0</div><div class="kp" data-id="rkkp" style="left:120px;top:6px">koren_</div><div class="lbl ac vr" data-id="rkva" style="left:109px;top:176px">a</div><div class="lbl ac vr" data-id="rkvb" style="left:309px;top:90px">b</div></div><div class="kor"><p>Isto stablo po nivoima. Visina 3 → 2.</p><p>Levo podstablo od 8 (ključ 6) prešlo je desno od 4.</p><p>Infiksno i dalje <code>2 4 6 8 9 10</code>.</p></div></div>
+
+---
+
+<!-- [53] LR -->
+<!-- .slide: data-auto-animate -->
+## LR slučaj
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="lr" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="432.1" y1="42.0" x2="187.9" y2="112.0"/><line x1="138.0" y1="138.9" x2="82.0" y2="187.1"/><line x1="182.0" y1="138.9" x2="238.0" y2="187.1"/><line x1="282.0" y1="224.9" x2="338.0" y2="273.1"/><line x1="482.0" y1="52.9" x2="538.0" y2="101.1"/></svg><div class="cv " data-id="lrk2" style="left:31px;top:177px">2</div><div class="cv " data-id="lrk4" style="left:131px;top:91px">4</div><div class="cv " data-id="lrk6" style="left:231px;top:177px">6</div><div class="cv n" data-id="lrk7" style="left:331px;top:263px">7</div><div class="cv lo" data-id="lrk8" style="left:431px;top:5px">8</div><div class="cv " data-id="lrk10" style="left:531px;top:91px">10</div><div class="lbl fl " data-id="lrf2" style="left:11px;top:159px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="lrf4" style="left:102px;top:73px;width:36px;text-align:right">f=-1</div><div class="lbl fl " data-id="lrf6" style="left:282px;top:159px">f=-1</div><div class="lbl fl " data-id="lrf7" style="left:382px;top:245px">f=0</div><div class="lbl fl bad" data-id="lrf8" style="left:482px;top:-13px">f=2</div><div class="lbl fl " data-id="lrf10" style="left:582px;top:73px">f=0</div><div class="lbl ac vr" data-id="lrvA" style="left:409px;top:20px">A</div><div class="lbl ac vr" data-id="lrvB" style="left:109px;top:106px">B</div><div class="lbl ac vr" data-id="lrvC" style="left:297px;top:192px">C</div></div><div class="kor"><p>Stablo 8, 4, 10, 2, 6 i umetnut <b>7</b>.</p><p>$f(8) = 2$, ali $f(4) = -1$: višak je levo od $A$, pa <b>desno</b> od $B$.</p><p><b>LR slučaj</b>. $C$ je desno dete od $B$.</p></div></div>
+
+---
+
+<!-- [54] LR -->
+<!-- .slide: data-auto-animate -->
+## LR slučaj: jedna rotacija ne pomaže
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="lr" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="138.0" y1="52.9" x2="82.0" y2="101.1"/><line x1="187.9" y1="42.0" x2="432.1" y2="112.0"/><line x1="433.4" y1="131.5" x2="286.6" y2="194.5"/><line x1="282.0" y1="224.9" x2="338.0" y2="273.1"/><line x1="482.0" y1="138.9" x2="538.0" y2="187.1"/></svg><div class="cv " data-id="lrk2" style="left:31px;top:91px">2</div><div class="cv lo" data-id="lrk4" style="left:131px;top:5px">4</div><div class="cv " data-id="lrk6" style="left:231px;top:177px">6</div><div class="cv " data-id="lrk7" style="left:331px;top:263px">7</div><div class="cv " data-id="lrk8" style="left:431px;top:91px">8</div><div class="cv " data-id="lrk10" style="left:531px;top:177px">10</div><div class="lbl fl " data-id="lrf2" style="left:11px;top:73px;width:27px;text-align:right">f=0</div><div class="lbl fl bad" data-id="lrf4" style="left:182px;top:-13px">f=-2</div><div class="lbl fl " data-id="lrf6" style="left:202px;top:159px;width:36px;text-align:right">f=-1</div><div class="lbl fl " data-id="lrf7" style="left:382px;top:245px">f=0</div><div class="lbl fl " data-id="lrf8" style="left:482px;top:73px">f=1</div><div class="lbl fl " data-id="lrf10" style="left:582px;top:159px">f=0</div><div class="lbl ac vr" data-id="lrvA" style="left:497px;top:106px">A</div><div class="lbl ac vr" data-id="lrvB" style="left:109px;top:20px">B</div><div class="lbl ac vr" data-id="lrvC" style="left:209px;top:192px">C</div></div><div class="kor"><p>Pokušaj: jednostruka rotacija udesno oko 8.</p><p>Novi koren 4 ima levo visinu 0, a desno 2, pa mu je faktor $-2$.</p><p>Neravnoteža je samo <b>prešla</b> na drugu stranu.</p></div></div>
+
+---
+
+<!-- [55] LR -->
+<!-- .slide: data-auto-animate -->
+## LR slučaj: dvostruka rotacija
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="lr" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="432.1" y1="42.0" x2="187.9" y2="112.0"/><line x1="138.0" y1="138.9" x2="82.0" y2="187.1"/><line x1="182.0" y1="138.9" x2="238.0" y2="187.1"/><line x1="282.0" y1="224.9" x2="338.0" y2="273.1"/><line x1="482.0" y1="52.9" x2="538.0" y2="101.1"/><rect class="ok" x="12" y="64" width="410" height="268" rx="14"/></svg><div class="cv " data-id="lrk2" style="left:31px;top:177px">2</div><div class="cv " data-id="lrk4" style="left:131px;top:91px">4</div><div class="cv " data-id="lrk6" style="left:231px;top:177px">6</div><div class="cv n" data-id="lrk7" style="left:331px;top:263px">7</div><div class="cv lo" data-id="lrk8" style="left:431px;top:5px">8</div><div class="cv " data-id="lrk10" style="left:531px;top:91px">10</div><div class="lbl fl " data-id="lrf2" style="left:11px;top:159px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="lrf4" style="left:102px;top:73px;width:36px;text-align:right">f=-1</div><div class="lbl fl " data-id="lrf6" style="left:282px;top:159px">f=-1</div><div class="lbl fl " data-id="lrf7" style="left:382px;top:245px">f=0</div><div class="lbl fl bad" data-id="lrf8" style="left:482px;top:-13px">f=2</div><div class="lbl fl " data-id="lrf10" style="left:582px;top:73px">f=0</div><div class="lbl ac vr" data-id="lrvA" style="left:409px;top:20px">A</div><div class="lbl ac vr" data-id="lrvB" style="left:109px;top:106px">B</div><div class="lbl ac vr" data-id="lrvC" style="left:297px;top:192px">C</div></div><div class="kor"><p>Vraćamo se. <b>Dvostruka rotacija</b> (eng. <i>double rotation</i>):</p><p><b>1.</b> rotacija <b>ulevo</b> oko $B$ (4) — samo u uokvirenom podstablu.</p></div></div>
+
+---
+
+<!-- [56] LR -->
+<!-- .slide: data-auto-animate -->
+## LR slučaj: dvostruka rotacija
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="lr" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="433.4" y1="45.5" x2="286.6" y2="108.5"/><line x1="238.0" y1="138.9" x2="182.0" y2="187.1"/><line x1="138.0" y1="224.9" x2="82.0" y2="273.1"/><line x1="282.0" y1="138.9" x2="338.0" y2="187.1"/><line x1="482.0" y1="52.9" x2="538.0" y2="101.1"/></svg><div class="cv " data-id="lrk2" style="left:31px;top:263px">2</div><div class="cv " data-id="lrk4" style="left:131px;top:177px">4</div><div class="cv " data-id="lrk6" style="left:231px;top:91px">6</div><div class="cv n" data-id="lrk7" style="left:331px;top:177px">7</div><div class="cv lo" data-id="lrk8" style="left:431px;top:5px">8</div><div class="cv " data-id="lrk10" style="left:531px;top:91px">10</div><div class="lbl fl " data-id="lrf2" style="left:11px;top:245px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="lrf4" style="left:111px;top:159px;width:27px;text-align:right">f=1</div><div class="lbl fl " data-id="lrf6" style="left:211px;top:73px;width:27px;text-align:right">f=1</div><div class="lbl fl " data-id="lrf7" style="left:382px;top:159px">f=0</div><div class="lbl fl bad" data-id="lrf8" style="left:482px;top:-13px">f=2</div><div class="lbl fl " data-id="lrf10" style="left:582px;top:73px">f=0</div><div class="lbl ac vr" data-id="lrvA" style="left:409px;top:20px">A</div><div class="lbl ac vr" data-id="lrvB" style="left:109px;top:192px">B</div><div class="lbl ac vr" data-id="lrvC" style="left:209px;top:106px">C</div></div><div class="kor"><p>$C$ (6) je došao na mesto levog deteta od 8.</p><p>Sada $f(8) = 2$ i $f(6) = 1$: to je <b>LL</b>!</p><p><b>2.</b> rotacija <b>udesno</b> oko $A$ (8).</p></div></div>
+
+---
+
+<!-- [57] LR -->
+<!-- .slide: data-auto-animate -->
+## LR slučaj: dvostruka rotacija
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="lr" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="238.0" y1="52.9" x2="182.0" y2="101.1"/><line x1="138.0" y1="138.9" x2="82.0" y2="187.1"/><line x1="286.6" y1="45.5" x2="433.4" y2="108.5"/><line x1="438.0" y1="138.9" x2="382.0" y2="187.1"/><line x1="482.0" y1="138.9" x2="538.0" y2="187.1"/></svg><div class="cv " data-id="lrk2" style="left:31px;top:177px">2</div><div class="cv " data-id="lrk4" style="left:131px;top:91px">4</div><div class="cv " data-id="lrk6" style="left:231px;top:5px">6</div><div class="cv n" data-id="lrk7" style="left:331px;top:177px">7</div><div class="cv " data-id="lrk8" style="left:431px;top:91px">8</div><div class="cv " data-id="lrk10" style="left:531px;top:177px">10</div><div class="lbl fl " data-id="lrf2" style="left:11px;top:159px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="lrf4" style="left:111px;top:73px;width:27px;text-align:right">f=1</div><div class="lbl fl " data-id="lrf6" style="left:282px;top:-13px">f=0</div><div class="lbl fl " data-id="lrf7" style="left:311px;top:159px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="lrf8" style="left:482px;top:73px">f=0</div><div class="lbl fl " data-id="lrf10" style="left:582px;top:159px">f=0</div><div class="lbl ac vr" data-id="lrvA" style="left:497px;top:106px">A</div><div class="lbl ac vr" data-id="lrvB" style="left:109px;top:106px">B</div><div class="lbl ac vr" data-id="lrvC" style="left:209px;top:20px">C</div></div><div class="kor"><p>$C$ je koren, $B$ levo, $A$ desno dete.</p><p>7 (desno od $C$) prešao je <b>levo od $A$</b>.</p><p>Infiksno i dalje <code>2 4 6 7 8 10</code>, visina 3 → 2.</p></div></div>
+
+---
+
+<!-- [58] LR opste -->
+<!-- .slide: data-auto-animate -->
+## LR: opšta slika
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="lo" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="526.7" y1="40.5" x2="183.3" y2="119.5"/><line x1="181.3" y1="138.1" x2="328.7" y2="205.9"/><line x1="130.8" y1="142.0" x2="55.0" y2="192.0"/><line x1="330.8" y1="234.0" x2="255.0" y2="284.0"/><line x1="379.2" y1="234.0" x2="455.0" y2="284.0"/><line x1="579.2" y1="50.0" x2="655.0" y2="100.0"/></svg><div class="tr " data-id="lot1" style="left:11px;top:192px;width:88px;height:80px"><svg width="88" height="80"><polygon points="44,0 0,80 88,80"/></svg><span class="tn">T<sub>1</sub></span><span class="th">h</span></div><div class="tr hi" data-id="lot2" style="left:211px;top:284px;width:88px;height:80px"><svg width="88" height="80"><polygon points="44,0 0,80 88,80"/></svg><span class="tn">T<sub>2</sub></span><span class="th">h / h−1</span></div><div class="tr hi" data-id="lot3" style="left:411px;top:284px;width:88px;height:80px"><svg width="88" height="80"><polygon points="44,0 0,80 88,80"/></svg><span class="tn">T<sub>3</sub></span><span class="th">h / h−1</span></div><div class="tr " data-id="lot4" style="left:611px;top:100px;width:88px;height:80px"><svg width="88" height="80"><polygon points="44,0 0,80 88,80"/></svg><span class="tn">T<sub>4</sub></span><span class="th">h</span></div><div class="cv lo" data-id="lokA" style="left:526px;top:5px">A</div><div class="cv " data-id="lokB" style="left:126px;top:97px">B</div><div class="cv " data-id="lokC" style="left:326px;top:189px">C</div></div><div class="kor"><p>LR, opšta slika: $f(A) = 2$, $f(B) = -1$.</p><div class="niz kut"><span class="c ">T<sub>1</sub></span><span class="c n">B</span><span class="c hi">T<sub>2</sub></span><span class="c n">C</span><span class="c hi">T<sub>3</sub></span><span class="c n">A</span><span class="c ">T<sub>4</sub></span></div><p>Ključevi iz $T_2$ i $T_3$ su između $B$ i $A$.</p></div></div>
+
+---
+
+<!-- [59] LR opste -->
+<!-- .slide: data-auto-animate -->
+## LR: opšta slika
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="lo" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="528.7" y1="46.1" x2="381.3" y2="113.9"/><line x1="328.7" y1="138.1" x2="181.3" y2="205.9"/><line x1="130.8" y1="234.0" x2="55.0" y2="284.0"/><line x1="179.2" y1="234.0" x2="255.0" y2="284.0"/><line x1="379.2" y1="142.0" x2="455.0" y2="192.0"/><line x1="579.2" y1="50.0" x2="655.0" y2="100.0"/></svg><div class="tr " data-id="lot1" style="left:11px;top:284px;width:88px;height:80px"><svg width="88" height="80"><polygon points="44,0 0,80 88,80"/></svg><span class="tn">T<sub>1</sub></span><span class="th">h</span></div><div class="tr hi" data-id="lot2" style="left:211px;top:284px;width:88px;height:80px"><svg width="88" height="80"><polygon points="44,0 0,80 88,80"/></svg><span class="tn">T<sub>2</sub></span><span class="th">h / h−1</span></div><div class="tr hi" data-id="lot3" style="left:411px;top:192px;width:88px;height:80px"><svg width="88" height="80"><polygon points="44,0 0,80 88,80"/></svg><span class="tn">T<sub>3</sub></span><span class="th">h / h−1</span></div><div class="tr " data-id="lot4" style="left:611px;top:100px;width:88px;height:80px"><svg width="88" height="80"><polygon points="44,0 0,80 88,80"/></svg><span class="tn">T<sub>4</sub></span><span class="th">h</span></div><div class="cv lo" data-id="lokA" style="left:526px;top:5px">A</div><div class="cv " data-id="lokC" style="left:326px;top:97px">C</div><div class="cv " data-id="lokB" style="left:126px;top:189px">B</div></div><div class="kor"><p>Posle rotacije ulevo oko $B$: LL oblik.</p><div class="niz kut"><span class="c ">T<sub>1</sub></span><span class="c n">B</span><span class="c hi">T<sub>2</sub></span><span class="c n">C</span><span class="c hi">T<sub>3</sub></span><span class="c n">A</span><span class="c ">T<sub>4</sub></span></div></div></div>
+
+---
+
+<!-- [60] LR opste -->
+<!-- .slide: data-auto-animate -->
+## LR: opšta slika
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="lo" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="328.7" y1="46.1" x2="181.3" y2="113.9"/><line x1="381.3" y1="46.1" x2="528.7" y2="113.9"/><line x1="130.8" y1="142.0" x2="55.0" y2="192.0"/><line x1="179.2" y1="142.0" x2="255.0" y2="192.0"/><line x1="530.8" y1="142.0" x2="455.0" y2="192.0"/><line x1="579.2" y1="142.0" x2="655.0" y2="192.0"/></svg><div class="tr " data-id="lot1" style="left:11px;top:192px;width:88px;height:80px"><svg width="88" height="80"><polygon points="44,0 0,80 88,80"/></svg><span class="tn">T<sub>1</sub></span><span class="th">h</span></div><div class="tr hi" data-id="lot2" style="left:211px;top:192px;width:88px;height:80px"><svg width="88" height="80"><polygon points="44,0 0,80 88,80"/></svg><span class="tn">T<sub>2</sub></span><span class="th">h / h−1</span></div><div class="tr hi" data-id="lot3" style="left:411px;top:192px;width:88px;height:80px"><svg width="88" height="80"><polygon points="44,0 0,80 88,80"/></svg><span class="tn">T<sub>3</sub></span><span class="th">h / h−1</span></div><div class="tr " data-id="lot4" style="left:611px;top:192px;width:88px;height:80px"><svg width="88" height="80"><polygon points="44,0 0,80 88,80"/></svg><span class="tn">T<sub>4</sub></span><span class="th">h</span></div><div class="cv " data-id="lokC" style="left:326px;top:5px">C</div><div class="cv " data-id="lokB" style="left:126px;top:97px">B</div><div class="cv " data-id="lokA" style="left:526px;top:97px">A</div></div><div class="kor"><p>Posle rotacije udesno oko $A$: $C$ je koren.</p><div class="niz kut"><span class="c ">T<sub>1</sub></span><span class="c n">B</span><span class="c hi">T<sub>2</sub></span><span class="c n">C</span><span class="c hi">T<sub>3</sub></span><span class="c n">A</span><span class="c ">T<sub>4</sub></span></div><p>$T_2$ ide desno od $B$, $T_3$ levo od $A$. Visina $h+3$ → $h+2$, $f(C) = 0$.</p></div></div>
+
+---
+
+<!-- [61] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+<div class="stuz" style="grid-template-columns:630px 1fr"><div class="stb" data-id="q2" style="width:620px;height:300px;"><svg class="iv" width="620" height="300" viewBox="0 0 620 300"><line x1="333.2" y1="45.0" x2="186.8" y2="105.0"/><line x1="137.6" y1="134.4" x2="82.4" y2="179.6"/><line x1="182.4" y1="134.4" x2="237.6" y2="179.6"/><line x1="382.4" y1="52.4" x2="437.6" y2="97.6"/></svg><div class="cv " data-id="q2k10" style="left:31px;top:169px">10</div><div class="cv " data-id="q2k20" style="left:131px;top:87px">20</div><div class="cv " data-id="q2k30" style="left:231px;top:169px">30</div><div class="cv " data-id="q2k50" style="left:331px;top:5px">50</div><div class="cv " data-id="q2k60" style="left:431px;top:87px">60</div></div><div class="kor"><p>U AVL stablo sa slike umećemo <b>25</b>.</p><p>Kako izgleda ispis po nivoima posle umetanja?</p></div></div>
+
+<ul class="opcije">
+<li><b>A</b><code>30 / 20 50 / 10 25 60</code></li><li><b>B</b><code>20 / 10 50 / 30 60 / 25</code></li><li><b>C</b><code>50 / 20 60 / 10 30 / 25</code></li><li><b>D</b><code>25 / 20 50 / 10 30 60</code></li>
+</ul>
+
+---
+
+<!-- [62] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">A</span>.
+
+<div class="stuz" style="grid-template-columns:630px 1fr"><div class="stb" data-id="a2" style="width:620px;height:280px;"><svg class="iv" width="620" height="280" viewBox="0 0 620 280"><line x1="333.2" y1="45.0" x2="186.8" y2="105.0"/><line x1="137.6" y1="134.4" x2="82.4" y2="179.6"/><line x1="182.4" y1="134.4" x2="237.6" y2="179.6"/><line x1="382.4" y1="52.4" x2="437.6" y2="97.6"/><line x1="482.4" y1="134.4" x2="537.6" y2="179.6"/></svg><div class="cv " data-id="a2k10" style="left:31px;top:169px">10</div><div class="cv " data-id="a2k20" style="left:131px;top:87px">20</div><div class="cv n" data-id="a2k25" style="left:231px;top:169px">25</div><div class="cv " data-id="a2k30" style="left:331px;top:5px">30</div><div class="cv " data-id="a2k50" style="left:431px;top:87px">50</div><div class="cv " data-id="a2k60" style="left:531px;top:169px">60</div><div class="lbl fl " data-id="a2f10" style="left:11px;top:151px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="a2f20" style="left:111px;top:69px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="a2f25" style="left:282px;top:151px">f=0</div><div class="lbl fl " data-id="a2f30" style="left:382px;top:-13px">f=0</div><div class="lbl fl " data-id="a2f50" style="left:482px;top:69px">f=-1</div><div class="lbl fl " data-id="a2f60" style="left:582px;top:151px">f=0</div></div><div class="kor"><p>25 levo od 30: $f(30)=1$, $f(20)=-1$, $f(50)=2$ → <b>LR</b>, $C = 30$.</p><p><b>B</b>: samo rotacija udesno — koren 20 ima $f=-2$.</p><p><b>C</b>: bez rotacije, ali $f(50) = 2$.</p><p><b>D</b>: novi ključ nikad ne skače u koren.</p></div></div>
+
+---
+
+<!-- [63] RL -->
+<!-- .slide: data-auto-animate -->
+## RL slučaj
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="rl2" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="138.0" y1="52.9" x2="82.0" y2="101.1"/><line x1="187.9" y1="42.0" x2="432.1" y2="112.0"/><line x1="438.0" y1="138.9" x2="382.0" y2="187.1"/><line x1="338.0" y1="224.9" x2="282.0" y2="273.1"/><line x1="482.0" y1="138.9" x2="538.0" y2="187.1"/></svg><div class="cv " data-id="rl2k2" style="left:31px;top:91px">2</div><div class="cv lo" data-id="rl2k4" style="left:131px;top:5px">4</div><div class="cv n" data-id="rl2k5" style="left:231px;top:263px">5</div><div class="cv " data-id="rl2k6" style="left:331px;top:177px">6</div><div class="cv " data-id="rl2k8" style="left:431px;top:91px">8</div><div class="cv " data-id="rl2k10" style="left:531px;top:177px">10</div><div class="lbl fl " data-id="rl2f2" style="left:11px;top:73px;width:27px;text-align:right">f=0</div><div class="lbl fl bad" data-id="rl2f4" style="left:182px;top:-13px">f=-2</div><div class="lbl fl " data-id="rl2f5" style="left:211px;top:245px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="rl2f6" style="left:311px;top:159px;width:27px;text-align:right">f=1</div><div class="lbl fl " data-id="rl2f8" style="left:482px;top:73px">f=1</div><div class="lbl fl " data-id="rl2f10" style="left:582px;top:159px">f=0</div><div class="lbl ac vr" data-id="rl2vA" style="left:109px;top:20px">A</div><div class="lbl ac vr" data-id="rl2vB" style="left:497px;top:106px">B</div><div class="lbl ac vr" data-id="rl2vC" style="left:309px;top:192px">C</div></div><div class="kor"><p>Stablo 4, 2, 8, 6, 10 i umetnut <b>5</b>.</p><p>$f(4) = -2$, ali $f(8) = 1$: višak je desno od $A$, pa <b>levo</b> od $B$.</p><p><b>RL slučaj</b>. $C$ je levo dete od $B$.</p></div></div>
+
+---
+
+<!-- [63a] RL -->
+<!-- .slide: data-auto-animate -->
+## RL slučaj: jedna rotacija ne pomaže
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="rl2" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="432.1" y1="42.0" x2="187.9" y2="112.0"/><line x1="138.0" y1="138.9" x2="82.0" y2="187.1"/><line x1="186.6" y1="131.5" x2="333.4" y2="194.5"/><line x1="338.0" y1="224.9" x2="282.0" y2="273.1"/><line x1="482.0" y1="52.9" x2="538.0" y2="101.1"/></svg><div class="cv " data-id="rl2k2" style="left:31px;top:177px">2</div><div class="cv " data-id="rl2k4" style="left:131px;top:91px">4</div><div class="cv " data-id="rl2k5" style="left:231px;top:263px">5</div><div class="cv " data-id="rl2k6" style="left:331px;top:177px">6</div><div class="cv lo" data-id="rl2k8" style="left:431px;top:5px">8</div><div class="cv " data-id="rl2k10" style="left:531px;top:91px">10</div><div class="lbl fl " data-id="rl2f2" style="left:11px;top:159px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="rl2f4" style="left:102px;top:73px;width:36px;text-align:right">f=-1</div><div class="lbl fl " data-id="rl2f5" style="left:211px;top:245px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="rl2f6" style="left:382px;top:159px">f=1</div><div class="lbl fl bad" data-id="rl2f8" style="left:482px;top:-13px">f=2</div><div class="lbl fl " data-id="rl2f10" style="left:582px;top:73px">f=0</div><div class="lbl ac vr" data-id="rl2vA" style="left:109px;top:106px">A</div><div class="lbl ac vr" data-id="rl2vB" style="left:409px;top:20px">B</div><div class="lbl ac vr" data-id="rl2vC" style="left:397px;top:192px">C</div></div><div class="kor"><p>Pokušaj: jednostruka rotacija ulevo oko 4.</p><p>Novi koren 8 ima levo visinu 2, a desno 0, pa mu je faktor $2$.</p><p>Neravnoteža je opet samo <b>prešla</b> na drugu stranu.</p></div></div>
+
+---
+
+<!-- [63b] RL -->
+<!-- .slide: data-auto-animate -->
+## RL slučaj: dvostruka rotacija
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="rl2" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="138.0" y1="52.9" x2="82.0" y2="101.1"/><line x1="187.9" y1="42.0" x2="432.1" y2="112.0"/><line x1="438.0" y1="138.9" x2="382.0" y2="187.1"/><line x1="338.0" y1="224.9" x2="282.0" y2="273.1"/><line x1="482.0" y1="138.9" x2="538.0" y2="187.1"/><rect class="ok" x="212" y="64" width="410" height="268" rx="14"/></svg><div class="cv " data-id="rl2k2" style="left:31px;top:91px">2</div><div class="cv lo" data-id="rl2k4" style="left:131px;top:5px">4</div><div class="cv n" data-id="rl2k5" style="left:231px;top:263px">5</div><div class="cv " data-id="rl2k6" style="left:331px;top:177px">6</div><div class="cv " data-id="rl2k8" style="left:431px;top:91px">8</div><div class="cv " data-id="rl2k10" style="left:531px;top:177px">10</div><div class="lbl fl " data-id="rl2f2" style="left:11px;top:73px;width:27px;text-align:right">f=0</div><div class="lbl fl bad" data-id="rl2f4" style="left:182px;top:-13px">f=-2</div><div class="lbl fl " data-id="rl2f5" style="left:211px;top:245px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="rl2f6" style="left:311px;top:159px;width:27px;text-align:right">f=1</div><div class="lbl fl " data-id="rl2f8" style="left:482px;top:73px">f=1</div><div class="lbl fl " data-id="rl2f10" style="left:582px;top:159px">f=0</div><div class="lbl ac vr" data-id="rl2vA" style="left:109px;top:20px">A</div><div class="lbl ac vr" data-id="rl2vB" style="left:497px;top:106px">B</div><div class="lbl ac vr" data-id="rl2vC" style="left:309px;top:192px">C</div></div><div class="kor"><p>Vraćamo se. Dvostruka rotacija, ogledalo LR:</p><p><b>1.</b> rotacija <b>udesno</b> oko $B$ (8) — samo u uokvirenom podstablu.</p></div></div>
+
+---
+
+<!-- [63c] RL -->
+<!-- .slide: data-auto-animate -->
+## RL slučaj: dvostruka rotacija
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="rl2" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="138.0" y1="52.9" x2="82.0" y2="101.1"/><line x1="186.6" y1="45.5" x2="333.4" y2="108.5"/><line x1="338.0" y1="138.9" x2="282.0" y2="187.1"/><line x1="382.0" y1="138.9" x2="438.0" y2="187.1"/><line x1="482.0" y1="224.9" x2="538.0" y2="273.1"/></svg><div class="cv " data-id="rl2k2" style="left:31px;top:91px">2</div><div class="cv lo" data-id="rl2k4" style="left:131px;top:5px">4</div><div class="cv n" data-id="rl2k5" style="left:231px;top:177px">5</div><div class="cv " data-id="rl2k6" style="left:331px;top:91px">6</div><div class="cv " data-id="rl2k8" style="left:431px;top:177px">8</div><div class="cv " data-id="rl2k10" style="left:531px;top:263px">10</div><div class="lbl fl " data-id="rl2f2" style="left:11px;top:73px;width:27px;text-align:right">f=0</div><div class="lbl fl bad" data-id="rl2f4" style="left:182px;top:-13px">f=-2</div><div class="lbl fl " data-id="rl2f5" style="left:211px;top:159px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="rl2f6" style="left:382px;top:73px">f=-1</div><div class="lbl fl " data-id="rl2f8" style="left:482px;top:159px">f=-1</div><div class="lbl fl " data-id="rl2f10" style="left:582px;top:245px">f=0</div><div class="lbl ac vr" data-id="rl2vA" style="left:109px;top:20px">A</div><div class="lbl ac vr" data-id="rl2vB" style="left:497px;top:192px">B</div><div class="lbl ac vr" data-id="rl2vC" style="left:397px;top:106px">C</div></div><div class="kor"><p>$C$ (6) je došao na mesto desnog deteta od 4.</p><p>Sada $f(4) = -2$ i $f(6) = -1$: to je <b>RR</b>!</p><p><b>2.</b> rotacija <b>ulevo</b> oko $A$ (4).</p></div></div>
+
+---
+
+<!-- [63d] RL -->
+<!-- .slide: data-auto-animate -->
+## RL slučaj: dvostruka rotacija
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="rl2" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="333.4" y1="45.5" x2="186.6" y2="108.5"/><line x1="138.0" y1="138.9" x2="82.0" y2="187.1"/><line x1="182.0" y1="138.9" x2="238.0" y2="187.1"/><line x1="382.0" y1="52.9" x2="438.0" y2="101.1"/><line x1="482.0" y1="138.9" x2="538.0" y2="187.1"/></svg><div class="cv " data-id="rl2k2" style="left:31px;top:177px">2</div><div class="cv " data-id="rl2k4" style="left:131px;top:91px">4</div><div class="cv n" data-id="rl2k5" style="left:231px;top:177px">5</div><div class="cv " data-id="rl2k6" style="left:331px;top:5px">6</div><div class="cv " data-id="rl2k8" style="left:431px;top:91px">8</div><div class="cv " data-id="rl2k10" style="left:531px;top:177px">10</div><div class="lbl fl " data-id="rl2f2" style="left:11px;top:159px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="rl2f4" style="left:111px;top:73px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="rl2f5" style="left:282px;top:159px">f=0</div><div class="lbl fl " data-id="rl2f6" style="left:382px;top:-13px">f=0</div><div class="lbl fl " data-id="rl2f8" style="left:482px;top:73px">f=-1</div><div class="lbl fl " data-id="rl2f10" style="left:582px;top:159px">f=0</div><div class="lbl ac vr" data-id="rl2vA" style="left:109px;top:106px">A</div><div class="lbl ac vr" data-id="rl2vB" style="left:497px;top:106px">B</div><div class="lbl ac vr" data-id="rl2vC" style="left:309px;top:20px">C</div></div><div class="kor"><p>$C$ je koren, $A$ levo, $B$ desno dete.</p><p>5 (levo od $C$) prešao je <b>desno od $A$</b>.</p><p>Infiksno i dalje <code>2 4 5 6 8 10</code>, visina 3 → 2.</p></div></div>
+
+---
+
+<!-- [63e] RL opste -->
+<!-- .slide: data-auto-animate -->
+## RL: opšta slika
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="ro" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="183.3" y1="40.5" x2="526.7" y2="119.5"/><line x1="528.7" y1="138.1" x2="381.3" y2="205.9"/><line x1="130.8" y1="50.0" x2="55.0" y2="100.0"/><line x1="330.8" y1="234.0" x2="255.0" y2="284.0"/><line x1="379.2" y1="234.0" x2="455.0" y2="284.0"/><line x1="579.2" y1="142.0" x2="655.0" y2="192.0"/></svg><div class="tr " data-id="rot1" style="left:11px;top:100px;width:88px;height:80px"><svg width="88" height="80"><polygon points="44,0 0,80 88,80"/></svg><span class="tn">T<sub>1</sub></span><span class="th">h</span></div><div class="tr hi" data-id="rot2" style="left:211px;top:284px;width:88px;height:80px"><svg width="88" height="80"><polygon points="44,0 0,80 88,80"/></svg><span class="tn">T<sub>2</sub></span><span class="th">h / h−1</span></div><div class="tr hi" data-id="rot3" style="left:411px;top:284px;width:88px;height:80px"><svg width="88" height="80"><polygon points="44,0 0,80 88,80"/></svg><span class="tn">T<sub>3</sub></span><span class="th">h / h−1</span></div><div class="tr " data-id="rot4" style="left:611px;top:192px;width:88px;height:80px"><svg width="88" height="80"><polygon points="44,0 0,80 88,80"/></svg><span class="tn">T<sub>4</sub></span><span class="th">h</span></div><div class="cv lo" data-id="rokA" style="left:126px;top:5px">A</div><div class="cv " data-id="rokB" style="left:526px;top:97px">B</div><div class="cv " data-id="rokC" style="left:326px;top:189px">C</div></div><div class="kor"><p>RL, opšta slika: $f(A) = -2$, $f(B) = 1$.</p><div class="niz kut"><span class="c ">T<sub>1</sub></span><span class="c n">A</span><span class="c hi">T<sub>2</sub></span><span class="c n">C</span><span class="c hi">T<sub>3</sub></span><span class="c n">B</span><span class="c ">T<sub>4</sub></span></div><p>Ključevi iz $T_2$ i $T_3$ su između $A$ i $B$.</p></div></div>
+
+---
+
+<!-- [63f] RL opste -->
+<!-- .slide: data-auto-animate -->
+## RL: opšta slika
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="ro" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="181.3" y1="46.1" x2="328.7" y2="113.9"/><line x1="381.3" y1="138.1" x2="528.7" y2="205.9"/><line x1="130.8" y1="50.0" x2="55.0" y2="100.0"/><line x1="330.8" y1="142.0" x2="255.0" y2="192.0"/><line x1="530.8" y1="234.0" x2="455.0" y2="284.0"/><line x1="579.2" y1="234.0" x2="655.0" y2="284.0"/></svg><div class="tr " data-id="rot1" style="left:11px;top:100px;width:88px;height:80px"><svg width="88" height="80"><polygon points="44,0 0,80 88,80"/></svg><span class="tn">T<sub>1</sub></span><span class="th">h</span></div><div class="tr hi" data-id="rot2" style="left:211px;top:192px;width:88px;height:80px"><svg width="88" height="80"><polygon points="44,0 0,80 88,80"/></svg><span class="tn">T<sub>2</sub></span><span class="th">h / h−1</span></div><div class="tr hi" data-id="rot3" style="left:411px;top:284px;width:88px;height:80px"><svg width="88" height="80"><polygon points="44,0 0,80 88,80"/></svg><span class="tn">T<sub>3</sub></span><span class="th">h / h−1</span></div><div class="tr " data-id="rot4" style="left:611px;top:284px;width:88px;height:80px"><svg width="88" height="80"><polygon points="44,0 0,80 88,80"/></svg><span class="tn">T<sub>4</sub></span><span class="th">h</span></div><div class="cv lo" data-id="rokA" style="left:126px;top:5px">A</div><div class="cv " data-id="rokC" style="left:326px;top:97px">C</div><div class="cv " data-id="rokB" style="left:526px;top:189px">B</div></div><div class="kor"><p>Posle rotacije udesno oko $B$: RR oblik.</p><div class="niz kut"><span class="c ">T<sub>1</sub></span><span class="c n">A</span><span class="c hi">T<sub>2</sub></span><span class="c n">C</span><span class="c hi">T<sub>3</sub></span><span class="c n">B</span><span class="c ">T<sub>4</sub></span></div></div></div>
+
+---
+
+<!-- [63g] RL opste -->
+<!-- .slide: data-auto-animate -->
+## RL: opšta slika
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="ro" style="width:720px;height:400px;"><svg class="iv" width="720" height="400" viewBox="0 0 720 400"><line x1="328.7" y1="46.1" x2="181.3" y2="113.9"/><line x1="381.3" y1="46.1" x2="528.7" y2="113.9"/><line x1="130.8" y1="142.0" x2="55.0" y2="192.0"/><line x1="179.2" y1="142.0" x2="255.0" y2="192.0"/><line x1="530.8" y1="142.0" x2="455.0" y2="192.0"/><line x1="579.2" y1="142.0" x2="655.0" y2="192.0"/></svg><div class="tr " data-id="rot1" style="left:11px;top:192px;width:88px;height:80px"><svg width="88" height="80"><polygon points="44,0 0,80 88,80"/></svg><span class="tn">T<sub>1</sub></span><span class="th">h</span></div><div class="tr hi" data-id="rot2" style="left:211px;top:192px;width:88px;height:80px"><svg width="88" height="80"><polygon points="44,0 0,80 88,80"/></svg><span class="tn">T<sub>2</sub></span><span class="th">h / h−1</span></div><div class="tr hi" data-id="rot3" style="left:411px;top:192px;width:88px;height:80px"><svg width="88" height="80"><polygon points="44,0 0,80 88,80"/></svg><span class="tn">T<sub>3</sub></span><span class="th">h / h−1</span></div><div class="tr " data-id="rot4" style="left:611px;top:192px;width:88px;height:80px"><svg width="88" height="80"><polygon points="44,0 0,80 88,80"/></svg><span class="tn">T<sub>4</sub></span><span class="th">h</span></div><div class="cv " data-id="rokC" style="left:326px;top:5px">C</div><div class="cv " data-id="rokA" style="left:126px;top:97px">A</div><div class="cv " data-id="rokB" style="left:526px;top:97px">B</div></div><div class="kor"><p>Posle rotacije ulevo oko $A$: $C$ je koren.</p><div class="niz kut"><span class="c ">T<sub>1</sub></span><span class="c n">A</span><span class="c hi">T<sub>2</sub></span><span class="c n">C</span><span class="c hi">T<sub>3</sub></span><span class="c n">B</span><span class="c ">T<sub>4</sub></span></div><p>$T_2$ ide desno od $A$, $T_3$ levo od $B$. Visina $h+3$ → $h+2$, $f(C) = 0$.</p></div></div>
+
+---
+
+<!-- [63h] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+<div class="stuz" style="grid-template-columns:630px 1fr"><div class="stb" data-id="q3" style="width:620px;height:300px;"><svg class="iv" width="620" height="300" viewBox="0 0 620 300"><line x1="137.6" y1="52.4" x2="82.4" y2="97.6"/><line x1="186.8" y1="45.0" x2="333.2" y2="105.0"/><line x1="337.6" y1="134.4" x2="282.4" y2="179.6"/><line x1="382.4" y1="134.4" x2="437.6" y2="179.6"/></svg><div class="cv " data-id="q3k5" style="left:31px;top:87px">5</div><div class="cv " data-id="q3k10" style="left:131px;top:5px">10</div><div class="cv " data-id="q3k20" style="left:231px;top:169px">20</div><div class="cv " data-id="q3k30" style="left:331px;top:87px">30</div><div class="cv " data-id="q3k40" style="left:431px;top:169px">40</div></div><div class="kor"><p>U AVL stablo sa slike umećemo <b>25</b>.</p><p>Kako izgleda ispis po nivoima posle umetanja?</p></div></div>
+
+<ul class="opcije">
+<li><b>A</b><code>20 / 10 30 / 5 25 40</code></li><li><b>B</b><code>30 / 10 40 / 5 20 / 25</code></li><li><b>C</b><code>10 / 5 30 / 20 40 / 25</code></li><li><b>D</b><code>25 / 10 30 / 5 20 40</code></li>
+</ul>
+
+---
+
+<!-- [63i] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">A</span>.
+
+<div class="stuz" style="grid-template-columns:630px 1fr"><div class="stb" data-id="a3" style="width:620px;height:280px;"><svg class="iv" width="620" height="280" viewBox="0 0 620 280"><line x1="237.6" y1="52.4" x2="182.4" y2="97.6"/><line x1="137.6" y1="134.4" x2="82.4" y2="179.6"/><line x1="286.8" y1="45.0" x2="433.2" y2="105.0"/><line x1="437.6" y1="134.4" x2="382.4" y2="179.6"/><line x1="482.4" y1="134.4" x2="537.6" y2="179.6"/></svg><div class="cv " data-id="a3k5" style="left:31px;top:169px">5</div><div class="cv " data-id="a3k10" style="left:131px;top:87px">10</div><div class="cv " data-id="a3k20" style="left:231px;top:5px">20</div><div class="cv n" data-id="a3k25" style="left:331px;top:169px">25</div><div class="cv " data-id="a3k30" style="left:431px;top:87px">30</div><div class="cv " data-id="a3k40" style="left:531px;top:169px">40</div><div class="lbl fl " data-id="a3f5" style="left:11px;top:151px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="a3f10" style="left:111px;top:69px;width:27px;text-align:right">f=1</div><div class="lbl fl " data-id="a3f20" style="left:282px;top:-13px">f=0</div><div class="lbl fl " data-id="a3f25" style="left:311px;top:151px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="a3f30" style="left:482px;top:69px">f=0</div><div class="lbl fl " data-id="a3f40" style="left:582px;top:151px">f=0</div></div><div class="kor"><p>25 desno od 20: $f(20)=-1$, $f(30)=1$, $f(10)=-2$ → <b>RL</b>, $C = 20$.</p><p><b>B</b>: samo rotacija ulevo — koren 30 ima $f=2$.</p><p><b>C</b>: bez rotacije, ali $f(10) = -2$.</p><p><b>D</b>: novi ključ nikad ne skače u koren.</p></div></div>
+
+---
+
+<!-- [66] Cetiri slucaja -->
+## Četiri slučaja
+
+$A$ je kritični čvor, $B$ njegovo **više** dete. Slova su prva dva smera od $A$ ka novom listu.
+
+| slučaj | $f(A)$ | $f(B)$ | korekcija |
+| --- | ---: | ---: | --- |
+| LL | $2$ | $1$ | udesno oko $A$ |
+| LR | $2$ | $-1$ | ulevo oko $B$, pa udesno oko $A$ |
+| RR | $-2$ | $-1$ | ulevo oko $A$ |
+| RL | $-2$ | $1$ | udesno oko $B$, pa ulevo oko $A$ |
+
+<div class="okvir">Znaci isti → jedna rotacija. Znaci različiti → dve. Ime slučaja i smer rotacije su <b>suprotni</b>: LL se popravlja rotacijom <b>udesno</b>.</div>
+
+---
+
+<!-- [67] Zamka -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Zamka</span>
+
+
+<div class="stuz" style="grid-template-columns:610px 1fr"><div class="stb" data-id="qz" style="width:600px;height:320px;"><svg class="iv" width="600" height="320" viewBox="0 0 600 320"><line x1="361.9" y1="41.0" x2="88.1" y2="109.0"/><line x1="83.3" y1="133.3" x2="146.7" y2="180.7"/><line x1="193.3" y1="215.3" x2="256.7" y2="262.7"/><line x1="413.3" y1="51.3" x2="476.7" y2="98.7"/></svg><div class="cv " data-id="qzk10" style="left:31px;top:87px">10</div><div class="cv " data-id="qzk20" style="left:141px;top:169px">20</div><div class="cv n" data-id="qzk25" style="left:251px;top:251px">25</div><div class="cv " data-id="qzk30" style="left:361px;top:5px">30</div><div class="cv " data-id="qzk40" style="left:471px;top:87px">40</div></div><div class="kor"><p>U stablo <code>30 / 10 40 / 20</code> umetnut je <b>25</b>.</p><p>Koji je slučaj i oko kog čvora se rotira?</p></div></div>
+
+<ul class="opcije">
+<li><b>A</b>LR, oko 30</li><li><b>B</b>RR, oko 10</li><li><b>C</b>RL, oko 10</li><li><b>D</b>LL, oko 30</li>
+</ul>
+
+---
+
+<!-- [68] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">B</span> — RR, rotacija ulevo oko 10.
+
+<div class="stuz" style="grid-template-columns:610px 1fr"><div class="stb" data-id="az" style="width:600px;height:280px;"><svg class="iv" width="600" height="280" viewBox="0 0 600 280"><line x1="362.8" y1="44.1" x2="197.2" y2="105.9"/><line x1="146.7" y1="133.3" x2="83.3" y2="180.7"/><line x1="193.3" y1="133.3" x2="256.7" y2="180.7"/><line x1="413.3" y1="51.3" x2="476.7" y2="98.7"/></svg><div class="cv " data-id="azk10" style="left:31px;top:169px">10</div><div class="cv " data-id="azk20" style="left:141px;top:87px">20</div><div class="cv n" data-id="azk25" style="left:251px;top:169px">25</div><div class="cv " data-id="azk30" style="left:361px;top:5px">30</div><div class="cv " data-id="azk40" style="left:471px;top:87px">40</div><div class="lbl fl " data-id="azf10" style="left:11px;top:151px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="azf20" style="left:121px;top:69px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="azf25" style="left:302px;top:151px">f=0</div><div class="lbl fl " data-id="azf30" style="left:412px;top:-13px">f=1</div><div class="lbl fl " data-id="azf40" style="left:522px;top:69px">f=0</div></div><div class="kor"><p>I $f(30) = 2$ i $f(10) = -2$ — ali kritični je <b>prvi</b> naviše: 10.</p><p>Od 10: desno (20), pa desno (25) → RR.</p><p>Posle rotacije podstablo ima staru visinu, pa je $f(30) = 1$ — koren se ne dira.</p></div></div>
+
+---
+
+<!-- [69] Blok 2 ukratko -->
+## Blok 2 — ukratko
+
+- **Rotacija** menja tri veze i dve visine, $O(1)$; čuva infiksni redosled.
+- Rotacija udesno: levo dete postaje koren, njegovo desno podstablo prelazi levo od starog korena. Ulevo — ogledalo.
+- LL, RR: jedna rotacija. LR, RL: dve — prva oko deteta pretvara slučaj u LL ili RR.
+- Kritični čvor je **prvi** naviše sa $f = \pm 2$; slučaj se čita od njega.
+- Redosled u kodu: prvo `azuriraj_visinu(a)`, pa `b`.
+
+<p class="sitno">U knjizi: „Rotacije”.</p>
+
+---
+
+<!-- [70] Plan -->
+## Plan
+
+<ol class="mapa">
+<li class="gotovo">1. AVL uslov i visina stabla</li>
+<li class="gotovo">2. Rotacije</li>
+<li class="sad">3. Umetanje, brisanje, <code>std::set</code> i <code>std::map</code></li>
+</ol>
+
+---
+
+<!-- [70a] Cetiri slucaja na slici -->
+## Četiri slučaja na slici
+
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:-0.4em"><div style="border:2px solid #d8dde3;border-radius:10px;padding:4px 2px 0"><div style="font-weight:700;font-size:0.85em;text-align:center;color:#1d5fa8">LL</div><div class="stb" data-id="c4lla" style="width:230px;height:196px;"><svg class="iv" width="230" height="196" viewBox="0 0 230 196"><line x1="151.2" y1="56.2" x2="126.8" y2="79.8" class="hi"/><line x1="85.2" y1="120.2" x2="60.8" y2="143.8" class="hi"/></svg><div class="cv " data-id="c4llak1" style="left:11px;top:135px">1</div><div class="cv n" data-id="c4llak2" style="left:77px;top:71px">2</div><div class="cv lo" data-id="c4llak3" style="left:143px;top:7px">3</div><div class="lbl fl " data-id="c4llaf1" style="left:62px;top:117px">f=0</div><div class="lbl fl " data-id="c4llaf2" style="left:57px;top:53px;width:27px;text-align:right">f=1</div><div class="lbl fl bad" data-id="c4llaf3" style="left:194px;top:-11px">f=2</div></div><div style="font-size:0.5em;text-align:center;color:#b5651d;font-weight:600;height:2.4em">udesno oko 3</div><div class="stb" data-id="c4llb" style="width:230px;height:126px;"><svg class="iv" width="230" height="126" viewBox="0 0 230 126"><line x1="85.2" y1="52.2" x2="60.8" y2="75.8"/><line x1="126.8" y1="52.2" x2="151.2" y2="75.8"/></svg><div class="cv " data-id="c4llbk1" style="left:11px;top:67px">1</div><div class="cv n" data-id="c4llbk2" style="left:77px;top:3px">2</div><div class="cv " data-id="c4llbk3" style="left:143px;top:67px">3</div></div></div><div style="border:2px solid #d8dde3;border-radius:10px;padding:4px 2px 0"><div style="font-weight:700;font-size:0.85em;text-align:center;color:#1d5fa8">LR</div><div class="stb" data-id="c4lra" style="width:230px;height:196px;"><svg class="iv" width="230" height="196" viewBox="0 0 230 196"><line x1="145.9" y1="48.7" x2="66.1" y2="87.3" class="hi"/><line x1="60.8" y1="120.2" x2="85.2" y2="143.8" class="hi"/></svg><div class="cv " data-id="c4lrak1" style="left:11px;top:71px">1</div><div class="cv n" data-id="c4lrak2" style="left:77px;top:135px">2</div><div class="cv lo" data-id="c4lrak3" style="left:143px;top:7px">3</div><div class="lbl fl " data-id="c4lraf1" style="left:62px;top:53px">f=-1</div><div class="lbl fl " data-id="c4lraf2" style="left:128px;top:117px">f=0</div><div class="lbl fl bad" data-id="c4lraf3" style="left:194px;top:-11px">f=2</div></div><div style="font-size:0.5em;text-align:center;color:#b5651d;font-weight:600;height:2.4em">ulevo oko 1, pa udesno oko 3</div><div class="stb" data-id="c4lrb" style="width:230px;height:126px;"><svg class="iv" width="230" height="126" viewBox="0 0 230 126"><line x1="85.2" y1="52.2" x2="60.8" y2="75.8"/><line x1="126.8" y1="52.2" x2="151.2" y2="75.8"/></svg><div class="cv " data-id="c4lrbk1" style="left:11px;top:67px">1</div><div class="cv n" data-id="c4lrbk2" style="left:77px;top:3px">2</div><div class="cv " data-id="c4lrbk3" style="left:143px;top:67px">3</div></div></div><div style="border:2px solid #d8dde3;border-radius:10px;padding:4px 2px 0"><div style="font-weight:700;font-size:0.85em;text-align:center;color:#1d5fa8">RR</div><div class="stb" data-id="c4rra" style="width:230px;height:196px;"><svg class="iv" width="230" height="196" viewBox="0 0 230 196"><line x1="60.8" y1="56.2" x2="85.2" y2="79.8" class="hi"/><line x1="126.8" y1="120.2" x2="151.2" y2="143.8" class="hi"/></svg><div class="cv lo" data-id="c4rrak1" style="left:11px;top:7px">1</div><div class="cv n" data-id="c4rrak2" style="left:77px;top:71px">2</div><div class="cv " data-id="c4rrak3" style="left:143px;top:135px">3</div><div class="lbl fl bad" data-id="c4rraf1" style="left:62px;top:-11px">f=-2</div><div class="lbl fl " data-id="c4rraf2" style="left:128px;top:53px">f=-1</div><div class="lbl fl " data-id="c4rraf3" style="left:194px;top:117px">f=0</div></div><div style="font-size:0.5em;text-align:center;color:#b5651d;font-weight:600;height:2.4em">ulevo oko 1</div><div class="stb" data-id="c4rrb" style="width:230px;height:126px;"><svg class="iv" width="230" height="126" viewBox="0 0 230 126"><line x1="85.2" y1="52.2" x2="60.8" y2="75.8"/><line x1="126.8" y1="52.2" x2="151.2" y2="75.8"/></svg><div class="cv " data-id="c4rrbk1" style="left:11px;top:67px">1</div><div class="cv n" data-id="c4rrbk2" style="left:77px;top:3px">2</div><div class="cv " data-id="c4rrbk3" style="left:143px;top:67px">3</div></div></div><div style="border:2px solid #d8dde3;border-radius:10px;padding:4px 2px 0"><div style="font-weight:700;font-size:0.85em;text-align:center;color:#1d5fa8">RL</div><div class="stb" data-id="c4rla" style="width:230px;height:196px;"><svg class="iv" width="230" height="196" viewBox="0 0 230 196"><line x1="66.1" y1="48.7" x2="145.9" y2="87.3" class="hi"/><line x1="151.2" y1="120.2" x2="126.8" y2="143.8" class="hi"/></svg><div class="cv lo" data-id="c4rlak1" style="left:11px;top:7px">1</div><div class="cv n" data-id="c4rlak2" style="left:77px;top:135px">2</div><div class="cv " data-id="c4rlak3" style="left:143px;top:71px">3</div><div class="lbl fl bad" data-id="c4rlaf1" style="left:62px;top:-11px">f=-2</div><div class="lbl fl " data-id="c4rlaf2" style="left:57px;top:117px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="c4rlaf3" style="left:194px;top:53px">f=1</div></div><div style="font-size:0.5em;text-align:center;color:#b5651d;font-weight:600;height:2.4em">udesno oko 3, pa ulevo oko 1</div><div class="stb" data-id="c4rlb" style="width:230px;height:126px;"><svg class="iv" width="230" height="126" viewBox="0 0 230 126"><line x1="85.2" y1="52.2" x2="60.8" y2="75.8"/><line x1="126.8" y1="52.2" x2="151.2" y2="75.8"/></svg><div class="cv " data-id="c4rlbk1" style="left:11px;top:67px">1</div><div class="cv n" data-id="c4rlbk2" style="left:77px;top:3px">2</div><div class="cv " data-id="c4rlbk3" style="left:143px;top:67px">3</div></div></div></div>
+
+<div class="okvir">Sva četiri daju <b>isto</b> stablo: srednji ključ (žuti) postaje koren.</div>
+
+---
+
+<!-- [70b] Cetiri slucaja tabela -->
+## Četiri slučaja: pravilo
+
+$A$ je kritični čvor, $B$ njegovo **više** dete.
+
+| slučaj | put od $A$ | $f(A)$ | $f(B)$ | korekcija |
+| --- | --- | ---: | ---: | --- |
+| LL | levo, levo | $2$ | $1$ | udesno oko $A$ |
+| LR | levo, desno | $2$ | $-1$ | ulevo oko $B$, pa udesno oko $A$ |
+| RR | desno, desno | $-2$ | $-1$ | ulevo oko $A$ |
+| RL | desno, levo | $-2$ | $1$ | udesno oko $B$, pa ulevo oko $A$ |
+
+<div class="okvir">Znaci $f(A)$ i $f(B)$ isti → jedna rotacija. Različiti → dve. Upravo to proverava <code>uravnotezi</code>.</div>
+
+---
+
+<!-- [71] uravnotezi -->
+<!-- .slide: class="mali" -->
+## `uravnotezi`: izbor korekcije
+
+```cpp [4-5|7|8-9|10|11-14]
+template <typename T>
+void AVLStablo<T>::uravnotezi(Cvor*&amp; cvor)
+{
+    azuriraj_visinu(cvor);
+    const int f = faktor_ravnoteze(cvor);
+
+    if (f > 1) {
+        if (faktor_ravnoteze(cvor->levo) < 0)
+            rotiraj_ulevo(cvor->levo);      // LR slucaj
+        rotiraj_udesno(cvor);
+    } else if (f < -1) {
+        if (faktor_ravnoteze(cvor->desno) > 0)
+            rotiraj_udesno(cvor->desno);    // RL slucaj
+        rotiraj_ulevo(cvor);
+    }
+}
+```
+
+- Pretpostavka: oba podstabla su već AVL i imaju tačne visine.
+- Prva rotacija dobija `cvor->levo`: sama upisuje novi koren u polje kritičnog čvora.
+
+---
+
+<!-- [72] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+Student je iz `uravnotezi` izbacio oba unutrašnja `if` sa prvom rotacijom — uvek samo jednostruka rotacija.
+
+U prazno stablo umeće **3, 1, 2**. Šta ispisuje ispis po nivoima?
+
+<ul class="opcije">
+<li><b>A</b><code>2 / 1 3</code></li><li><b>B</b><code>1 / 3 / 2</code></li><li><b>C</b><code>3 / 1 / 2</code></li><li><b>D</b>program pada</li>
+</ul>
+
+---
+
+<!-- [73] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">B</span> — `1 / 3 / 2`.
+
+- Posle 2: $f(3) = 2$, $f(1) = -1$ — LR, ali student radi samo rotaciju udesno oko 3.
+- 1 postaje koren, 3 njegovo desno dete, a 2 prelazi **levo od 3**: $f(1) = -2$.
+- To je pokušaj sa jednom rotacijom iz LR primera: neravnoteža se preselila. Program ne pada — samo stablo nije AVL.
+
+---
+
+<!-- [74] umetni -->
+<!-- .slide: class="mali" -->
+## `umetni`: isti kao ranije + jedan red
+
+```cpp [4-7|9-15|17]
+template <typename T>
+bool AVLStablo<T>::umetni(Cvor*&amp; cvor, const T&amp; x)
+{
+    if (cvor == nullptr) {
+        cvor = new Cvor{x};
+        return true;
+    }
+
+    bool umetnut;
+    if (x < cvor->podatak)
+        umetnut = umetni(cvor->levo, x);
+    else if (cvor->podatak < x)
+        umetnut = umetni(cvor->desno, x);
+    else
+        return false;
+
+    uravnotezi(cvor);
+    return umetnut;
+}
+```
+
+<p class="sitno"><code>uravnotezi</code> se poziva na povratku, u svakom čvoru puta — odozdo naviše. Uglavnom samo ažurira visinu.</p>
+
+---
+
+<!-- [75] Kretanje promene -->
+## Šta se dešava na putu naviše
+
+Čvor na putu od novog lista ka korenu; jedno njegovo podstablo je poraslo.
+
+| pre umetanja | šta je poraslo | posle | dalje |
+| --- | --- | --- | --- |
+| $f = 0$ | bilo koje | $f = \pm 1$, visina **+1** | nastavlja se gore |
+| $f = \pm 1$ | **niže** podstablo | $f = 0$, visina ista | kraj |
+| $f = \pm 1$ | **više** podstablo | $f = \pm 2$: kritični | rotacija, kraj |
+
+<div class="okvir">Posle korekcije u kritičnom čvoru podstablo ima <b>istu visinu kao pre umetanja</b>. Preci ne primećuju promenu → pri umetanju najviše <b>jedna</b> korekcija.</div>
+
+---
+
+<!-- [76] 1..7 -->
+<!-- .slide: data-auto-animate -->
+## Umetanje 1, 2, …, 7
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="u7" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"></svg><div class="cv n" data-id="u7k1" style="left:21px;top:11px">1</div><div class="lbl fl " data-id="u7f1" style="left:72px;top:-7px">f=0</div></div><div class="kor"><p class="kor-k">umetanje: 1</p><p>Umetnut 1: koren.</p></div></div>
+
+---
+
+<!-- [77] 1..7 -->
+<!-- .slide: data-auto-animate -->
+## Umetanje 1, 2, …, 7
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="u7" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="71.4" y1="59.6" x2="126.6" y2="110.4"/></svg><div class="cv " data-id="u7k1" style="left:21px;top:11px">1</div><div class="cv n" data-id="u7k2" style="left:119px;top:101px">2</div><div class="lbl fl " data-id="u7f1" style="left:72px;top:-7px">f=-1</div><div class="lbl fl " data-id="u7f2" style="left:170px;top:83px">f=0</div></div><div class="kor"><p class="kor-k">umetanje: 1, 2</p><p>2 desno od 1. $f(1) = -1$ — u redu.</p></div></div>
+
+---
+
+<!-- [78] 1..7 -->
+<!-- .slide: data-auto-animate -->
+## Umetanje 1, 2, …, 7
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="u7" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="71.4" y1="59.6" x2="126.6" y2="110.4"/><line x1="169.4" y1="149.6" x2="224.6" y2="200.4"/></svg><div class="cv lo" data-id="u7k1" style="left:21px;top:11px">1</div><div class="cv " data-id="u7k2" style="left:119px;top:101px">2</div><div class="cv n" data-id="u7k3" style="left:217px;top:191px">3</div><div class="lbl fl bad" data-id="u7f1" style="left:72px;top:-7px">f=-2</div><div class="lbl fl " data-id="u7f2" style="left:170px;top:83px">f=-1</div><div class="lbl fl " data-id="u7f3" style="left:268px;top:173px">f=0</div></div><div class="kor"><p class="kor-k">umetanje: 1, 2, 3</p><p>3: $f(2) = -1$, $f(1) = -2$. Kritični je 1, slučaj RR.</p></div></div>
+
+---
+
+<!-- [79] 1..7 -->
+<!-- .slide: data-auto-animate -->
+## Umetanje 1, 2, …, 7
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="u7" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="126.6" y1="59.6" x2="71.4" y2="110.4"/><line x1="169.4" y1="59.6" x2="224.6" y2="110.4"/></svg><div class="cv " data-id="u7k1" style="left:21px;top:101px">1</div><div class="cv " data-id="u7k2" style="left:119px;top:11px">2</div><div class="cv n" data-id="u7k3" style="left:217px;top:101px">3</div><div class="lbl fl " data-id="u7f1" style="left:1px;top:83px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="u7f2" style="left:170px;top:-7px">f=0</div><div class="lbl fl " data-id="u7f3" style="left:268px;top:83px">f=0</div></div><div class="kor"><p class="kor-k">umetanje: 1, 2, 3</p><p>Rotacija ulevo oko 1: koren je 2.</p></div></div>
+
+---
+
+<!-- [80] 1..7 -->
+<!-- .slide: data-auto-animate -->
+## Umetanje 1, 2, …, 7
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="u7" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="126.6" y1="59.6" x2="71.4" y2="110.4"/><line x1="169.4" y1="59.6" x2="224.6" y2="110.4"/><line x1="267.4" y1="149.6" x2="322.6" y2="200.4"/></svg><div class="cv " data-id="u7k1" style="left:21px;top:101px">1</div><div class="cv " data-id="u7k2" style="left:119px;top:11px">2</div><div class="cv " data-id="u7k3" style="left:217px;top:101px">3</div><div class="cv n" data-id="u7k4" style="left:315px;top:191px">4</div><div class="lbl fl " data-id="u7f1" style="left:1px;top:83px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="u7f2" style="left:170px;top:-7px">f=-1</div><div class="lbl fl " data-id="u7f3" style="left:268px;top:83px">f=-1</div><div class="lbl fl " data-id="u7f4" style="left:366px;top:173px">f=0</div></div><div class="kor"><p class="kor-k">umetanje: 1, 2, 3, 4</p><p>4: $f(3) = -1$, $f(2) = -1$ — bez rotacije.</p></div></div>
+
+---
+
+<!-- [81] 1..7 -->
+<!-- .slide: data-auto-animate -->
+## Umetanje 1, 2, …, 7
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="u7" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="126.6" y1="59.6" x2="71.4" y2="110.4"/><line x1="169.4" y1="59.6" x2="224.6" y2="110.4"/><line x1="267.4" y1="149.6" x2="322.6" y2="200.4"/><line x1="365.4" y1="239.6" x2="420.6" y2="290.4"/></svg><div class="cv " data-id="u7k1" style="left:21px;top:101px">1</div><div class="cv " data-id="u7k2" style="left:119px;top:11px">2</div><div class="cv lo" data-id="u7k3" style="left:217px;top:101px">3</div><div class="cv " data-id="u7k4" style="left:315px;top:191px">4</div><div class="cv n" data-id="u7k5" style="left:413px;top:281px">5</div><div class="lbl fl " data-id="u7f1" style="left:1px;top:83px;width:27px;text-align:right">f=0</div><div class="lbl fl stari" data-id="u7f2" style="left:170px;top:-7px">f=?</div><div class="lbl fl bad" data-id="u7f3" style="left:268px;top:83px">f=-2</div><div class="lbl fl " data-id="u7f4" style="left:366px;top:173px">f=-1</div><div class="lbl fl " data-id="u7f5" style="left:464px;top:263px">f=0</div></div><div class="kor"><p class="kor-k">umetanje: 1, 2, 3, 4, 5</p><p>5: $f(4) = -1$, $f(3) = -2$. Kritični je <b>3</b>, ne koren: RR.</p></div></div>
+
+---
+
+<!-- [82] 1..7 -->
+<!-- .slide: data-auto-animate -->
+## Umetanje 1, 2, …, 7
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="u7" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="126.6" y1="59.6" x2="71.4" y2="110.4"/><line x1="174.4" y1="52.1" x2="317.6" y2="117.9"/><line x1="322.6" y1="149.6" x2="267.4" y2="200.4"/><line x1="365.4" y1="149.6" x2="420.6" y2="200.4"/></svg><div class="cv " data-id="u7k1" style="left:21px;top:101px">1</div><div class="cv " data-id="u7k2" style="left:119px;top:11px">2</div><div class="cv " data-id="u7k3" style="left:217px;top:191px">3</div><div class="cv " data-id="u7k4" style="left:315px;top:101px">4</div><div class="cv n" data-id="u7k5" style="left:413px;top:191px">5</div><div class="lbl fl " data-id="u7f1" style="left:1px;top:83px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="u7f2" style="left:170px;top:-7px">f=-1</div><div class="lbl fl " data-id="u7f3" style="left:197px;top:173px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="u7f4" style="left:366px;top:83px">f=0</div><div class="lbl fl " data-id="u7f5" style="left:464px;top:173px">f=0</div></div><div class="kor"><p class="kor-k">umetanje: 1, 2, 3, 4, 5</p><p>Rotacija ulevo oko 3. Podstablo opet ima visinu 1, pa koren ostaje $f = -1$.</p></div></div>
+
+---
+
+<!-- [83] 1..7 -->
+<!-- .slide: data-auto-animate -->
+## Umetanje 1, 2, …, 7
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="u7" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="126.6" y1="59.6" x2="71.4" y2="110.4"/><line x1="174.4" y1="52.1" x2="317.6" y2="117.9"/><line x1="322.6" y1="149.6" x2="267.4" y2="200.4"/><line x1="365.4" y1="149.6" x2="420.6" y2="200.4"/><line x1="463.4" y1="239.6" x2="518.6" y2="290.4"/></svg><div class="cv " data-id="u7k1" style="left:21px;top:101px">1</div><div class="cv lo" data-id="u7k2" style="left:119px;top:11px">2</div><div class="cv " data-id="u7k3" style="left:217px;top:191px">3</div><div class="cv " data-id="u7k4" style="left:315px;top:101px">4</div><div class="cv " data-id="u7k5" style="left:413px;top:191px">5</div><div class="cv n" data-id="u7k6" style="left:511px;top:281px">6</div><div class="lbl fl " data-id="u7f1" style="left:1px;top:83px;width:27px;text-align:right">f=0</div><div class="lbl fl bad" data-id="u7f2" style="left:170px;top:-7px">f=-2</div><div class="lbl fl " data-id="u7f3" style="left:197px;top:173px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="u7f4" style="left:366px;top:83px">f=-1</div><div class="lbl fl " data-id="u7f5" style="left:464px;top:173px">f=-1</div><div class="lbl fl " data-id="u7f6" style="left:562px;top:263px">f=0</div></div><div class="kor"><p class="kor-k">umetanje: 1, 2, 3, 4, 5, 6</p><p>6: $f(5) = -1$, $f(4) = -1$, $f(2) = -2$. Kritični je koren; $B = 4$, $f(B) = -1$: RR.</p></div></div>
+
+---
+
+<!-- [84] 1..7 -->
+<!-- .slide: data-auto-animate -->
+## Umetanje 1, 2, …, 7
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="u7" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="317.6" y1="52.1" x2="174.4" y2="117.9"/><line x1="126.6" y1="149.6" x2="71.4" y2="200.4"/><line x1="169.4" y1="149.6" x2="224.6" y2="200.4"/><line x1="365.4" y1="59.6" x2="420.6" y2="110.4"/><line x1="463.4" y1="149.6" x2="518.6" y2="200.4"/></svg><div class="cv " data-id="u7k1" style="left:21px;top:191px">1</div><div class="cv " data-id="u7k2" style="left:119px;top:101px">2</div><div class="cv " data-id="u7k3" style="left:217px;top:191px">3</div><div class="cv " data-id="u7k4" style="left:315px;top:11px">4</div><div class="cv " data-id="u7k5" style="left:413px;top:101px">5</div><div class="cv n" data-id="u7k6" style="left:511px;top:191px">6</div><div class="lbl fl " data-id="u7f1" style="left:1px;top:173px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="u7f2" style="left:99px;top:83px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="u7f3" style="left:268px;top:173px">f=0</div><div class="lbl fl " data-id="u7f4" style="left:366px;top:-7px">f=0</div><div class="lbl fl " data-id="u7f5" style="left:464px;top:83px">f=-1</div><div class="lbl fl " data-id="u7f6" style="left:562px;top:173px">f=0</div></div><div class="kor"><p class="kor-k">umetanje: 1, 2, 3, 4, 5, 6</p><p>Rotacija ulevo oko 2: koren je 4. Levo podstablo od 4 (ključ 3) prešlo je desno od 2.</p></div></div>
+
+---
+
+<!-- [85] 1..7 -->
+<!-- .slide: data-auto-animate -->
+## Umetanje 1, 2, …, 7
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="u7" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="317.6" y1="52.1" x2="174.4" y2="117.9"/><line x1="126.6" y1="149.6" x2="71.4" y2="200.4"/><line x1="169.4" y1="149.6" x2="224.6" y2="200.4"/><line x1="365.4" y1="59.6" x2="420.6" y2="110.4"/><line x1="463.4" y1="149.6" x2="518.6" y2="200.4"/><line x1="561.4" y1="239.6" x2="616.6" y2="290.4"/></svg><div class="cv " data-id="u7k1" style="left:21px;top:191px">1</div><div class="cv " data-id="u7k2" style="left:119px;top:101px">2</div><div class="cv " data-id="u7k3" style="left:217px;top:191px">3</div><div class="cv " data-id="u7k4" style="left:315px;top:11px">4</div><div class="cv lo" data-id="u7k5" style="left:413px;top:101px">5</div><div class="cv " data-id="u7k6" style="left:511px;top:191px">6</div><div class="cv n" data-id="u7k7" style="left:609px;top:281px">7</div><div class="lbl fl " data-id="u7f1" style="left:1px;top:173px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="u7f2" style="left:99px;top:83px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="u7f3" style="left:268px;top:173px">f=0</div><div class="lbl fl stari" data-id="u7f4" style="left:366px;top:-7px">f=?</div><div class="lbl fl bad" data-id="u7f5" style="left:464px;top:83px">f=-2</div><div class="lbl fl " data-id="u7f6" style="left:562px;top:173px">f=-1</div><div class="lbl fl " data-id="u7f7" style="left:660px;top:263px">f=0</div></div><div class="kor"><p class="kor-k">umetanje: 1, 2, 3, 4, 5, 6, 7</p><p>7: $f(6) = -1$, $f(5) = -2$: RR oko 5.</p></div></div>
+
+---
+
+<!-- [86] 1..7 -->
+<!-- .slide: data-auto-animate -->
+## Umetanje 1, 2, …, 7
+
+<div class="stuz" style="grid-template-columns:730px 1fr"><div class="stb" data-id="u7" style="width:720px;height:420px;"><svg class="iv" width="720" height="420" viewBox="0 0 720 420"><line x1="317.6" y1="52.1" x2="174.4" y2="117.9"/><line x1="126.6" y1="149.6" x2="71.4" y2="200.4"/><line x1="169.4" y1="149.6" x2="224.6" y2="200.4"/><line x1="370.4" y1="52.1" x2="513.6" y2="117.9"/><line x1="518.6" y1="149.6" x2="463.4" y2="200.4"/><line x1="561.4" y1="149.6" x2="616.6" y2="200.4"/></svg><div class="cv " data-id="u7k1" style="left:21px;top:191px">1</div><div class="cv " data-id="u7k2" style="left:119px;top:101px">2</div><div class="cv " data-id="u7k3" style="left:217px;top:191px">3</div><div class="cv " data-id="u7k4" style="left:315px;top:11px">4</div><div class="cv " data-id="u7k5" style="left:413px;top:191px">5</div><div class="cv " data-id="u7k6" style="left:511px;top:101px">6</div><div class="cv n" data-id="u7k7" style="left:609px;top:191px">7</div><div class="lbl fl " data-id="u7f1" style="left:1px;top:173px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="u7f2" style="left:99px;top:83px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="u7f3" style="left:268px;top:173px">f=0</div><div class="lbl fl " data-id="u7f4" style="left:366px;top:-7px">f=0</div><div class="lbl fl " data-id="u7f5" style="left:393px;top:173px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="u7f6" style="left:562px;top:83px">f=0</div><div class="lbl fl " data-id="u7f7" style="left:660px;top:173px">f=0</div></div><div class="kor"><p class="kor-k">umetanje: 1, 2, 3, 4, 5, 6, 7</p><p>Rotacija ulevo oko 5. Visina 2: tri puna nivoa.</p></div></div>
+
+---
+
+<!-- [87] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+U prazno AVL stablo umećemo **3, 2, 1, 4, 5**.
+
+Ispis po nivoima posle toga (nivoi razdvojeni sa `/`)?
+
+<ul class="opcije">
+<li><b>A</b><code>2 / 1 4 / 3 5</code></li><li><b>B</b><code>3 / 2 4 / 1 5</code></li><li><b>C</b><code>2 / 1 3 / 4 / 5</code></li><li><b>D</b><code>4 / 2 5 / 1 3</code></li>
+</ul>
+
+---
+
+<!-- [88] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">A</span>.
+
+<div class="stuz" style="grid-template-columns:570px 1fr"><div class="stb" data-id="a32" style="width:560px;height:280px;"><svg class="iv" width="560" height="280" viewBox="0 0 560 280"><line x1="138.0" y1="52.9" x2="82.0" y2="101.1"/><line x1="186.6" y1="45.5" x2="333.4" y2="108.5"/><line x1="338.0" y1="138.9" x2="282.0" y2="187.1"/><line x1="382.0" y1="138.9" x2="438.0" y2="187.1"/></svg><div class="cv " data-id="a32k1" style="left:31px;top:91px">1</div><div class="cv " data-id="a32k2" style="left:131px;top:5px">2</div><div class="cv " data-id="a32k3" style="left:231px;top:177px">3</div><div class="cv " data-id="a32k4" style="left:331px;top:91px">4</div><div class="cv " data-id="a32k5" style="left:431px;top:177px">5</div><div class="lbl fl " data-id="a32f1" style="left:11px;top:73px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="a32f2" style="left:182px;top:-13px">f=-1</div><div class="lbl fl " data-id="a32f3" style="left:211px;top:159px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="a32f4" style="left:382px;top:73px">f=0</div><div class="lbl fl " data-id="a32f5" style="left:482px;top:159px">f=0</div></div><div class="kor"><p>3, 2, 1: LL oko 3 → <code>2 / 1 3</code>.</p><p>4 bez rotacije; 5: RR oko 3, ne oko korena.</p><p><b>B</b>: kao da koren nikad ne bi bio zamenjen. <b>C</b>: posle 5 bez rotacije, $f(3) = -2$. <b>D</b>: rotacija oko korena.</p></div></div>
+
+---
+
+<!-- [89] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+AVL stablo ima $n$ čvorova. Umetanje jednog ključa izvodi **najviše** koliko korekcija (jednostruka ili dvostruka rotacija)?
+
+<ul class="opcije">
+<li><b>A</b>1</li><li><b>B</b>2</li><li><b>C</b>$O(\log n)$ — <code>uravnotezi</code> se poziva u svakom čvoru puta</li><li><b>D</b>$O(n)$</li>
+</ul>
+
+---
+
+<!-- [90] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">A</span> — jedna.
+
+- Korekcija u kritičnom čvoru vraća visinu podstabla na onu **pre** umetanja.
+- Iznad kritičnog čvora ništa se ne menja; `uravnotezi` tamo samo ažurira visinu.
+- **C**: poziva se u svakom čvoru, ali rotira u najviše jednom.
+
+<div class="okvir">Umetanje: $O(\log n)$ vreme, $O(\log n)$ stek — za <b>svaki</b> redosled umetanja.</div>
+
+---
+
+<!-- [91] primer_09_1 -->
+<span class="oznaka p">Pokrećemo</span>
+
+## `primer_09_1.cpp`
+
+20 000 ključeva u **rastućem** redosledu — najgori ulaz iz prošle glave.
+
+```text
+n = 20000, 2*log2(n) = 28.5754
+stablo pretrage: visina 19999, 382 ms
+std::set       : 1.7 ms
+```
+
+Dopisujemo AVL stablo:
+
+```cpp
+start = sat::now();
+AVLStablo<int> avl;
+for (int i = 0; i < n; ++i)
+    avl.umetni(i);
+std::cout << "AVL stablo    : visina " << avl.visina()
+          << ", " << ms(start) << " ms\n";
+```
+
+---
+
+<!-- [92] Rezultat -->
+## Rezultat
+
+<div class="izlaz">
+
+```text
+n = 20000, 2*log2(n) = 28.5754
+stablo pretrage: visina 19999, 382 ms
+std::set       : 1.7 ms
+AVL stablo    : visina 14, 3.7 ms
+```
+
+</div>
+
+- Visina 14 $= \lfloor \log_2 20000 \rfloor$: rastući ulaz daje **skoro savršeno** stablo, kao 1..7 malopre.
+- Stotinu puta brže od običnog stabla pretrage, isti red veličine kao `std::set`.
+
+<p class="sitno">Vremena su sa jednog pokretanja i razlikuju se od računara do računara.</p>
+
+---
+
+<!-- [93] Brisanje -->
+## Brisanje
+
+Kao u stablu pretrage: list se uklanja, čvor sa jednim detetom zamenjuje dete, sa dva deteta — ključ sledbenika, pa se sledbenik briše iz desnog podstabla.
+
+Na povratku: `uravnotezi` u svakom čvoru puta (i do sledbenika).
+
+**Zašto nije isto kao umetanje?**
+
+- Umetanje: poraslo je **više** podstablo; rotacija vraća visinu na staru.
+- Brisanje: **niže** podstablo je postalo još niže. Rotacija ne može da vrati obrisani čvor — podstablo ostaje za 1 **niže** nego pre.
+- Roditelj to vidi, pa i kod njega može nastati neravnoteža.
+
+<div class="okvir">Pri brisanju rotacije mogu biti potrebne na više nivoa, sve do korena.</div>
+
+---
+
+<!-- [94] Brisanje primer -->
+<!-- .slide: data-auto-animate -->
+## Brisanje: <code>obrisi(1)</code>
+
+<div class="stuz" style="grid-template-columns:790px 1fr"><div class="stb" data-id="bd" style="width:780px;height:420px;"><svg class="iv" width="780" height="420" viewBox="0 0 780 420"><line x1="263.4" y1="45.6" x2="124.6" y2="106.4"/><line x1="80.4" y1="141.1" x2="51.6" y2="178.9"/><line x1="115.6" y1="141.1" x2="144.4" y2="178.9"/><line x1="179.6" y1="225.1" x2="208.4" y2="262.9"/><line x1="316.6" y1="45.6" x2="455.4" y2="106.4"/><line x1="457.8" y1="133.9" x2="378.2" y2="186.1"/><line x1="371.6" y1="225.1" x2="400.4" y2="262.9"/><line x1="506.2" y1="133.9" x2="585.8" y2="186.1"/><line x1="592.4" y1="225.1" x2="563.6" y2="262.9"/><line x1="627.6" y1="225.1" x2="656.4" y2="262.9"/><line x1="691.6" y1="309.1" x2="720.4" y2="346.9"/></svg><div class="cv lo" data-id="bdk1" style="left:5px;top:173px">1</div><div class="cv " data-id="bdk2" style="left:69px;top:89px">2</div><div class="cv " data-id="bdk3" style="left:133px;top:173px">3</div><div class="cv " data-id="bdk4" style="left:197px;top:257px">4</div><div class="cv " data-id="bdk5" style="left:261px;top:5px">5</div><div class="cv " data-id="bdk6" style="left:325px;top:173px">6</div><div class="cv " data-id="bdk7" style="left:389px;top:257px">7</div><div class="cv " data-id="bdk8" style="left:453px;top:89px">8</div><div class="cv " data-id="bdk9" style="left:517px;top:257px">9</div><div class="cv " data-id="bdk10" style="left:581px;top:173px">10</div><div class="cv " data-id="bdk11" style="left:645px;top:257px">11</div><div class="cv " data-id="bdk12" style="left:709px;top:341px">12</div><div class="lbl fl " data-id="bdf1" style="left:56px;top:155px">f=0</div><div class="lbl fl " data-id="bdf2" style="left:40px;top:71px;width:36px;text-align:right">f=-1</div><div class="lbl fl " data-id="bdf3" style="left:184px;top:155px">f=-1</div><div class="lbl fl " data-id="bdf4" style="left:248px;top:239px">f=0</div><div class="lbl fl " data-id="bdf5" style="left:312px;top:-13px">f=-1</div><div class="lbl fl " data-id="bdf6" style="left:296px;top:155px;width:36px;text-align:right">f=-1</div><div class="lbl fl " data-id="bdf7" style="left:440px;top:239px">f=0</div><div class="lbl fl " data-id="bdf8" style="left:504px;top:71px">f=-1</div><div class="lbl fl " data-id="bdf9" style="left:497px;top:239px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="bdf10" style="left:632px;top:155px">f=-1</div><div class="lbl fl " data-id="bdf11" style="left:696px;top:239px">f=-1</div><div class="lbl fl " data-id="bdf12" style="left:760px;top:323px">f=0</div></div><div class="kor"><p>AVL stablo visine 4. Koren 5: levo visina 2, desno 3, $f = -1$.</p><p>Brišemo list <b>1</b>.</p></div></div>
+
+---
+
+<!-- [95] Brisanje primer -->
+<!-- .slide: data-auto-animate -->
+## Brisanje: <code>obrisi(1)</code>
+
+<div class="stuz" style="grid-template-columns:790px 1fr"><div class="stb" data-id="bd" style="width:780px;height:420px;"><svg class="iv" width="780" height="420" viewBox="0 0 780 420"><line x1="263.4" y1="45.6" x2="124.6" y2="106.4"/><line x1="115.6" y1="141.1" x2="144.4" y2="178.9"/><line x1="179.6" y1="225.1" x2="208.4" y2="262.9"/><line x1="316.6" y1="45.6" x2="455.4" y2="106.4"/><line x1="457.8" y1="133.9" x2="378.2" y2="186.1"/><line x1="371.6" y1="225.1" x2="400.4" y2="262.9"/><line x1="506.2" y1="133.9" x2="585.8" y2="186.1"/><line x1="592.4" y1="225.1" x2="563.6" y2="262.9"/><line x1="627.6" y1="225.1" x2="656.4" y2="262.9"/><line x1="691.6" y1="309.1" x2="720.4" y2="346.9"/></svg><div class="cv lo" data-id="bdk2" style="left:69px;top:89px">2</div><div class="cv hi" data-id="bdk3" style="left:133px;top:173px">3</div><div class="cv " data-id="bdk4" style="left:197px;top:257px">4</div><div class="cv " data-id="bdk5" style="left:261px;top:5px">5</div><div class="cv " data-id="bdk6" style="left:325px;top:173px">6</div><div class="cv " data-id="bdk7" style="left:389px;top:257px">7</div><div class="cv " data-id="bdk8" style="left:453px;top:89px">8</div><div class="cv " data-id="bdk9" style="left:517px;top:257px">9</div><div class="cv " data-id="bdk10" style="left:581px;top:173px">10</div><div class="cv " data-id="bdk11" style="left:645px;top:257px">11</div><div class="cv " data-id="bdk12" style="left:709px;top:341px">12</div><div class="lbl fl bad" data-id="bdf2" style="left:40px;top:71px;width:36px;text-align:right">f=-2</div><div class="lbl fl " data-id="bdf3" style="left:184px;top:155px">f=-1</div><div class="lbl fl " data-id="bdf4" style="left:248px;top:239px">f=0</div><div class="lbl fl stari" data-id="bdf5" style="left:312px;top:-13px">f=?</div><div class="lbl fl " data-id="bdf6" style="left:296px;top:155px;width:36px;text-align:right">f=-1</div><div class="lbl fl " data-id="bdf7" style="left:440px;top:239px">f=0</div><div class="lbl fl " data-id="bdf8" style="left:504px;top:71px">f=-1</div><div class="lbl fl " data-id="bdf9" style="left:497px;top:239px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="bdf10" style="left:632px;top:155px">f=-1</div><div class="lbl fl " data-id="bdf11" style="left:696px;top:239px">f=-1</div><div class="lbl fl " data-id="bdf12" style="left:760px;top:323px">f=0</div></div><div class="kor"><p>$f(2) = -2$, a desno dete 3 ima $f = -1$: <b>RR</b>.</p><p>Rotacija ulevo oko 2.</p></div></div>
+
+---
+
+<!-- [96] Brisanje primer -->
+<!-- .slide: data-auto-animate -->
+## Brisanje: <code>obrisi(1)</code>
+
+<div class="stuz" style="grid-template-columns:790px 1fr"><div class="stb" data-id="bd" style="width:780px;height:420px;"><svg class="iv" width="780" height="420" viewBox="0 0 780 420"><line x1="265.8" y1="49.9" x2="186.2" y2="102.1"/><line x1="144.4" y1="141.1" x2="115.6" y2="178.9"/><line x1="179.6" y1="141.1" x2="208.4" y2="178.9"/><line x1="316.6" y1="45.6" x2="455.4" y2="106.4"/><line x1="457.8" y1="133.9" x2="378.2" y2="186.1"/><line x1="371.6" y1="225.1" x2="400.4" y2="262.9"/><line x1="506.2" y1="133.9" x2="585.8" y2="186.1"/><line x1="592.4" y1="225.1" x2="563.6" y2="262.9"/><line x1="627.6" y1="225.1" x2="656.4" y2="262.9"/><line x1="691.6" y1="309.1" x2="720.4" y2="346.9"/></svg><div class="cv " data-id="bdk2" style="left:69px;top:173px">2</div><div class="cv g" data-id="bdk3" style="left:133px;top:89px">3</div><div class="cv " data-id="bdk4" style="left:197px;top:173px">4</div><div class="cv " data-id="bdk5" style="left:261px;top:5px">5</div><div class="cv " data-id="bdk6" style="left:325px;top:173px">6</div><div class="cv " data-id="bdk7" style="left:389px;top:257px">7</div><div class="cv " data-id="bdk8" style="left:453px;top:89px">8</div><div class="cv " data-id="bdk9" style="left:517px;top:257px">9</div><div class="cv " data-id="bdk10" style="left:581px;top:173px">10</div><div class="cv " data-id="bdk11" style="left:645px;top:257px">11</div><div class="cv " data-id="bdk12" style="left:709px;top:341px">12</div><div class="lbl fl " data-id="bdf2" style="left:49px;top:155px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="bdf3" style="left:113px;top:71px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="bdf4" style="left:248px;top:155px">f=0</div><div class="lbl fl bad" data-id="bdf5" style="left:312px;top:-13px">f=-2</div><div class="lbl fl " data-id="bdf6" style="left:296px;top:155px;width:36px;text-align:right">f=-1</div><div class="lbl fl " data-id="bdf7" style="left:440px;top:239px">f=0</div><div class="lbl fl " data-id="bdf8" style="left:504px;top:71px">f=-1</div><div class="lbl fl " data-id="bdf9" style="left:497px;top:239px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="bdf10" style="left:632px;top:155px">f=-1</div><div class="lbl fl " data-id="bdf11" style="left:696px;top:239px">f=-1</div><div class="lbl fl " data-id="bdf12" style="left:760px;top:323px">f=0</div></div><div class="kor"><p>Podstablo sa korenom 3 je uravnoteženo, ali ima visinu <b>1</b> — pre brisanja je imalo 2.</p></div></div>
+
+---
+
+<!-- [97] Brisanje primer -->
+<!-- .slide: data-auto-animate -->
+## Brisanje: <code>obrisi(1)</code>
+
+<div class="stuz" style="grid-template-columns:790px 1fr"><div class="stb" data-id="bd" style="width:780px;height:420px;"><svg class="iv" width="780" height="420" viewBox="0 0 780 420"><line x1="265.8" y1="49.9" x2="186.2" y2="102.1"/><line x1="144.4" y1="141.1" x2="115.6" y2="178.9"/><line x1="179.6" y1="141.1" x2="208.4" y2="178.9"/><line x1="316.6" y1="45.6" x2="455.4" y2="106.4"/><line x1="457.8" y1="133.9" x2="378.2" y2="186.1"/><line x1="371.6" y1="225.1" x2="400.4" y2="262.9"/><line x1="506.2" y1="133.9" x2="585.8" y2="186.1"/><line x1="592.4" y1="225.1" x2="563.6" y2="262.9"/><line x1="627.6" y1="225.1" x2="656.4" y2="262.9"/><line x1="691.6" y1="309.1" x2="720.4" y2="346.9"/></svg><div class="cv " data-id="bdk2" style="left:69px;top:173px">2</div><div class="cv g" data-id="bdk3" style="left:133px;top:89px">3</div><div class="cv " data-id="bdk4" style="left:197px;top:173px">4</div><div class="cv lo" data-id="bdk5" style="left:261px;top:5px">5</div><div class="cv " data-id="bdk6" style="left:325px;top:173px">6</div><div class="cv " data-id="bdk7" style="left:389px;top:257px">7</div><div class="cv hi" data-id="bdk8" style="left:453px;top:89px">8</div><div class="cv " data-id="bdk9" style="left:517px;top:257px">9</div><div class="cv " data-id="bdk10" style="left:581px;top:173px">10</div><div class="cv " data-id="bdk11" style="left:645px;top:257px">11</div><div class="cv " data-id="bdk12" style="left:709px;top:341px">12</div><div class="lbl fl " data-id="bdf2" style="left:49px;top:155px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="bdf3" style="left:113px;top:71px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="bdf4" style="left:248px;top:155px">f=0</div><div class="lbl fl bad" data-id="bdf5" style="left:312px;top:-13px">f=-2</div><div class="lbl fl " data-id="bdf6" style="left:296px;top:155px;width:36px;text-align:right">f=-1</div><div class="lbl fl " data-id="bdf7" style="left:440px;top:239px">f=0</div><div class="lbl fl " data-id="bdf8" style="left:504px;top:71px">f=-1</div><div class="lbl fl " data-id="bdf9" style="left:497px;top:239px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="bdf10" style="left:632px;top:155px">f=-1</div><div class="lbl fl " data-id="bdf11" style="left:696px;top:239px">f=-1</div><div class="lbl fl " data-id="bdf12" style="left:760px;top:323px">f=0</div></div><div class="kor"><p>Promena stiže do korena: levo 1, desno 3 → $f(5) = -2$.</p><p>$f(8) = -1$: opet <b>RR</b>, rotacija ulevo oko 5.</p></div></div>
+
+---
+
+<!-- [98] Brisanje primer -->
+<!-- .slide: data-auto-animate -->
+## Brisanje: <code>obrisi(1)</code>
+
+<div class="stuz" style="grid-template-columns:790px 1fr"><div class="stb" data-id="bd" style="width:780px;height:420px;"><svg class="iv" width="780" height="420" viewBox="0 0 780 420"><line x1="455.4" y1="45.6" x2="316.6" y2="106.4"/><line x1="265.8" y1="133.9" x2="186.2" y2="186.1"/><line x1="144.4" y1="225.1" x2="115.6" y2="262.9"/><line x1="179.6" y1="225.1" x2="208.4" y2="262.9"/><line x1="307.6" y1="141.1" x2="336.4" y2="178.9"/><line x1="371.6" y1="225.1" x2="400.4" y2="262.9"/><line x1="506.2" y1="49.9" x2="585.8" y2="102.1"/><line x1="592.4" y1="141.1" x2="563.6" y2="178.9"/><line x1="627.6" y1="141.1" x2="656.4" y2="178.9"/><line x1="691.6" y1="225.1" x2="720.4" y2="262.9"/></svg><div class="cv " data-id="bdk2" style="left:69px;top:257px">2</div><div class="cv " data-id="bdk3" style="left:133px;top:173px">3</div><div class="cv " data-id="bdk4" style="left:197px;top:257px">4</div><div class="cv " data-id="bdk5" style="left:261px;top:89px">5</div><div class="cv " data-id="bdk6" style="left:325px;top:173px">6</div><div class="cv " data-id="bdk7" style="left:389px;top:257px">7</div><div class="cv " data-id="bdk8" style="left:453px;top:5px">8</div><div class="cv " data-id="bdk9" style="left:517px;top:173px">9</div><div class="cv " data-id="bdk10" style="left:581px;top:89px">10</div><div class="cv " data-id="bdk11" style="left:645px;top:173px">11</div><div class="cv " data-id="bdk12" style="left:709px;top:257px">12</div><div class="lbl fl " data-id="bdf2" style="left:49px;top:239px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="bdf3" style="left:113px;top:155px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="bdf4" style="left:248px;top:239px">f=0</div><div class="lbl fl " data-id="bdf5" style="left:241px;top:71px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="bdf6" style="left:376px;top:155px">f=-1</div><div class="lbl fl " data-id="bdf7" style="left:440px;top:239px">f=0</div><div class="lbl fl " data-id="bdf8" style="left:504px;top:-13px">f=0</div><div class="lbl fl " data-id="bdf9" style="left:497px;top:155px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="bdf10" style="left:632px;top:71px">f=-1</div><div class="lbl fl " data-id="bdf11" style="left:696px;top:155px">f=-1</div><div class="lbl fl " data-id="bdf12" style="left:760px;top:239px">f=0</div></div><div class="kor"><p>Koren 8, deca 5 i 10.</p><p><b>Dve</b> rotacije, na dva nivoa. Visina 4 → 3.</p></div></div>
+
+---
+
+<!-- [99] primer_09_2 -->
+<span class="oznaka p">Pokrećemo</span>
+
+## `primer_09_2.cpp`
+
+Isto stablo, gradimo ga umetanjem po nivoima — bez ijedne rotacije. Dopisujemo:
+
+```cpp
+s.obrisi(1);
+s.ispisi_po_nivoima(std::cout);
+std::cout << "visina: " << s.visina() << '\n';
+```
+
+<div class="dve izlaz"><div>
+
+```text
+5
+2 8
+1 3 6 10
+4 7 9 11
+12
+visina: 4
+```
+
+</div><div>
+
+```text
+8
+5 10
+3 6 9 11
+2 4 7 12
+visina: 3
+```
+
+</div></div>
+
+---
+
+<!-- [100] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+AVL stablo ima $n$ čvorova. Brisanje jednog ključa izvodi **najviše** koliko korekcija?
+
+<ul class="opcije">
+<li><b>A</b>1, kao umetanje</li><li><b>B</b>2</li><li><b>C</b>$O(\log n)$</li><li><b>D</b>$O(n)$</li>
+</ul>
+
+---
+
+<!-- [101] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">C</span> — $O(\log n)$: u najgorem slučaju na svakom drugom nivou, sve do korena.
+
+- **A**: argument iz umetanja ovde ne važi — posle rotacije podstablo je **niže** nego pre.
+- **D**: korekcija je najviše jedna po nivou, a nivoa je $O(\log n)$.
+
+<div class="okvir">Brisanje: $O(\log n)$ vreme i stek, i kad treba rotirati na više nivoa — svaka rotacija je $O(1)$.</div>
+
+---
+
+<!-- [102] fB = 0 -->
+## Slučaj koga pri umetanju nema: $f(B) = 0$
+
+<div class="dve"><div><div class="stb" data-id="fb0" style="width:480px;height:270px;"><svg class="iv" width="480" height="270" viewBox="0 0 480 270"><line x1="289.7" y1="46.3" x2="158.3" y2="107.7"/><line x1="110.8" y1="139.8" x2="61.2" y2="186.2"/><line x1="153.2" y1="139.8" x2="202.8" y2="186.2"/><line x1="337.2" y1="53.8" x2="386.8" y2="100.2"/></svg><div class="cv " data-id="fb0k1" style="left:11px;top:177px">1</div><div class="cv " data-id="fb0k2" style="left:103px;top:91px">2</div><div class="cv " data-id="fb0k3" style="left:195px;top:177px">3</div><div class="cv lo" data-id="fb0k4" style="left:287px;top:5px">4</div><div class="cv l" data-id="fb0k5" style="left:379px;top:91px">5</div><div class="lbl fl " data-id="fb0f1" style="left:62px;top:159px">f=0</div><div class="lbl fl " data-id="fb0f2" style="left:83px;top:73px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="fb0f3" style="left:246px;top:159px">f=0</div><div class="lbl fl " data-id="fb0f4" style="left:338px;top:-13px">f=1</div></div><p class="opis">brišemo 5: $f(4) = 2$, $f(2) = 0$</p></div><div><div class="stb" data-id="fb1" style="width:480px;height:270px;"><svg class="iv" width="480" height="270" viewBox="0 0 480 270"><line x1="110.8" y1="53.8" x2="61.2" y2="100.2"/><line x1="158.3" y1="46.3" x2="289.7" y2="107.7"/><line x1="294.8" y1="139.8" x2="245.2" y2="186.2"/></svg><div class="cv " data-id="fb1k1" style="left:11px;top:91px">1</div><div class="cv " data-id="fb1k2" style="left:103px;top:5px">2</div><div class="cv " data-id="fb1k3" style="left:195px;top:177px">3</div><div class="cv " data-id="fb1k4" style="left:287px;top:91px">4</div><div class="lbl fl " data-id="fb1f1" style="left:62px;top:73px">f=0</div><div class="lbl fl " data-id="fb1f2" style="left:154px;top:-13px">f=-1</div><div class="lbl fl " data-id="fb1f3" style="left:175px;top:159px;width:27px;text-align:right">f=0</div><div class="lbl fl " data-id="fb1f4" style="left:338px;top:73px">f=1</div></div><p class="opis">jedna rotacija udesno oko 4</p></div></div>
+
+- Dovoljna je **jednostruka** rotacija. Zato u `uravnotezi` piše `< 0`, a ne `<= 0`.
+- Visina podstabla ostaje ista kao pre brisanja (2) — promena se dalje ne prenosi.
+
+---
+
+<!-- [103] set i map -->
+## `std::set` i `std::map`
+
+**Mapa** (eng. *map*): parovi ključ–vrednost, ključ jedinstven. U stablu: čvor uz ključ čuva i vrednost, a poredi se samo ključ — nijedna operacija se ne menja.
+
+| | standard zahteva |
+| --- | --- |
+| `find`, `insert`, `erase` | $O(\log n)$ u **najgorem** slučaju |
+| prolazak kroz kontejner | rastući redosled ključeva |
+
+- To daje balansirano stablo pretrage; prolazak je infiksni obilazak.
+- Standard ne kaže koje. Biblioteke najčešće koriste **crveno-crna stabla** (eng. *red-black trees*): drugo pravilo ravnoteže, ista složenost.
+
+---
+
+<!-- [104] Upit po opsegu -->
+## Upit po opsegu (eng. *range query*)
+
+Merenja: ključ je vreme, vrednost rezultat. Sva merenja iz $[a, b]$:
+
+```cpp
+std::map<int, double> merenja;           // vreme -> rezultat
+...
+auto od = merenja.lower_bound(a);        // prvi kljuc >= a
+auto kraj = merenja.upper_bound(b);      // prvi kljuc > b
+for (auto it = od; it != kraj; ++it)
+    std::cout << it->first << ' ' << it->second << '\n';
+```
+
+- Nalaženje početka: jedna putanja, $O(\log n)$. Zatim infiksni obilazak $m$ elemenata.
+- Ukupno $O(\log n + m)$ — moguće samo zato što stablo čuva ključeve **uređene**.
+
+---
+
+<!-- [105] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+Rezervacije sala: rezervacije se stalno dodaju i otkazuju, a često se traže **sve rezervacije između dva termina**.
+
+Šta je najbolji izbor?
+
+<ul class="opcije">
+<li><b>A</b><code>std::map</code> (termin → rezervacija)</li><li><b>B</b><code>std::unordered_map</code> (heš-tabela)</li><li><b>C</b>sortiran <code>std::vector</code></li><li><b>D</b><code>std::priority_queue</code></li>
+</ul>
+
+---
+
+<!-- [106] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">A</span> — `std::map`: izmene $O(\log n)$, upit $O(\log n + m)$ preko `lower_bound`.
+
+- **B** (pogled unapred, glava 10): u proseku brža pretraga jednog ključa, ali ključevi **nisu uređeni** — opseg traži prolazak kroz sve.
+- **C**: upit je brz, ali svako dodavanje i otkazivanje pomera elemente, $O(n)$.
+- **D**: daje samo najmanji (najveći) element.
+
+---
+
+<!-- [107] Kada -->
+## Kada (ne) koristiti balansirano stablo
+
+| potreba | izbor |
+| --- | --- |
+| česte izmene + redosled ili upiti po opsegu | balansirano stablo: `std::set`, `std::map` |
+| samo „da li postoji” / vrednost po ključu, redosled nebitan | heš-tabela (glava 10), u proseku brža |
+| podaci se retko menjaju | sortiran `std::vector` + binarna pretraga |
+
+<p class="sitno">Sortiran niz je u praksi često brži od stabla i za pretragu: elementi su jedan do drugog, a svaki čvor stabla nosi još dva pokazivača i visinu.</p>
+
+---
+
+<!-- [108] Blok 3 ukratko -->
+## Blok 3 — ukratko
+
+- `uravnotezi`: ažurira visinu, pa po znacima $f(A)$ i $f(B)$ bira jednu ili dve rotacije.
+- `umetni` i `obrisi`: isti kao kod stabla pretrage + `uravnotezi` na povratku.
+- Umetanje: najviše **jedna** korekcija. Brisanje: do $O(\log n)$. Oba $O(\log n)$.
+- Rastući ulaz daje skoro savršeno stablo.
+- `std::set`, `std::map`: balansirana stabla; `lower_bound`, `upper_bound` za opsege.
+
+<p class="sitno">U knjizi: „Umetanje”, „Brisanje”, „Mape i kontejneri”. Potpuna implementacija: <code>kod/09-balansirana-stabla/</code>.</p>
+
+---
+
+<!-- [109] Sta poneti -->
+## Glava 9 — šta poneti
+
+1. AVL: u **svakom** čvoru $|h_L - h_D| \le 1$ — dovoljno za $h \le 2 \log_2 n$ (Fibonačijeva stabla).
+2. **Rotacija** menja oblik, a čuva infiksni redosled: tri veze, dve visine, $O(1)$.
+3. Četiri slučaja: LL i RR jedna rotacija, LR i RL dve; ime slučaja i smer rotacije su suprotni.
+4. Kritični čvor je prvi naviše sa $f = \pm 2$.
+5. Sve operacije $O(\log n)$ za **svaki** redosled — zato `std::set` i `std::map`.
+
+<p class="sitno">Sledeće: heš-tabele — pretraga u proseku $O(1)$, ali bez redosleda.</p>
+
+</textarea>
+</section>
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/markdown/markdown.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/math/math.js"></script>
+<script>
+Reveal.initialize({
+  width: 1280,
+  height: 760,
+  margin: 0.05,
+  hash: true,
+  slideNumber: "c/t",
+  transition: "fade",
+  autoAnimateDuration: 0.8,
+  plugins: [RevealMarkdown, RevealHighlight, RevealMath.KaTeX]
+});
+</script>
+</body>
+</html>

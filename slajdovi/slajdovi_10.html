@@ -1,0 +1,1904 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heš-tabele</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap&subset=latin-ext" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/theme/white.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/github.min.css">
+<style>
+:root {
+  --tekst: #1f2328;
+  --blago: #5b6470;
+  --akcenat: #1d5fa8;
+  --element: #dbe8f7;
+  --rezerva: #eef0f3;
+  --novo: #ffe2a8;
+  --lose: #c0392b;
+  --dobro: #1f7a3f;
+  --pitanje-bg: #fdf3dc;
+  --odgovor-bg: #e6f3ea;
+  --r-main-font: "Source Sans 3", system-ui, sans-serif;
+  --r-heading-font: "Source Sans 3", system-ui, sans-serif;
+  --r-code-font: "JetBrains Mono", ui-monospace, monospace;
+  --r-main-color: var(--tekst);
+  --r-heading-color: var(--tekst);
+  --r-link-color: var(--akcenat);
+  --r-main-font-size: 34px;
+}
+body { background: #fff; }
+.reveal h1, .reveal h2, .reveal h3 { text-transform: none; font-weight: 700; letter-spacing: 0; }
+.reveal h2 { font-size: 1.45em; margin-bottom: 0.6em; }
+.reveal h3 { font-size: 1.05em; color: var(--blago); }
+.reveal p, .reveal li { line-height: 1.35; }
+.reveal .slides section { text-align: left; }
+.reveal .centar { text-align: center; }
+.reveal pre { width: 100%; font-size: 0.74em; box-shadow: none; border: 1px solid #d8dde3; border-radius: 6px; }
+.reveal pre code { background: #fff; max-height: 560px; padding: 14px 18px; line-height: 1.45; }
+.reveal code { font-family: var(--r-code-font); font-variant-ligatures: none; }
+.reveal :not(pre) > code { background: #eef1f5; padding: 0 0.2em; border-radius: 4px; font-size: 0.9em; white-space: nowrap; }
+.reveal .hljs-ln-numbers { color: #aab; padding-right: 0.8em !important; }
+.reveal pre table, .reveal table.hljs-ln { font-size: 1em !important; margin: 0 !important; }
+.reveal pre table td { padding: 0 !important; border: 0 !important; }
+.reveal .mali pre { font-size: 0.6em; }
+.reveal .hljs.has-highlights tr:not(.highlight-line) { opacity: 0.8 !important; }
+.reveal .hljs.has-highlights tr.highlight-line td.hljs-ln-code { background: #fff1bf; }
+.reveal .mali pre code { line-height: 1.3; max-height: 600px; }
+.reveal h2 code { background: none !important; padding: 0 !important; font-size: 0.95em; }
+.reveal .sitno { font-size: 0.7em; color: var(--blago); }
+.reveal .oznaka { display: inline-block; font-size: 0.55em; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 0.15em 0.6em; border-radius: 999px; margin-bottom: 0.4em; }
+.reveal .oznaka.p { background: #f5d48a; color: #5a3d00; }
+.reveal .oznaka.o { background: #a9dbb9; color: #0f4424; }
+.reveal .opcije { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4em 1.2em; list-style: none; margin: 0.6em 0 0; padding: 0; }
+.reveal .opcije li { background: #fff; border: 2px solid #e2c98f; border-radius: 8px; padding: 0.3em 0.6em; font-size: 0.85em; }
+.reveal .opcije li b { color: var(--akcenat); margin-right: 0.4em; }
+.reveal .tacno { color: var(--dobro); font-weight: 700; }
+.reveal .netacno { color: var(--lose); font-weight: 700; }
+.reveal .okvir { border-left: 6px solid var(--akcenat); background: #f3f7fc; padding: 0.5em 0.8em; border-radius: 0 8px 8px 0; }
+.reveal .dve { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; align-items: start; }
+.reveal .f { font-size: 0.9em; }
+.reveal table { font-size: 0.85em; margin: 0.4em 0; }
+.reveal table th { border-bottom: 2px solid #bbb; }
+.reveal table td, .reveal table th { padding: 0.25em 0.8em; }
+.reveal .tab-mali table { font-size: 0.72em; }
+.reveal .izlaz pre { font-size: 0.66em; }
+
+/* mapa casa */
+.reveal .mapa { list-style: none; padding: 0; margin: 0.4em 0 0; }
+.reveal .mapa li { padding: 0.35em 0.7em; margin: 0.25em 0; border-radius: 8px; color: #9aa1a9; border: 2px solid transparent; }
+.reveal .mapa li.sad { color: var(--tekst); border-color: var(--akcenat); background: #f3f7fc; font-weight: 600; }
+.reveal .mapa li.gotovo { color: var(--blago); }
+.reveal .mapa li.gotovo::before { content: "\2713  "; color: var(--dobro); }
+
+/* niz kao kutije */
+.reveal .niz { display: flex; gap: 0; margin: 0.3em 0 1.1em; align-items: flex-end; }
+.reveal .niz .ime { font-family: var(--r-code-font); font-size: 0.6em; color: var(--blago); width: 6.5em; align-self: center; }
+.reveal .c { position: relative; width: 74px; height: 64px; border: 2px solid #3d4650; margin-left: -2px;
+  display: flex; align-items: center; justify-content: center; font-family: var(--r-code-font); font-size: 0.72em;
+  background: var(--element); }
+.reveal .c[data-i]::after { content: attr(data-i); position: absolute; bottom: -1.5em; font-size: 0.6em; color: var(--blago); }
+.reveal .c.r { background: repeating-linear-gradient(45deg, var(--rezerva), var(--rezerva) 6px, #e1e4e8 6px, #e1e4e8 12px); color: #9aa1a9; }
+.reveal .c.n { background: var(--novo); }
+.reveal .c.x { background: #fff; border-style: dashed; color: #c3c8ce; }
+.reveal .c.z { background: #3d4650; color: #fff; }
+.reveal .c.hi { background: #fff1bf; outline: 3px solid #d9822b; outline-offset: -5px; }
+.reveal .c.s { width: 104px; }
+.reveal .niz.gore { margin-top: 1.5em; margin-bottom: 1.6em; }
+.reveal .c[data-g]::before { content: attr(data-g); position: absolute; top: -1.55em; font-size: 0.72em; color: var(--akcenat); white-space: nowrap; }
+.reveal .opis { font-size: 0.7em; color: var(--blago); margin-top: -0.4em; }
+.reveal pre.izl { width: auto; font-size: 0.85em; margin: 0.2em 0; padding: 0.3em 0.6em; line-height: 1.3; background: #f6f8fa; }
+
+/* glava 10: slotovi otvorenog adresiranja */
+.reveal .niz.ht { margin: 1.6em 0 1.5em; }
+.reveal .niz.ht .c { width: 142px; height: 70px; font-size: 0.72em; }
+.reveal .niz.ht .c[data-g]::before, .reveal .niz.uz .c[data-g]::before { top: -1.75em; font-size: 0.9em; font-weight: 700; }
+.reveal .niz.uz { margin: 1.5em 0 1.4em; }
+.reveal .niz.uz .c { width: 84px; height: 62px; font-size: 0.7em; }
+.reveal .niz.uz .ime, .reveal .niz.ht .ime { width: 7.2em; font-size: 0.6em; }
+.reveal .c.m { background: repeating-linear-gradient(45deg, #eef0f3, #eef0f3 6px, #dfe2e6 6px, #dfe2e6 12px); color: #7d858f; text-decoration: line-through; }
+.reveal .c.bad { background: #f5b7ae; outline: 3px solid #c0392b; outline-offset: -5px; }
+.reveal .c.g { background: #cfe9d7; }
+.reveal .c.l { background: #f4f5f7; color: #b0b6bd; }
+.reveal .c.hi.m { background: repeating-linear-gradient(45deg, #fff1bf, #fff1bf 6px, #f3dfa0 6px, #f3dfa0 12px); }
+.reveal .niz.sit { margin: 0.2em 0 1.3em; }
+.reveal .niz.sit .c { width: 41px; height: 46px; font-size: 0.6em; }
+.reveal .niz.sit .c[data-i]::after { font-size: 0.75em; }
+.reveal .niz.sit .c[data-g]::before { top: -1.45em; font-size: 0.8em; }
+
+/* glava 10: lanci */
+.reveal .lan { position: relative; font-family: var(--r-code-font); font-size: 21px; }
+.reveal .lan svg.iv { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.reveal .lan svg.iv line { stroke: #3d4650; stroke-width: 2.5; }
+.reveal .lan svg.iv line.hi { stroke: #d9822b; stroke-width: 4; }
+.reveal .lan svg.iv line.gh { stroke: #9aa1a9; stroke-width: 2; stroke-dasharray: 6 5; }
+.reveal .lan svg.iv line.lo { stroke: #c0392b; stroke-width: 3.5; }
+.reveal .lan .sl { position: absolute; width: 70px; height: 50px; border: 2px solid #3d4650; background: #fff; box-sizing: border-box; }
+.reveal .lan .sl.nul { background: linear-gradient(to top right, #fff calc(50% - 1.5px), #a5acb4 calc(50% - 1px), #a5acb4 calc(50% + 1px), #fff calc(50% + 1.5px)); }
+.reveal .lan .sl.hi { border: 4px solid #d9822b; }
+.reveal .lan .sl.lo { border: 4px solid #c0392b; }
+.reveal .lan .si { position: absolute; width: 36px; text-align: right; font-size: 19px; color: var(--blago); line-height: 50px; }
+.reveal .lan .cl { position: absolute; width: 136px; height: 50px; border: 2.5px solid #3d4650; border-radius: 10px; background: var(--element);
+  box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-family: var(--r-main-font); font-size: 25px; }
+.reveal .lan .cl.n { background: var(--novo); }
+.reveal .lan .cl.hi { background: #fff1bf; border: 4px solid #d9822b; }
+.reveal .lan .cl.g { background: #cfe9d7; }
+.reveal .lan .cl.lo { background: #f5b7ae; border: 4px solid #c0392b; }
+.reveal .lan .cl.l { background: #eef0f3; border-color: #c3c8ce; color: #b0b6bd; }
+.reveal .lan .cl.k { width: 250px; height: 56px; flex-direction: column; line-height: 1.05; font-size: 20px; }
+.reveal .lan .cl.k small { font-family: var(--r-code-font); font-size: 15px; color: var(--blago); }
+.reveal .lan .ttl { position: absolute; font-family: var(--r-main-font); font-size: 19px; color: var(--blago); white-space: nowrap; }
+.reveal .lan .ttl.ac { color: #b5651d; font-weight: 600; }
+.reveal .lan .ttl.lo { color: #c0392b; font-weight: 600; }
+.reveal .lan .kp { position: absolute; font-family: var(--r-code-font); font-size: 17px; color: #b5651d; font-weight: 600; white-space: nowrap; }
+
+.reveal .stuz { display: grid; grid-template-columns: 730px 1fr; gap: 24px; align-items: start; }
+.reveal .stuz .kor { font-size: 0.78em; line-height: 1.35; padding-top: 0.4em; }
+.reveal .stuz .kor p { margin: 0 0 0.55em; }
+.reveal .stuz .kor .kor-k { font-size: 0.8em; color: var(--blago); }
+.reveal .tekst-k { font-size: 0.8em; }
+.reveal .tekst-k p { margin: 0 0 0.45em; }
+.reveal svg.graf text { font-family: var(--r-main-font); font-size: 18px; fill: var(--blago); }
+.reveal svg.graf text.t { fill: var(--tekst); font-size: 20px; }
+.reveal svg.graf line.os { stroke: #3d4650; stroke-width: 2; }
+.reveal svg.graf line.mr { stroke: #d6dbe1; stroke-width: 1; }
+.reveal svg.graf line.cr { stroke: #c0392b; stroke-width: 2; stroke-dasharray: 7 6; }
+.reveal svg.graf polyline { fill: none; stroke: var(--akcenat); stroke-width: 3.5; }
+.reveal svg.graf rect.b { fill: #9dbde3; }
+.reveal svg.graf rect.b2 { fill: #e6a59b; }
+.reveal svg.graf circle { fill: #c0392b; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<marker id="mk" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#3d4650"/></marker>
+<marker id="mkh" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L14,7 L0,14 z" fill="#d9822b"/></marker>
+<marker id="mkl" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L14,7 L0,14 z" fill="#c0392b"/></marker>
+</defs></svg>
+<div class="reveal"><div class="slides">
+<section data-markdown data-separator="^\n---\n$" data-separator-vertical="^\n--\n$">
+<textarea data-template>
+<!-- [1] Heš-tabele -->
+<!-- .slide: class="centar" -->
+# Heš-tabele
+
+### Uvod u strukture podataka · Glava 10
+
+---
+
+<!-- [2] Plan -->
+## Plan
+
+<ol class="mapa">
+<li class="sad">1. Ideja heširanja i heš-funkcija</li>
+<li class="">2. Odvojeno ulančavanje, proširivanje, <code>std::unordered_map</code></li>
+<li class="">3. Otvoreno adresiranje</li>
+</ol>
+
+---
+
+<!-- [3] Evidencija stanovnika -->
+## Evidencija: milion osoba, ključ je JMBG
+
+Operacije: **pronađi** osobu po JMBG-u, **dodaj**, **izmeni**, **obriši**.
+
+| struktura | pretraga | umetanje | brisanje |
+| --- | :---: | :---: | :---: |
+| sortiran niz | $O(\log n)$ | $O(n)$ | $O(n)$ |
+| povezana lista | $O(n)$ | $O(1)$ | $O(n)$ |
+| AVL stablo (`std::map`) | $O(\log n)$ | $O(\log n)$ | $O(\log n)$ |
+
+Stablo daje i više: obilazak po redu, prethodnika i sledbenika, upite po opsegu.
+
+<div class="okvir">Ovde redosled <b>nije bitan</b>. Može li brže ako od njega odustanemo? → <b>neuređena mapa</b>: <code>std::unordered_map</code></div>
+
+---
+
+<!-- [4] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+Program:
+
+```cpp
+std::unordered_set<int> s;
+for (int x : {5, 1, 3})
+    s.insert(x);
+for (int x : s)
+    std::cout << x << ' ';
+```
+
+Šta ispisuje?
+
+<ul class="opcije">
+<li><b>A</b><code>1 3 5</code></li><li><b>B</b><code>5 1 3</code></li><li><b>C</b><code>3 1 5</code></li><li><b>D</b>ne može se reći samo na osnovu koda</li>
+</ul>
+
+---
+
+<!-- [5] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">D</span> — redosled zavisi od implementacije.
+
+- **A**: tako radi `std::set` — stablo pretrage, obilazak po redu.
+- **B**: redosled umetanja ne čuva se ni u jednom od ovih kontejnera.
+- **C**: baš ovo ispisuje g++. Sa drugom bibliotekom ili sa više elemenata redosled je drugačiji.
+
+<div class="okvir">Mesto elementa računa se iz ključa (heš-funkcija), a ne iz poređenja sa drugim ključevima.</div>
+
+---
+
+<!-- [6] Direktno adresiranje -->
+<!-- .slide: data-auto-animate -->
+## Direktno adresiranje (eng. *direct addressing*)
+
+<p class="sitno">reč: <code>ana</code></p>
+
+<div class="niz sit"><span class="c x" data-i="a" data-id="da0">0</span><span class="c x" data-i="b" data-id="da1">0</span><span class="c x" data-i="c" data-id="da2">0</span><span class="c x" data-i="d" data-id="da3">0</span><span class="c x" data-i="e" data-id="da4">0</span><span class="c x" data-i="f" data-id="da5">0</span><span class="c x" data-i="g" data-id="da6">0</span><span class="c x" data-i="h" data-id="da7">0</span><span class="c x" data-i="i" data-id="da8">0</span><span class="c x" data-i="j" data-id="da9">0</span><span class="c x" data-i="k" data-id="da10">0</span><span class="c x" data-i="l" data-id="da11">0</span><span class="c x" data-i="m" data-id="da12">0</span><span class="c x" data-i="n" data-id="da13">0</span><span class="c x" data-i="o" data-id="da14">0</span><span class="c x" data-i="p" data-id="da15">0</span><span class="c x" data-i="q" data-id="da16">0</span><span class="c x" data-i="r" data-id="da17">0</span><span class="c x" data-i="s" data-id="da18">0</span><span class="c x" data-i="t" data-id="da19">0</span><span class="c x" data-i="u" data-id="da20">0</span><span class="c x" data-i="v" data-id="da21">0</span><span class="c x" data-i="w" data-id="da22">0</span><span class="c x" data-i="x" data-id="da23">0</span><span class="c x" data-i="y" data-id="da24">0</span><span class="c x" data-i="z" data-id="da25">0</span></div>
+
+<div class="tekst-k"><p>Brojimo slova reči <code>ana</code>. Niz <code>broj</code> od 26 elemenata, sve nule.</p><p>Ključ <b>je</b> indeks: $h(c) = c - \texttt{'a'}$. Pretraga, umetanje i brisanje: $O(1)$ u najgorem slučaju.</p></div>
+
+---
+
+<!-- [7] Direktno adresiranje -->
+<!-- .slide: data-auto-animate -->
+## Direktno adresiranje (eng. *direct addressing*)
+
+<p class="sitno">reč: <code><b style="color:#d9822b">a</b>na</code></p>
+
+<div class="niz sit"><span class="c hi" data-i="a" data-id="da0">1</span><span class="c x" data-i="b" data-id="da1">0</span><span class="c x" data-i="c" data-id="da2">0</span><span class="c x" data-i="d" data-id="da3">0</span><span class="c x" data-i="e" data-id="da4">0</span><span class="c x" data-i="f" data-id="da5">0</span><span class="c x" data-i="g" data-id="da6">0</span><span class="c x" data-i="h" data-id="da7">0</span><span class="c x" data-i="i" data-id="da8">0</span><span class="c x" data-i="j" data-id="da9">0</span><span class="c x" data-i="k" data-id="da10">0</span><span class="c x" data-i="l" data-id="da11">0</span><span class="c x" data-i="m" data-id="da12">0</span><span class="c x" data-i="n" data-id="da13">0</span><span class="c x" data-i="o" data-id="da14">0</span><span class="c x" data-i="p" data-id="da15">0</span><span class="c x" data-i="q" data-id="da16">0</span><span class="c x" data-i="r" data-id="da17">0</span><span class="c x" data-i="s" data-id="da18">0</span><span class="c x" data-i="t" data-id="da19">0</span><span class="c x" data-i="u" data-id="da20">0</span><span class="c x" data-i="v" data-id="da21">0</span><span class="c x" data-i="w" data-id="da22">0</span><span class="c x" data-i="x" data-id="da23">0</span><span class="c x" data-i="y" data-id="da24">0</span><span class="c x" data-i="z" data-id="da25">0</span></div>
+
+<div class="tekst-k"><p>Slovo <code>a</code>: indeks <code>'a' - 'a' = 0</code>, <code>++broj[0]</code>.</p><p>Ključ <b>je</b> indeks: $h(c) = c - \texttt{'a'}$. Pretraga, umetanje i brisanje: $O(1)$ u najgorem slučaju.</p></div>
+
+---
+
+<!-- [8] Direktno adresiranje -->
+<!-- .slide: data-auto-animate -->
+## Direktno adresiranje (eng. *direct addressing*)
+
+<p class="sitno">reč: <code>a<b style="color:#d9822b">n</b>a</code></p>
+
+<div class="niz sit"><span class="c " data-i="a" data-id="da0">1</span><span class="c x" data-i="b" data-id="da1">0</span><span class="c x" data-i="c" data-id="da2">0</span><span class="c x" data-i="d" data-id="da3">0</span><span class="c x" data-i="e" data-id="da4">0</span><span class="c x" data-i="f" data-id="da5">0</span><span class="c x" data-i="g" data-id="da6">0</span><span class="c x" data-i="h" data-id="da7">0</span><span class="c x" data-i="i" data-id="da8">0</span><span class="c x" data-i="j" data-id="da9">0</span><span class="c x" data-i="k" data-id="da10">0</span><span class="c x" data-i="l" data-id="da11">0</span><span class="c x" data-i="m" data-id="da12">0</span><span class="c hi" data-i="n" data-id="da13">1</span><span class="c x" data-i="o" data-id="da14">0</span><span class="c x" data-i="p" data-id="da15">0</span><span class="c x" data-i="q" data-id="da16">0</span><span class="c x" data-i="r" data-id="da17">0</span><span class="c x" data-i="s" data-id="da18">0</span><span class="c x" data-i="t" data-id="da19">0</span><span class="c x" data-i="u" data-id="da20">0</span><span class="c x" data-i="v" data-id="da21">0</span><span class="c x" data-i="w" data-id="da22">0</span><span class="c x" data-i="x" data-id="da23">0</span><span class="c x" data-i="y" data-id="da24">0</span><span class="c x" data-i="z" data-id="da25">0</span></div>
+
+<div class="tekst-k"><p>Slovo <code>n</code>: indeks <code>'n' - 'a' = 13</code>, <code>++broj[13]</code>.</p><p>Ključ <b>je</b> indeks: $h(c) = c - \texttt{'a'}$. Pretraga, umetanje i brisanje: $O(1)$ u najgorem slučaju.</p></div>
+
+---
+
+<!-- [9] Direktno adresiranje -->
+<!-- .slide: data-auto-animate -->
+## Direktno adresiranje (eng. *direct addressing*)
+
+<p class="sitno">reč: <code>an<b style="color:#d9822b">a</b></code></p>
+
+<div class="niz sit"><span class="c hi" data-i="a" data-id="da0">2</span><span class="c x" data-i="b" data-id="da1">0</span><span class="c x" data-i="c" data-id="da2">0</span><span class="c x" data-i="d" data-id="da3">0</span><span class="c x" data-i="e" data-id="da4">0</span><span class="c x" data-i="f" data-id="da5">0</span><span class="c x" data-i="g" data-id="da6">0</span><span class="c x" data-i="h" data-id="da7">0</span><span class="c x" data-i="i" data-id="da8">0</span><span class="c x" data-i="j" data-id="da9">0</span><span class="c x" data-i="k" data-id="da10">0</span><span class="c x" data-i="l" data-id="da11">0</span><span class="c x" data-i="m" data-id="da12">0</span><span class="c " data-i="n" data-id="da13">1</span><span class="c x" data-i="o" data-id="da14">0</span><span class="c x" data-i="p" data-id="da15">0</span><span class="c x" data-i="q" data-id="da16">0</span><span class="c x" data-i="r" data-id="da17">0</span><span class="c x" data-i="s" data-id="da18">0</span><span class="c x" data-i="t" data-id="da19">0</span><span class="c x" data-i="u" data-id="da20">0</span><span class="c x" data-i="v" data-id="da21">0</span><span class="c x" data-i="w" data-id="da22">0</span><span class="c x" data-i="x" data-id="da23">0</span><span class="c x" data-i="y" data-id="da24">0</span><span class="c x" data-i="z" data-id="da25">0</span></div>
+
+<div class="tekst-k"><p>Slovo <code>a</code> ponovo: isti indeks 0, sada 2.</p><p>Ključ <b>je</b> indeks: $h(c) = c - \texttt{'a'}$. Pretraga, umetanje i brisanje: $O(1)$ u najgorem slučaju.</p></div>
+
+---
+
+<!-- [10] Univerzum ključeva -->
+## Gde direktno adresiranje puca
+
+**Univerzum ključeva** (eng. *universe*) $U$: skup **svih mogućih** ključeva. Niz mora da ima $|U|$ elemenata, pa je prostor $O(|U|)$.
+
+| ključ | $\lvert U \rvert$ | niz |
+| --- | ---: | --- |
+| malo slovo | 26 | 26 brojača |
+| bajt | 256 | 256 brojača |
+| JMBG (13 cifara) | $10^{13}$ | 10 TB i uz 1 bajt po poziciji |
+
+- U evidenciji je milion osoba: gotovo sve pozicije ostaju **prazne**.
+- Želimo niz čija veličina zavisi od broja **elemenata** $n$, a ne od $|U|$.
+
+---
+
+<!-- [11] Heširanje -->
+## Heširanje (eng. *hashing*)
+
+<div class="stuz" style="grid-template-columns:720px 1fr"><div><div class="lan" data-id="mp" style="width:700px;height:440px;"><svg class="iv" width="700" height="440" viewBox="0 0 700 440"><line x1="252" y1="58" x2="596" y2="275" marker-end="url(#mk)"/><line x1="252" y1="158" x2="596" y2="215" marker-end="url(#mk)"/><line x1="252" y1="258" x2="596" y2="335" class="lo" marker-end="url(#mkl)"/><line x1="252" y1="358" x2="596" y2="335" class="lo" marker-end="url(#mkl)"/></svg><div class="cl k" style="left:0px;top:30px">Pera<small>1203987710069</small></div><div class="cl k" style="left:0px;top:130px">Mika<small>2507990710088</small></div><div class="cl k lo" style="left:0px;top:230px">Ana<small>1811992715041</small></div><div class="cl k lo" style="left:0px;top:330px">Jovana<small>0304995715043</small></div><div class="si" style="left:676px;top:10px;text-align:left">0</div><div class="sl" style="left:600px;top:10px"></div><div class="si" style="left:676px;top:70px;text-align:left">1</div><div class="sl" style="left:600px;top:70px"></div><div class="si" style="left:676px;top:130px;text-align:left">2</div><div class="sl" style="left:600px;top:130px"></div><div class="si" style="left:676px;top:190px;text-align:left">3</div><div class="sl" style="left:600px;top:190px"></div><div class="si" style="left:676px;top:250px;text-align:left">4</div><div class="sl" style="left:600px;top:250px"></div><div class="si" style="left:676px;top:310px;text-align:left">5</div><div class="sl lo" style="left:600px;top:310px"></div><div class="si" style="left:676px;top:370px;text-align:left">6</div><div class="sl" style="left:600px;top:370px"></div><div class="ttl ac" style="left:300px;top:-6px">h(k) = k mod 7</div></div></div><div class="kor"><p>Niz od $m$ <b>slotova</b>. Indeks se <b>izračunava</b> iz ključa:</p><div class="f">$$h\colon U \to \{0, 1, \dots, m-1\}$$</div><p>$h$ je <b>heš-funkcija</b>, struktura je <b>heš-tabela</b>.</p><p>Ana i Jovana dobijaju isti slot 5: <b>kolizija</b> (eng. <i>collision</i>).</p><p class="kor-k">Direktno adresiranje je poseban slučaj: $m = |U|$.</p></div></div>
+
+---
+
+<!-- [12] Dva problema -->
+## Heš-tabela = heš-funkcija + rešavanje kolizija
+
+$|U| \gg m$, pa kolizije postoje. Treba odlučiti dve stvari:
+
+1. **heš-funkcija**: kako ključeve rasporediti po slotovima što ravnomernije;
+2. **rešavanje kolizija**: gde čuvati i kako naći ključeve koji dele slot.
+
+<div class="okvir">Uz dobar izbor: pretraga, umetanje i brisanje <b>očekivano</b> $O(1)$, prostor $O(n)$.</div>
+
+| | `std::map` | `std::unordered_map` |
+| --- | --- | --- |
+| struktura | balansirano stablo | heš-tabela |
+| pretraga | $O(\log n)$ uvek | očekivano $O(1)$, najgore $O(n)$ |
+| obilazak | po redu ključeva | „neki” redosled |
+
+---
+
+<!-- [13] Dva koraka -->
+## Heš-funkcija u dva koraka
+
+<div class="f">$$h(x) = H(x) \bmod m$$</div>
+
+1. $H(x)$: ključ → nenegativan ceo broj, 32 ili 64 bita: **heš-vrednost** (eng. *hash code*).
+2. $\bmod$ $m$: heš-vrednost → indeks slota.
+
+| ključ $x$ | $H(x)$ | $h(x) = H(x) \bmod 7$ |
+| --- | ---: | ---: |
+| JMBG Ane | 1811992715041 | 5 |
+| JMBG Jovane | 304995715043 | 5 |
+
+- $H$ ne zavisi od veličine tabele. Kad se $m$ promeni, menja se samo drugi korak.
+- U C++: `std::hash<K>` računa $H$, a `std::unordered_map` sam radi drugi korak.
+
+<p class="sitno">Za cele brojeve <code>std::hash</code> u g++ vraća sam broj: $H(x) = x$.</p>
+
+---
+
+<!-- [14] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+Ključevi $x$ i $y$ imaju **različite** heš-vrednosti: $H(x) \ne H(y)$.
+
+Šta važi za indekse 
+
+                    h(x) = H(x) mod m 
+
+                    h(y) = H(y) mod m
+
+<ul class="opcije">
+<li><b>A</b>nikad nisu u koliziji</li><li><b>B</b>mogu biti u koliziji, zavisi od $m$</li><li><b>C</b>uvek su u koliziji</li><li><b>D</b>u koliziji su samo ako je $m$ paran</li>
+</ul>
+
+---
+
+<!-- [15] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">B</span>.
+
+- Ana i Jovana: različite heš-vrednosti, a za $m = 7$ isti slot. Za $m = 11$: slotovi 3 i 8.
+- **A**: zabluda „različit ključ — različit slot”; $\bmod m$ sabija veliki skup u mali.
+- Obrnuto važi **uvek**: ako je $H(x) = H(y)$, kolizija je tu za **svako** $m$.
+
+<div class="okvir">Promena veličine tabele može da ukloni koliziju indeksa, ali ne i koliziju heš-vrednosti.</div>
+
+---
+
+<!-- [16] Dobra heš-funkcija -->
+## Dobra heš-funkcija
+
+1. **Determinisana**: isti ključ → isti indeks, uvek. Bez toga pretraga ne nalazi ono što je umetnuto.
+2. **Brza**: računa se pri **svakoj** operaciji; poželjno $O(1)$.
+3. **Ravnomerna**: ključevi koji se zaista pojavljuju raspoređuju se po svim slotovima.
+
+Prvo je pitanje **korektnosti**, druga dva **efikasnosti**.
+
+<div class="okvir">Loš primer: 1000 slotova, indeks = tri cifre godine rođenja iz JMBG-a. Brzo i determinisano, ali svi rođeni iste godine dele slot — koristi se najviše desetina tabele.</div>
+
+<p class="sitno">Ravnomernost ne znači slučajnost: cilj je da se pravilnosti među ključevima (zajednički delioci, zajednički prefiksi) ne odraze na raspored.</p>
+
+---
+
+<!-- [17] Celobrojni ključevi -->
+## Celobrojni ključevi: $h(x) = x \bmod m$
+
+<svg class="graf" width="1150" height="175" viewBox="0 0 1150 175"><line class="mr" x1="50" y1="149.0" x2="1140" y2="149.0"/><text x="44" y="155.0" text-anchor="end">0</text><line class="mr" x1="50" y1="133.6" x2="1140" y2="133.6"/><text x="44" y="139.6" text-anchor="end">2</text><line class="mr" x1="50" y1="118.2" x2="1140" y2="118.2"/><text x="44" y="124.2" text-anchor="end">4</text><line class="mr" x1="50" y1="102.9" x2="1140" y2="102.9"/><text x="44" y="108.9" text-anchor="end">6</text><line class="mr" x1="50" y1="87.5" x2="1140" y2="87.5"/><text x="44" y="93.5" text-anchor="end">8</text><line class="mr" x1="50" y1="72.1" x2="1140" y2="72.1"/><text x="44" y="78.1" text-anchor="end">10</text><line class="mr" x1="50" y1="56.8" x2="1140" y2="56.8"/><text x="44" y="62.8" text-anchor="end">12</text><line class="mr" x1="50" y1="41.4" x2="1140" y2="41.4"/><text x="44" y="47.4" text-anchor="end">14</text><line class="mr" x1="50" y1="26.0" x2="1140" y2="26.0"/><text x="44" y="32.0" text-anchor="end">16</text><rect class="b" x="51.0" y="133.6" width="19.8" height="15.4"/><rect class="b" x="72.8" y="110.6" width="19.8" height="38.4"/><rect class="b" x="94.6" y="125.9" width="19.8" height="23.1"/><rect class="b" x="116.4" y="125.9" width="19.8" height="23.1"/><rect class="b" x="138.2" y="133.6" width="19.8" height="15.4"/><rect class="b" x="160.0" y="133.6" width="19.8" height="15.4"/><rect class="b" x="181.8" y="141.3" width="19.8" height="7.7"/><rect class="b" x="203.6" y="133.6" width="19.8" height="15.4"/><rect class="b" x="225.4" y="149.0" width="19.8" height="0.0"/><rect class="b" x="247.2" y="133.6" width="19.8" height="15.4"/><rect class="b" x="269.0" y="133.6" width="19.8" height="15.4"/><rect class="b" x="290.8" y="133.6" width="19.8" height="15.4"/><rect class="b" x="312.6" y="141.3" width="19.8" height="7.7"/><rect class="b" x="334.4" y="118.2" width="19.8" height="30.8"/><rect class="b" x="356.2" y="118.2" width="19.8" height="30.8"/><rect class="b" x="378.0" y="133.6" width="19.8" height="15.4"/><rect class="b" x="399.8" y="125.9" width="19.8" height="23.1"/><rect class="b" x="421.6" y="133.6" width="19.8" height="15.4"/><rect class="b" x="443.4" y="133.6" width="19.8" height="15.4"/><rect class="b" x="465.2" y="133.6" width="19.8" height="15.4"/><rect class="b" x="487.0" y="133.6" width="19.8" height="15.4"/><rect class="b" x="508.8" y="133.6" width="19.8" height="15.4"/><rect class="b" x="530.6" y="141.3" width="19.8" height="7.7"/><rect class="b" x="552.4" y="141.3" width="19.8" height="7.7"/><rect class="b" x="574.2" y="133.6" width="19.8" height="15.4"/><rect class="b" x="596.0" y="125.9" width="19.8" height="23.1"/><rect class="b" x="617.8" y="149.0" width="19.8" height="0.0"/><rect class="b" x="639.6" y="125.9" width="19.8" height="23.1"/><rect class="b" x="661.4" y="125.9" width="19.8" height="23.1"/><rect class="b" x="683.2" y="141.3" width="19.8" height="7.7"/><rect class="b" x="705.0" y="149.0" width="19.8" height="0.0"/><rect class="b" x="726.8" y="110.6" width="19.8" height="38.4"/><rect class="b" x="748.6" y="133.6" width="19.8" height="15.4"/><rect class="b" x="770.4" y="149.0" width="19.8" height="0.0"/><rect class="b" x="792.2" y="133.6" width="19.8" height="15.4"/><rect class="b" x="814.0" y="133.6" width="19.8" height="15.4"/><rect class="b" x="835.8" y="141.3" width="19.8" height="7.7"/><rect class="b" x="857.6" y="133.6" width="19.8" height="15.4"/><rect class="b" x="879.4" y="133.6" width="19.8" height="15.4"/><rect class="b" x="901.2" y="141.3" width="19.8" height="7.7"/><rect class="b" x="923.0" y="141.3" width="19.8" height="7.7"/><rect class="b" x="944.8" y="141.3" width="19.8" height="7.7"/><rect class="b" x="966.6" y="141.3" width="19.8" height="7.7"/><rect class="b" x="988.4" y="141.3" width="19.8" height="7.7"/><rect class="b" x="1010.2" y="133.6" width="19.8" height="15.4"/><rect class="b" x="1032.0" y="118.2" width="19.8" height="30.8"/><rect class="b" x="1053.8" y="133.6" width="19.8" height="15.4"/><rect class="b" x="1075.6" y="133.6" width="19.8" height="15.4"/><rect class="b" x="1097.4" y="133.6" width="19.8" height="15.4"/><rect class="b" x="1119.2" y="125.9" width="19.8" height="23.1"/><text x="60.9" y="171" text-anchor="middle">0</text><text x="169.9" y="171" text-anchor="middle">5</text><text x="278.9" y="171" text-anchor="middle">10</text><text x="387.9" y="171" text-anchor="middle">15</text><text x="496.9" y="171" text-anchor="middle">20</text><text x="605.9" y="171" text-anchor="middle">25</text><text x="714.9" y="171" text-anchor="middle">30</text><text x="823.9" y="171" text-anchor="middle">35</text><text x="932.9" y="171" text-anchor="middle">40</text><text x="1041.9" y="171" text-anchor="middle">45</text><line class="os" x1="50" y1="149" x2="1140" y2="149"/><text class="t" x="58" y="18">100 nasumičnih ključeva, m = 50</text></svg>
+
+<svg class="graf" width="1150" height="175" viewBox="0 0 1150 175"><line class="mr" x1="50" y1="149.0" x2="1140" y2="149.0"/><text x="44" y="155.0" text-anchor="end">0</text><line class="mr" x1="50" y1="133.6" x2="1140" y2="133.6"/><text x="44" y="139.6" text-anchor="end">2</text><line class="mr" x1="50" y1="118.2" x2="1140" y2="118.2"/><text x="44" y="124.2" text-anchor="end">4</text><line class="mr" x1="50" y1="102.9" x2="1140" y2="102.9"/><text x="44" y="108.9" text-anchor="end">6</text><line class="mr" x1="50" y1="87.5" x2="1140" y2="87.5"/><text x="44" y="93.5" text-anchor="end">8</text><line class="mr" x1="50" y1="72.1" x2="1140" y2="72.1"/><text x="44" y="78.1" text-anchor="end">10</text><line class="mr" x1="50" y1="56.8" x2="1140" y2="56.8"/><text x="44" y="62.8" text-anchor="end">12</text><line class="mr" x1="50" y1="41.4" x2="1140" y2="41.4"/><text x="44" y="47.4" text-anchor="end">14</text><line class="mr" x1="50" y1="26.0" x2="1140" y2="26.0"/><text x="44" y="32.0" text-anchor="end">16</text><rect class="b2" x="51.0" y="72.1" width="19.8" height="76.9"/><rect class="b2" x="72.8" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="94.6" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="116.4" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="138.2" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="160.0" y="72.1" width="19.8" height="76.9"/><rect class="b2" x="181.8" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="203.6" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="225.4" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="247.2" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="269.0" y="79.8" width="19.8" height="69.2"/><rect class="b2" x="290.8" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="312.6" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="334.4" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="356.2" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="378.0" y="110.6" width="19.8" height="38.4"/><rect class="b2" x="399.8" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="421.6" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="443.4" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="465.2" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="487.0" y="72.1" width="19.8" height="76.9"/><rect class="b2" x="508.8" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="530.6" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="552.4" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="574.2" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="596.0" y="79.8" width="19.8" height="69.2"/><rect class="b2" x="617.8" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="639.6" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="661.4" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="683.2" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="705.0" y="79.8" width="19.8" height="69.2"/><rect class="b2" x="726.8" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="748.6" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="770.4" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="792.2" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="814.0" y="33.7" width="19.8" height="115.3"/><rect class="b2" x="835.8" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="857.6" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="879.4" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="901.2" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="923.0" y="64.4" width="19.8" height="84.6"/><rect class="b2" x="944.8" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="966.6" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="988.4" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="1010.2" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="1032.0" y="56.8" width="19.8" height="92.2"/><rect class="b2" x="1053.8" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="1075.6" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="1097.4" y="149.0" width="19.8" height="0.0"/><rect class="b2" x="1119.2" y="149.0" width="19.8" height="0.0"/><text x="60.9" y="171" text-anchor="middle">0</text><text x="169.9" y="171" text-anchor="middle">5</text><text x="278.9" y="171" text-anchor="middle">10</text><text x="387.9" y="171" text-anchor="middle">15</text><text x="496.9" y="171" text-anchor="middle">20</text><text x="605.9" y="171" text-anchor="middle">25</text><text x="714.9" y="171" text-anchor="middle">30</text><text x="823.9" y="171" text-anchor="middle">35</text><text x="932.9" y="171" text-anchor="middle">40</text><text x="1041.9" y="171" text-anchor="middle">45</text><line class="os" x1="50" y1="149" x2="1140" y2="149"/><text class="t" x="58" y="18">100 ključeva deljivih sa 5, m = 50</text></svg>
+
+<p class="sitno">Visina stupca: broj ključeva u slotu. Dole se koriste samo slotovi 0, 5, 10, …, 45.</p>
+
+---
+
+<!-- [18] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+Tabela ima $m = 12$ slotova, $h(x) = x \bmod 12$.
+
+Svi ključevi su **deljivi sa 4**: 4, 8, 12, 16, 20, …
+
+Koliko različitih slotova se koristi, ma koliko ključeva umetnuli?
+
+<ul class="opcije">
+<li><b>A</b>12</li><li><b>B</b>4</li><li><b>C</b>3</li><li><b>D</b>1</li>
+</ul>
+
+---
+
+<!-- [19] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">C</span> — samo slotovi 0, 4 i 8.
+
+<div class="niz uz"><span class="c " data-i="0">12</span><span class="c x" data-i="1"></span><span class="c x" data-i="2"></span><span class="c x" data-i="3"></span><span class="c " data-i="4">4</span><span class="c x" data-i="5"></span><span class="c x" data-i="6"></span><span class="c x" data-i="7"></span><span class="c " data-i="8">8</span><span class="c x" data-i="9"></span><span class="c x" data-i="10"></span><span class="c x" data-i="11"></span></div>
+
+- Ostatak broja deljivog sa 4 pri deljenju sa 12 je opet deljiv sa 4.
+- Uopšte: ako svi ključevi i $m$ imaju zajednički delilac $d$, koristi se najviše $m/d$ slotova.
+- **B**: $12/4 = 3$, ne 4. Zato se za $m$ često bira **prost** broj.
+
+---
+
+<!-- [20] Zamka -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Zamka</span>
+
+
+Tabela ima $m = 16$ slotova, $h(x) = x \bmod 16$.
+
+Umećemo ključeve **17, 33, 49, 65, 81**.
+
+U koliko različitih slotova završavaju?
+
+<ul class="opcije">
+<li><b>A</b>5</li><li><b>B</b>1</li><li><b>C</b>2</li><li><b>D</b>16</li>
+</ul>
+
+---
+
+<!-- [21] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">B</span> — svi u slot 1računom).
+
+| $x$ | binarno | $x \bmod 16$ |
+| ---: | ---: | ---: |
+| 17 | 001 <b>0001</b> | 1 |
+| 33 | 010 <b>0001</b> | 1 |
+| 49 | 011 <b>0001</b> | 1 |
+| 65 | 100 <b>0001</b> | 1 |
+| 81 | 101 <b>0001</b> | 1 |
+
+- Za $m = 2^k$ ostatak je samo $k$ **najnižih bitova**. Viši bitovi ne utiču na indeks.
+- Brzo za računanje, ali ključevi koji se razlikuju samo u višim bitovima uvek se sudaraju.
+
+---
+
+<!-- [22] Mešanje ključa -->
+## Bolje: biramo nasumičnu heš funkciju iz skupa dobrih heš funkcija (princip univerzalnog heširanja).
+
+- Ključ se prvo „izmeša”
+
+<div class="f">$$h(x) = \big((a \cdot x + b) \bmod p\big) \bmod m$$</div>
+
+- $p$ prost, veći od svih ključeva; $1 \le a < p$, $0 \le b < p$.
+- Različiti $a$, $b$ — različite heš-funkcije, različit raspored istih ključeva.
+
+**Univerzalno heširanje**: $a$ i $b$ biraju se **nasumično** pri pravljenju tabele.
+
+- Za bilo koja dva zadata ključa: $P(\text{kolizija}) \le 1/m$.
+- Za svaku **fiksiranu** funkciju postoji skup ključeva koji je „ubija”; nasumičan izbor to sprečava.
+- Ista ideja kao nasumičan pivot u brzom sortiranju.
+
+<p class="sitno">Za $m = 2^k$: množenje i šiftovanje (eng. <i>multiply-shift</i>) — u knjizi i u <code>kod/10-hes-tabele/hes_funkcije.cpp</code>.</p>
+
+---
+
+<!-- [23] Niske -->
+## Šta raditi kada je ključ je niska
+
+**Zbir kodova karaktera**: `ana` i `naa` imaju isti zbir, kao i sve permutacije. Takve kolizije ne uklanja nijedno $m$.
+
+**Polinomsko heširanje** (eng. *polynomial hashing*): karakteri su cifre u sistemu sa osnovom $p$.
+
+<div class="f">$$H(s) = \left(s_0 p^{\ell-1} + s_1 p^{\ell-2} + \dots + s_{\ell-2}\, p + s_{\ell-1}\right) \bmod 2^w$$</div>
+
+- Kao vrednost broja iz njegovog zapisa: doprinos karaktera zavisi i od **pozicije**.
+- Hornerova shema: $H_0 = 0$, $H_{i+1} = (H_i \cdot p + s_i) \bmod 2^w$ — jedan prolaz sleva nadesno.
+
+---
+
+<!-- [24] hes_niske -->
+## `hes_niske`
+
+```cpp [3-4|6-7|9]
+std::uint64_t hes_niske(const std::string& s)
+{
+    constexpr std::uint64_t p = 2887;
+    std::uint64_t h = 0;
+
+    for (unsigned char c : s)
+        h = h * p + c;
+
+    return h;
+}
+```
+
+- `std::uint64_t` računa po modulu $2^{64}$ sam od sebe: prekoračenje je ovde **željeno**.
+- `unsigned char`: bajt je broj 0–255. Sa `char` bi bajtovi slova kao `đ` (u UTF-8 dva bajta veća od 127) bili negativni.
+
+---
+
+<!-- [25] Heš-vrednost i indeks -->
+## Heš-vrednost i indeks
+
+| ključ $x$ | $H(x)$ = `hes_niske(x)` | $h(x) = H(x) \bmod 7$ |
+| --- | ---: | ---: |
+| `pera` | 2695839688420 | 4 |
+| `mika` | 2623685572978 | 1 |
+| `ana` | 808790260 | 5 |
+| `jovana` | 2819820590959807811 | 5 |
+
+<p class="sitno">Vrednosti su dobijene pokretanjem funkcije sa prethodnog slajda.</p>
+
+- `ana` i `jovana`: **različite** heš-vrednosti, **isti** indeks.
+- Cena: $O(|s|)$ za računanje heša, $O(|s|)$ za poređenje dve niske. Pretraga po imenu je zato očekivano $O(|s|)$, a ne $O(1)$.
+
+<p class="sitno">Nadalje: heš i poređenje ključeva traju $O(1)$. Za unapred poznat skup ključeva postoji i <b>savršena</b> heš-funkcija (eng. <i>perfect hash function</i>), bez ijedne kolizije.</p>
+
+---
+
+<!-- [26] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+Heš-vrednost niske je **zbir kodova** njenih karaktera.
+
+Koja niska ima istu heš-vrednost kao `ivan`?
+
+<ul class="opcije">
+<li><b>A</b><code>ivana</code></li><li><b>B</b><code>vina</code></li><li><b>C</b><code>Ivan</code></li><li><b>D</b>nijedna od ovih</li>
+</ul>
+
+---
+
+<!-- [27] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">B</span> — `vina` ima ista slova, samo drugim redom.
+
+- **A**: jedno slovo više, veći zbir. **C**: `I` i `i` imaju različite kodove (73 i 105).
+- Polinomska `hes_niske` ih razlikuje: `ivan` → 2527543983706, `vina` → 2840247884566.
+
+<div class="okvir">Dobra funkcija za složen ključ koristi <b>sve</b> delove ključa i njihov <b>redosled</b>.</div>
+
+---
+
+<!-- [28] Kolizije su neizbežne -->
+## Kolizije su neizbežne — i to rano
+
+Neka imamo ravnomerno heširanje (tj. dobru heš funkciju): svaki ključ, nezavisno, u svaki slot sa verovatnoćom $1/m$.
+Ipak:
+
+<svg class="graf" width="1150" height="400" viewBox="0 0 1150 400"><line class="mr" x1="70" y1="350.0" x2="1130" y2="350.0"/><text x="62" y="356.0" text-anchor="end">0</text><line class="mr" x1="70" y1="266.2" x2="1130" y2="266.2"/><text x="62" y="272.2" text-anchor="end">0,25</text><line class="mr" x1="70" y1="182.5" x2="1130" y2="182.5"/><text x="62" y="188.5" text-anchor="end">0,5</text><line class="mr" x1="70" y1="98.8" x2="1130" y2="98.8"/><text x="62" y="104.8" text-anchor="end">0,75</text><line class="mr" x1="70" y1="15.0" x2="1130" y2="15.0"/><text x="62" y="21.0" text-anchor="end">1</text><text x="70.0" y="374" text-anchor="middle">0</text><text x="246.7" y="374" text-anchor="middle">25</text><text x="423.3" y="374" text-anchor="middle">50</text><text x="600.0" y="374" text-anchor="middle">75</text><text x="776.7" y="374" text-anchor="middle">100</text><text x="953.3" y="374" text-anchor="middle">125</text><text x="1130.0" y="374" text-anchor="middle">150</text><line class="os" x1="70" y1="350" x2="1130" y2="350"/><line class="os" x1="70" y1="15" x2="70" y2="350"/><polyline points="70.0,350.0 77.1,350.0 84.1,349.9 91.2,349.6 98.3,349.2 105.3,348.7 112.4,348.0 119.5,347.2 126.5,346.3 133.6,345.2 140.7,344.0 147.7,342.7 154.8,341.3 161.9,339.7 168.9,338.0 176.0,336.2 183.1,334.3 190.1,332.2 197.2,330.1 204.3,327.8 211.3,325.4 218.4,322.9 225.5,320.4 232.5,317.7 239.6,314.9 246.7,312.0 253.7,309.0 260.8,306.0 267.9,302.8 274.9,299.6 282.0,296.3 289.1,292.9 296.1,289.5 303.2,286.0 310.3,282.4 317.3,278.8 324.4,275.1 331.5,271.3 338.5,267.5 345.6,263.7 352.7,259.8 359.7,255.9 366.8,251.9 373.9,248.0 380.9,244.0 388.0,239.9 395.1,235.9 402.1,231.8 409.2,227.7 416.3,223.7 423.3,219.6 430.4,215.5 437.5,211.4 444.5,207.3 451.6,203.2 458.7,199.2 465.7,195.1 472.8,191.1 479.9,187.1 486.9,183.1 494.0,179.1 501.1,175.2 508.1,171.2 515.2,167.4 522.3,163.5 529.3,159.7 536.4,156.0 543.5,152.2 550.5,148.6 557.6,144.9 564.7,141.3 571.7,137.8 578.8,134.3 585.9,130.9 592.9,127.5 600.0,124.2 607.1,120.9 614.1,117.7 621.2,114.5 628.3,111.4 635.3,108.4 642.4,105.4 649.5,102.4 656.5,99.6 663.6,96.8 670.7,94.0 677.7,91.3 684.8,88.7 691.9,86.1 698.9,83.6 706.0,81.2 713.1,78.8 720.1,76.5 727.2,74.2 734.3,72.0 741.3,69.9 748.4,67.8 755.5,65.8 762.5,63.8 769.6,61.9 776.7,60.0 783.7,58.2 790.8,56.5 797.9,54.8 804.9,53.2 812.0,51.6 819.1,50.0 826.1,48.5 833.2,47.1 840.3,45.7 847.3,44.4 854.4,43.1 861.5,41.8 868.5,40.6 875.6,39.5 882.7,38.4 889.7,37.3 896.8,36.3 903.9,35.3 910.9,34.3 918.0,33.4 925.1,32.5 932.1,31.7 939.2,30.8 946.3,30.1 953.3,29.3 960.4,28.6 967.5,27.9 974.5,27.3 981.6,26.6 988.7,26.0 995.7,25.5 1002.8,24.9 1009.9,24.4 1016.9,23.9 1024.0,23.4 1031.1,23.0 1038.1,22.5 1045.2,22.1 1052.3,21.7 1059.3,21.3 1066.4,21.0 1073.5,20.7 1080.5,20.3 1087.6,20.0 1094.7,19.7 1101.7,19.5 1108.8,19.2 1115.9,19.0 1122.9,18.7 1130.0,18.5"/><text class="t" x="1130" y="396" text-anchor="end">broj ključeva d</text><text class="t" x="80" y="33">P(bar jedna kolizija), m = 2500</text><line class="cr" x1="70.0" y1="182.5" x2="1130.0" y2="182.5"/><line class="cr" x1="486.9" y1="350.0" x2="486.9" y2="182.5"/><circle cx="486.9" cy="183.1" r="7"/><text x="515.2" y="209.3" class="t">d = 59: popunjeno 2,4% tabele</text></svg>
+
+<p class="sitno">Za $d > m$ kolizija je izvesna (Dirihleov princip). Ali verovatnoća prelazi 1/2 već kad je tabela gotovo prazna.</p>
+
+---
+
+<!-- [29] Rođendanski paradoks -->
+## Rođendanski paradoks
+
+<div class="okvir">Ako je $d(d-1) > 2m \ln 2$, verovatnoća bar jedne kolizije je veća od $1/2$. Za veliko $m$: već za $d \approx 1{,}18\sqrt{m}$.</div>
+
+Ideja dokaza: verovatnoća da **nema** kolizije —
+
+<div class="f">$$P_0 = \left(1-\tfrac{1}{m}\right)\left(1-\tfrac{2}{m}\right)\cdots\left(1-\tfrac{d-1}{m}\right) \le e^{-d(d-1)/2m}$$</div>
+
+(koristi se $1 - x \le e^{-x}$).
+
+- $m = 365$ dana: već u grupi od **23** osobe dvoje verovatno imaju isti rođendan.
+- Osobe = ključevi, dani = slotovi, isti rođendan = kolizija.
+
+---
+
+<!-- [30] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+Heš-tabela ima **milion** slotova, heširanje je ravnomerno.
+
+Posle otprilike koliko umetnutih ključeva je verovatnoća bar jedne kolizije veća od $1/2$?
+
+<ul class="opcije">
+<li><b>A</b>500 000</li><li><b>B</b>1 180</li><li><b>C</b>1 000 000</li><li><b>D</b>707 107</li>
+</ul>
+
+---
+
+<!-- [31] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">B</span> — $1{,}18 \cdot \sqrt{10^6} = 1180$, a tabela je popunjena **0,118%**.
+
+- **A**: intuicija „kad se popuni polovina” — kolizija je tada praktično sigurna.
+- **C**: tada je kolizija gotovo izvesna, a za $d > m$ izvesna.
+
+<div class="okvir">Kolizija će biti. Pitanje je samo kako ih <b>rešavati</b>. Ali: mnogo verovatno da postoji <b>jedna</b> kolizija ne znači da je mnogo ključeva u kolizijama.</div>
+
+---
+
+<!-- [34] Blok 1 ukratko -->
+## Blok 1 — ukratko
+
+- **Direktno adresiranje**: ključ je indeks, $O(1)$, ali prostor $O(|U|)$.
+- **Heširanje**: $h(x) = H(x) \bmod m$; $m$ prema broju elemenata. Isti slot za različite ključeve = **kolizija**.
+- Dobra heš-funkcija: determinisana, brza, ravnomerna. Zajednički delilac ključeva i $m$, ili $m = 2^k$, kvare raspodelu.
+- Niske: polinomsko heširanje (Horner), $O(|s|)$.
+- Kolizije su neizbežne: verovatne već od $\approx 1{,}18\sqrt{m}$ ključeva.
+
+<p class="sitno">U knjizi: uvod glave, „Heš-funkcija”, „Kolizije kao neizbežna pojava”.</p>
+
+---
+
+<!-- [35] Plan -->
+## Plan
+
+<ol class="mapa">
+<li class="gotovo">1. Ideja heširanja i heš-funkcija</li>
+<li class="sad">2. Odvojeno ulančavanje, proširivanje, <code>std::unordered_map</code></li>
+<li class="">3. Otvoreno adresiranje</li>
+</ol>
+
+---
+
+<!-- [36] Ulančavanje: ideja -->
+## Odvojeno ulančavanje (eng. *separate chaining*)
+
+<div class="stuz" style="grid-template-columns:740px 1fr"><div><div class="lan" data-id="uif" style="width:720px;height:428px;"><svg class="iv" width="720" height="428" viewBox="0 0 720 428"><line x1="114" y1="209" x2="152" y2="209" marker-end="url(#mk)"/><line x1="114" y1="269" x2="152" y2="269" marker-end="url(#mk)"/><line x1="114" y1="329" x2="152" y2="329" marker-end="url(#mk)"/><line x1="290" y1="329" x2="328" y2="329" marker-end="url(#mk)"/></svg><div class="si" style="left:0px;top:4px">0</div><div class="sl nul" data-id="uis0" style="left:44px;top:4px"></div><div class="si" style="left:0px;top:64px">1</div><div class="sl nul" data-id="uis1" style="left:44px;top:64px"></div><div class="si" style="left:0px;top:124px">2</div><div class="sl nul" data-id="uis2" style="left:44px;top:124px"></div><div class="si" style="left:0px;top:184px">3</div><div class="sl" data-id="uis3" style="left:44px;top:184px"></div><div class="cl" data-id="uinMika" style="left:154px;top:184px">Mika</div><div class="si" style="left:0px;top:244px">4</div><div class="sl" data-id="uis4" style="left:44px;top:244px"></div><div class="cl" data-id="uinPera" style="left:154px;top:244px">Pera</div><div class="si" style="left:0px;top:304px">5</div><div class="sl" data-id="uis5" style="left:44px;top:304px"></div><div class="cl" data-id="uinJovana" style="left:154px;top:304px">Jovana</div><div class="cl" data-id="uinAna" style="left:330px;top:304px">Ana</div><div class="si" style="left:0px;top:364px">6</div><div class="sl nul" data-id="uis6" style="left:44px;top:364px"></div></div></div><div class="kor"><p>Svaki slot čuva <b>lanac</b>: jednostruko povezanu listu svih elemenata koji se heširaju u taj slot.</p><p>Kolizija? Novi čvor ide u postojeći lanac.</p><p>Heš-tabela = <b>niz povezanih lista</b> iz glave 4.</p><p class="kor-k">Precrtan slot: prazan lanac, <code>nullptr</code>.</p></div></div>
+
+---
+
+<!-- [37] Umetanje u lance -->
+<!-- .slide: data-auto-animate -->
+## Umetanje: Pera, Mika, Ana, Jovana
+
+<div class="stuz" style="grid-template-columns:740px 1fr"><div><div class="lan" data-id="ulf" style="width:720px;height:428px;"><svg class="iv" width="720" height="428" viewBox="0 0 720 428"></svg><div class="si" style="left:0px;top:4px">0</div><div class="sl nul" data-id="uls0" style="left:44px;top:4px"></div><div class="si" style="left:0px;top:64px">1</div><div class="sl nul" data-id="uls1" style="left:44px;top:64px"></div><div class="si" style="left:0px;top:124px">2</div><div class="sl nul" data-id="uls2" style="left:44px;top:124px"></div><div class="si" style="left:0px;top:184px">3</div><div class="sl nul" data-id="uls3" style="left:44px;top:184px"></div><div class="si" style="left:0px;top:244px">4</div><div class="sl nul" data-id="uls4" style="left:44px;top:244px"></div><div class="si" style="left:0px;top:304px">5</div><div class="sl nul" data-id="uls5" style="left:44px;top:304px"></div><div class="si" style="left:0px;top:364px">6</div><div class="sl nul" data-id="uls6" style="left:44px;top:364px"></div></div></div><div class="kor"><p>Prazna tabela, $m = 7$, $h(k) = k \bmod 7$.</p><p></p></div></div>
+
+---
+
+<!-- [38] Umetanje u lance -->
+<!-- .slide: data-auto-animate -->
+## Umetanje: Pera, Mika, Ana, Jovana
+
+<div class="stuz" style="grid-template-columns:740px 1fr"><div><div class="lan" data-id="ulf" style="width:720px;height:428px;"><svg class="iv" width="720" height="428" viewBox="0 0 720 428"><line x1="114" y1="269" x2="152" y2="269" marker-end="url(#mk)"/></svg><div class="si" style="left:0px;top:4px">0</div><div class="sl nul" data-id="uls0" style="left:44px;top:4px"></div><div class="si" style="left:0px;top:64px">1</div><div class="sl nul" data-id="uls1" style="left:44px;top:64px"></div><div class="si" style="left:0px;top:124px">2</div><div class="sl nul" data-id="uls2" style="left:44px;top:124px"></div><div class="si" style="left:0px;top:184px">3</div><div class="sl nul" data-id="uls3" style="left:44px;top:184px"></div><div class="si" style="left:0px;top:244px">4</div><div class="sl" data-id="uls4" style="left:44px;top:244px"></div><div class="cl n" data-id="ulnPera" style="left:154px;top:244px">Pera</div><div class="si" style="left:0px;top:304px">5</div><div class="sl nul" data-id="uls5" style="left:44px;top:304px"></div><div class="si" style="left:0px;top:364px">6</div><div class="sl nul" data-id="uls6" style="left:44px;top:364px"></div></div></div><div class="kor"><p><code>umetni(Pera)</code>: $h = 4$.</p><p>Lanac 4 bio je prazan.</p></div></div>
+
+---
+
+<!-- [39] Umetanje u lance -->
+<!-- .slide: data-auto-animate -->
+## Umetanje: Pera, Mika, Ana, Jovana
+
+<div class="stuz" style="grid-template-columns:740px 1fr"><div><div class="lan" data-id="ulf" style="width:720px;height:428px;"><svg class="iv" width="720" height="428" viewBox="0 0 720 428"><line x1="114" y1="209" x2="152" y2="209" marker-end="url(#mk)"/><line x1="114" y1="269" x2="152" y2="269" marker-end="url(#mk)"/></svg><div class="si" style="left:0px;top:4px">0</div><div class="sl nul" data-id="uls0" style="left:44px;top:4px"></div><div class="si" style="left:0px;top:64px">1</div><div class="sl nul" data-id="uls1" style="left:44px;top:64px"></div><div class="si" style="left:0px;top:124px">2</div><div class="sl nul" data-id="uls2" style="left:44px;top:124px"></div><div class="si" style="left:0px;top:184px">3</div><div class="sl" data-id="uls3" style="left:44px;top:184px"></div><div class="cl n" data-id="ulnMika" style="left:154px;top:184px">Mika</div><div class="si" style="left:0px;top:244px">4</div><div class="sl" data-id="uls4" style="left:44px;top:244px"></div><div class="cl" data-id="ulnPera" style="left:154px;top:244px">Pera</div><div class="si" style="left:0px;top:304px">5</div><div class="sl nul" data-id="uls5" style="left:44px;top:304px"></div><div class="si" style="left:0px;top:364px">6</div><div class="sl nul" data-id="uls6" style="left:44px;top:364px"></div></div></div><div class="kor"><p><code>umetni(Mika)</code>: $h = 3$.</p><p></p></div></div>
+
+---
+
+<!-- [40] Umetanje u lance -->
+<!-- .slide: data-auto-animate -->
+## Umetanje: Pera, Mika, Ana, Jovana
+
+<div class="stuz" style="grid-template-columns:740px 1fr"><div><div class="lan" data-id="ulf" style="width:720px;height:428px;"><svg class="iv" width="720" height="428" viewBox="0 0 720 428"><line x1="114" y1="209" x2="152" y2="209" marker-end="url(#mk)"/><line x1="114" y1="269" x2="152" y2="269" marker-end="url(#mk)"/><line x1="114" y1="329" x2="152" y2="329" marker-end="url(#mk)"/></svg><div class="si" style="left:0px;top:4px">0</div><div class="sl nul" data-id="uls0" style="left:44px;top:4px"></div><div class="si" style="left:0px;top:64px">1</div><div class="sl nul" data-id="uls1" style="left:44px;top:64px"></div><div class="si" style="left:0px;top:124px">2</div><div class="sl nul" data-id="uls2" style="left:44px;top:124px"></div><div class="si" style="left:0px;top:184px">3</div><div class="sl" data-id="uls3" style="left:44px;top:184px"></div><div class="cl" data-id="ulnMika" style="left:154px;top:184px">Mika</div><div class="si" style="left:0px;top:244px">4</div><div class="sl" data-id="uls4" style="left:44px;top:244px"></div><div class="cl" data-id="ulnPera" style="left:154px;top:244px">Pera</div><div class="si" style="left:0px;top:304px">5</div><div class="sl" data-id="uls5" style="left:44px;top:304px"></div><div class="cl n" data-id="ulnAna" style="left:154px;top:304px">Ana</div><div class="si" style="left:0px;top:364px">6</div><div class="sl nul" data-id="uls6" style="left:44px;top:364px"></div></div></div><div class="kor"><p><code>umetni(Ana)</code>: $h = 5$.</p><p></p></div></div>
+
+---
+
+<!-- [41] Umetanje u lance -->
+<!-- .slide: data-auto-animate -->
+## Umetanje: Pera, Mika, Ana, Jovana
+
+<div class="stuz" style="grid-template-columns:740px 1fr"><div><div class="lan" data-id="ulf" style="width:720px;height:428px;"><svg class="iv" width="720" height="428" viewBox="0 0 720 428"><line x1="114" y1="209" x2="152" y2="209" marker-end="url(#mk)"/><line x1="114" y1="269" x2="152" y2="269" marker-end="url(#mk)"/><line x1="114" y1="329" x2="152" y2="329" marker-end="url(#mk)"/><line x1="290" y1="329" x2="328" y2="329" marker-end="url(#mk)"/></svg><div class="si" style="left:0px;top:4px">0</div><div class="sl nul" data-id="uls0" style="left:44px;top:4px"></div><div class="si" style="left:0px;top:64px">1</div><div class="sl nul" data-id="uls1" style="left:44px;top:64px"></div><div class="si" style="left:0px;top:124px">2</div><div class="sl nul" data-id="uls2" style="left:44px;top:124px"></div><div class="si" style="left:0px;top:184px">3</div><div class="sl" data-id="uls3" style="left:44px;top:184px"></div><div class="cl" data-id="ulnMika" style="left:154px;top:184px">Mika</div><div class="si" style="left:0px;top:244px">4</div><div class="sl" data-id="uls4" style="left:44px;top:244px"></div><div class="cl" data-id="ulnPera" style="left:154px;top:244px">Pera</div><div class="si" style="left:0px;top:304px">5</div><div class="sl" data-id="uls5" style="left:44px;top:304px"></div><div class="cl n" data-id="ulnJovana" style="left:154px;top:304px">Jovana</div><div class="cl" data-id="ulnAna" style="left:330px;top:304px">Ana</div><div class="si" style="left:0px;top:364px">6</div><div class="sl nul" data-id="uls6" style="left:44px;top:364px"></div></div></div><div class="kor"><p><code>umetni(Jovana)</code>: $h = 5$ — kolizija sa Anom.</p><p>Novi čvor ide na <b>početak</b> lanca: $O(1)$, redosled u lancu nije bitan.</p></div></div>
+
+---
+
+<!-- [42] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+U tabelu sa prethodnog slajda umećemo Marka; njegov JMBG daje $h = 5$.
+
+Kako posle toga izgleda lanac u slotu 5?
+
+<ul class="opcije">
+<li><b>A</b>Marko → Jovana → Ana</li><li><b>B</b>Ana → Jovana → Marko</li><li><b>C</b>Jovana → Ana → Marko</li><li><b>D</b>Marko ide u slot 6</li>
+</ul>
+
+---
+
+<!-- [43] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">A</span>.
+
+<div class="stuz" style="grid-template-columns:740px 1fr"><div><div class="lan" data-id="umf" style="width:720px;height:428px;"><svg class="iv" width="720" height="428" viewBox="0 0 720 428"><line x1="114" y1="209" x2="152" y2="209" marker-end="url(#mk)"/><line x1="114" y1="269" x2="152" y2="269" marker-end="url(#mk)"/><line x1="114" y1="329" x2="152" y2="329" marker-end="url(#mk)"/><line x1="290" y1="329" x2="328" y2="329" marker-end="url(#mk)"/><line x1="466" y1="329" x2="504" y2="329" marker-end="url(#mk)"/></svg><div class="si" style="left:0px;top:4px">0</div><div class="sl nul" data-id="ums0" style="left:44px;top:4px"></div><div class="si" style="left:0px;top:64px">1</div><div class="sl nul" data-id="ums1" style="left:44px;top:64px"></div><div class="si" style="left:0px;top:124px">2</div><div class="sl nul" data-id="ums2" style="left:44px;top:124px"></div><div class="si" style="left:0px;top:184px">3</div><div class="sl" data-id="ums3" style="left:44px;top:184px"></div><div class="cl" data-id="umnMika" style="left:154px;top:184px">Mika</div><div class="si" style="left:0px;top:244px">4</div><div class="sl" data-id="ums4" style="left:44px;top:244px"></div><div class="cl" data-id="umnPera" style="left:154px;top:244px">Pera</div><div class="si" style="left:0px;top:304px">5</div><div class="sl" data-id="ums5" style="left:44px;top:304px"></div><div class="cl n" data-id="umnMarko" style="left:154px;top:304px">Marko</div><div class="cl" data-id="umnJovana" style="left:330px;top:304px">Jovana</div><div class="cl" data-id="umnAna" style="left:506px;top:304px">Ana</div><div class="si" style="left:0px;top:364px">6</div><div class="sl nul" data-id="ums6" style="left:44px;top:364px"></div></div></div><div class="kor"><p>Novi čvor uvek na početak lanca: lanac čuva elemente obrnuto od redosleda umetanja.</p><p><b>C</b>: dodavanje na kraj — moguće, ali traži prolaz do kraja.</p><p><b>D</b>: tako radi otvoreno adresiranje (blok 3). Ovde svako ostaje u svom slotu.</p></div></div>
+
+---
+
+<!-- [44] Reprezentacija -->
+<!-- .slide: class="mali" -->
+## Reprezentacija: `HesTabela<K, V>`
+
+```cpp [4-8|10-12|14-15]
+template <typename K, typename V>
+class HesTabela {
+private:
+    struct Cvor {
+        K kljuc;
+        V vrednost;
+        Cvor* sledeci;
+    };
+
+    Cvor** slotovi_;
+    std::size_t broj_slotova_;
+    std::size_t velicina_ = 0;
+
+    std::size_t indeks(const K& kljuc) const
+    { return std::hash<K>{}(kljuc) % broj_slotova_; }
+```
+
+- Čvor čuva i **ključ**: isti lanac ima različite ključeve, pa se traženi prepoznaje poređenjem.
+- `slotovi_`: dinamički niz **pokazivača** na početke lanaca. Neuređena mapa; bez `vrednost` — skup.
+
+---
+
+<!-- [45] Konstruktor i invarijanta -->
+## Konstruktor i invarijanta
+
+```cpp
+HesTabela(std::size_t m = 7) : broj_slotova_(m)
+{
+    assert(m > 0);
+    slotovi_ = new Cvor*[m]{};
+}
+```
+
+- `{}` postavlja svih $m$ pokazivača na `nullptr`: svi lanci prazni. Bez `{}` pokazivači su smeće.
+- Destruktor oslobađa sve lance, pa niz: $O(m + n)$. Kopiranje je zabranjeno, kao ranije.
+
+<div class="okvir"><b>Invarijanta.</b> Element sa ključem $k$ je u lancu slota $h(k)$. Nijedan ključ se ne ponavlja. <code>velicina_</code> = zbir dužina lanaca.</div>
+
+<p class="sitno">Iz prvog svojstva: svaka operacija gleda <b>samo jedan</b> lanac.</p>
+
+---
+
+<!-- [46] Pretraga -->
+<!-- .slide: data-auto-animate -->
+## Pretraga
+
+<div class="stuz" style="grid-template-columns:740px 1fr"><div><div class="lan" data-id="upf" style="width:720px;height:428px;"><svg class="iv" width="720" height="428" viewBox="0 0 720 428"><line x1="114" y1="209" x2="152" y2="209" marker-end="url(#mk)"/><line x1="114" y1="269" x2="152" y2="269" marker-end="url(#mk)"/><line x1="114" y1="329" x2="152" y2="329" class="hi" marker-end="url(#mkh)"/><line x1="290" y1="329" x2="328" y2="329" marker-end="url(#mk)"/></svg><div class="si" style="left:0px;top:4px">0</div><div class="sl nul" data-id="ups0" style="left:44px;top:4px"></div><div class="si" style="left:0px;top:64px">1</div><div class="sl nul" data-id="ups1" style="left:44px;top:64px"></div><div class="si" style="left:0px;top:124px">2</div><div class="sl nul" data-id="ups2" style="left:44px;top:124px"></div><div class="si" style="left:0px;top:184px">3</div><div class="sl" data-id="ups3" style="left:44px;top:184px"></div><div class="cl" data-id="upnMika" style="left:154px;top:184px">Mika</div><div class="si" style="left:0px;top:244px">4</div><div class="sl" data-id="ups4" style="left:44px;top:244px"></div><div class="cl" data-id="upnPera" style="left:154px;top:244px">Pera</div><div class="si" style="left:0px;top:304px">5</div><div class="sl hi" data-id="ups5" style="left:44px;top:304px"></div><div class="cl hi" data-id="upnJovana" style="left:154px;top:304px">Jovana</div><div class="cl" data-id="upnAna" style="left:330px;top:304px">Ana</div><div class="si" style="left:0px;top:364px">6</div><div class="sl nul" data-id="ups6" style="left:44px;top:364px"></div></div></div><div class="kor"><p><code>pronadji(Ana)</code>: $h = 5$. Prvi čvor: Jovana ≠ Ana — dalje.</p><p class="kor-k">Ključ koji ne postoji: lanac se prođe do kraja, rezultat <code>nullptr</code>.</p></div></div>
+
+---
+
+<!-- [47] Pretraga -->
+<!-- .slide: data-auto-animate -->
+## Pretraga
+
+<div class="stuz" style="grid-template-columns:740px 1fr"><div><div class="lan" data-id="upf" style="width:720px;height:428px;"><svg class="iv" width="720" height="428" viewBox="0 0 720 428"><line x1="114" y1="209" x2="152" y2="209" marker-end="url(#mk)"/><line x1="114" y1="269" x2="152" y2="269" marker-end="url(#mk)"/><line x1="114" y1="329" x2="152" y2="329" class="hi" marker-end="url(#mkh)"/><line x1="290" y1="329" x2="328" y2="329" class="hi" marker-end="url(#mkh)"/></svg><div class="si" style="left:0px;top:4px">0</div><div class="sl nul" data-id="ups0" style="left:44px;top:4px"></div><div class="si" style="left:0px;top:64px">1</div><div class="sl nul" data-id="ups1" style="left:44px;top:64px"></div><div class="si" style="left:0px;top:124px">2</div><div class="sl nul" data-id="ups2" style="left:44px;top:124px"></div><div class="si" style="left:0px;top:184px">3</div><div class="sl" data-id="ups3" style="left:44px;top:184px"></div><div class="cl" data-id="upnMika" style="left:154px;top:184px">Mika</div><div class="si" style="left:0px;top:244px">4</div><div class="sl" data-id="ups4" style="left:44px;top:244px"></div><div class="cl" data-id="upnPera" style="left:154px;top:244px">Pera</div><div class="si" style="left:0px;top:304px">5</div><div class="sl hi" data-id="ups5" style="left:44px;top:304px"></div><div class="cl" data-id="upnJovana" style="left:154px;top:304px">Jovana</div><div class="cl g" data-id="upnAna" style="left:330px;top:304px">Ana</div><div class="si" style="left:0px;top:364px">6</div><div class="sl nul" data-id="ups6" style="left:44px;top:364px"></div></div></div><div class="kor"><p>Sledeći čvor: Ana — nađen. Vraća se <b>pokazivač na vrednost</b> u čvoru.</p><p class="kor-k">Ključ koji ne postoji: lanac se prođe do kraja, rezultat <code>nullptr</code>.</p></div></div>
+
+---
+
+<!-- [48] pronadji -->
+## `pronadji`
+
+```cpp [4|6-7|9]
+template <typename K, typename V>
+V* HesTabela<K, V>::pronadji(const K& kljuc)
+{
+    Cvor* p = slotovi_[indeks(kljuc)];
+
+    while (p != nullptr && !(p->kljuc == kljuc))
+        p = p->sledeci;
+
+    return p == nullptr ? nullptr : &p->vrednost;
+}
+```
+
+- Od ključa se traže samo `std::hash<K>` i `==`.
+- Kroz vraćeni pokazivač vrednost se menja bez nove pretrage. Ključ ne — promena ključa kvari invarijantu.
+
+---
+
+<!-- [49] Pišemo zajedno -->
+<span class="oznaka p">Pišemo zajedno</span>
+
+## `umetni` 
+
+```cpp
+template <typename K, typename V>
+void HesTabela<K, V>::umetni(const K& kljuc, const V& vrednost)
+{
+    // TODO
+}
+```
+
+Mapa: svaki ključ najviše jednom. Šta ako ključ već postoji? Gde ide novi čvor? Kada se menja `velicina_`?
+
+<p class="sitno">Provere u <code>main</code> umeću Peru, Miku, Anu i Jovanu i ispisuju sve lance.</p>
+
+---
+
+<!-- [50] umetni -->
+<!-- .slide: class="mali" -->
+## `umetni`
+
+```cpp [4|6-11|13|14]
+template <typename K, typename V>
+void HesTabela<K, V>::umetni(const K& kljuc, const V& vrednost)
+{
+    std::size_t i = indeks(kljuc);
+
+    for (Cvor* p = slotovi_[i]; p != nullptr; p = p->sledeci) {
+        if (p->kljuc == kljuc) {
+            p->vrednost = vrednost;
+            return;
+        }
+    }
+
+    slotovi_[i] = new Cvor{kljuc, vrednost, slotovi_[i]};
+    ++velicina_;
+}
+```
+
+- Postojeći ključ: menja se vrednost (za razliku od `umetni` u skupu iz glave 8, koji je vraćao `false`).
+- Isti red radi i za prazan lanac: tada je `slotovi_[i]` jednako `nullptr`.
+
+---
+
+<!-- [51] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+Student je u `umetni` napisao:
+
+```cpp
+slotovi_[i] = new Cvor{kljuc, vrednost, nullptr};
+```
+
+Umeće Peru, Miku, Anu i Jovanu. Šta ispisuje red za slot 5?
+
+<ul class="opcije">
+<li><b>A</b><code>5: Jovana Ana</code></li><li><b>B</b><code>5: Jovana</code></li><li><b>C</b><code>5: Ana</code></li><li><b>D</b>program pada</li>
+</ul>
+
+---
+
+<!-- [52] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">B</span> — `5: Jovana`.
+
+- Novi čvor ne pokazuje na stari početak lanca: Ana je **odsečena**.
+- `velicina()` i dalje vraća 4, a `pronadji(Ana)` vraća `nullptr`.
+- Program ne pada, ali Anin čvor **curi** — sanitajzer ga prijavljuje.
+
+<div class="okvir">Pokazivač <code>sledeci</code> novog čvora mora da dobije <b>dotadašnji</b> početak lanca.</div>
+
+---
+
+<!-- [53] Brisanje -->
+<!-- .slide: data-auto-animate -->
+## Brisanje
+
+<div class="stuz" style="grid-template-columns:740px 1fr"><div><div class="lan" data-id="ubf" style="width:720px;height:428px;"><svg class="iv" width="720" height="428" viewBox="0 0 720 428"><line x1="114" y1="209" x2="152" y2="209" marker-end="url(#mk)"/><line x1="114" y1="269" x2="152" y2="269" marker-end="url(#mk)"/><line x1="114" y1="329" x2="152" y2="329" marker-end="url(#mk)"/><line x1="290" y1="329" x2="328" y2="329" marker-end="url(#mk)"/></svg><div class="si" style="left:0px;top:4px">0</div><div class="sl nul" data-id="ubs0" style="left:44px;top:4px"></div><div class="si" style="left:0px;top:64px">1</div><div class="sl nul" data-id="ubs1" style="left:44px;top:64px"></div><div class="si" style="left:0px;top:124px">2</div><div class="sl nul" data-id="ubs2" style="left:44px;top:124px"></div><div class="si" style="left:0px;top:184px">3</div><div class="sl" data-id="ubs3" style="left:44px;top:184px"></div><div class="cl" data-id="ubnMika" style="left:154px;top:184px">Mika</div><div class="si" style="left:0px;top:244px">4</div><div class="sl" data-id="ubs4" style="left:44px;top:244px"></div><div class="cl" data-id="ubnPera" style="left:154px;top:244px">Pera</div><div class="si" style="left:0px;top:304px">5</div><div class="sl hi" data-id="ubs5" style="left:44px;top:304px"></div><div class="cl lo" data-id="ubnJovana" style="left:154px;top:304px">Jovana</div><div class="cl" data-id="ubnAna" style="left:330px;top:304px">Ana</div><div class="si" style="left:0px;top:364px">6</div><div class="sl nul" data-id="ubs6" style="left:44px;top:364px"></div></div></div><div class="kor"><p><code>obrisi(Jovana)</code>: Jovana je <b>prvi</b> u lancu, pa se menja pokazivač u slotu.</p><p class="kor-k">Isto kao brisanje iz liste (glava 4): uz tekući čvor pamti se <b>prethodni</b>. Prvi čvor — menja se <code>slotovi_[i]</code>; ostali — <code>prethodni-&gt;sledeci</code>.</p></div></div>
+
+---
+
+<!-- [54] Brisanje -->
+<!-- .slide: data-auto-animate -->
+## Brisanje
+
+<div class="stuz" style="grid-template-columns:740px 1fr"><div><div class="lan" data-id="ubf" style="width:720px;height:428px;"><svg class="iv" width="720" height="428" viewBox="0 0 720 428"><line x1="114" y1="209" x2="152" y2="209" marker-end="url(#mk)"/><line x1="114" y1="269" x2="152" y2="269" marker-end="url(#mk)"/><line x1="114" y1="329" x2="152" y2="329" marker-end="url(#mk)"/></svg><div class="si" style="left:0px;top:4px">0</div><div class="sl nul" data-id="ubs0" style="left:44px;top:4px"></div><div class="si" style="left:0px;top:64px">1</div><div class="sl nul" data-id="ubs1" style="left:44px;top:64px"></div><div class="si" style="left:0px;top:124px">2</div><div class="sl nul" data-id="ubs2" style="left:44px;top:124px"></div><div class="si" style="left:0px;top:184px">3</div><div class="sl" data-id="ubs3" style="left:44px;top:184px"></div><div class="cl" data-id="ubnMika" style="left:154px;top:184px">Mika</div><div class="si" style="left:0px;top:244px">4</div><div class="sl" data-id="ubs4" style="left:44px;top:244px"></div><div class="cl" data-id="ubnPera" style="left:154px;top:244px">Pera</div><div class="si" style="left:0px;top:304px">5</div><div class="sl hi" data-id="ubs5" style="left:44px;top:304px"></div><div class="cl" data-id="ubnAna" style="left:154px;top:304px">Ana</div><div class="si" style="left:0px;top:364px">6</div><div class="sl nul" data-id="ubs6" style="left:44px;top:364px"></div></div></div><div class="kor"><p><code>slotovi_[5]</code> sada pokazuje na Anu; Jovanin čvor je oslobođen.</p><p class="kor-k">Isto kao brisanje iz liste (glava 4): uz tekući čvor pamti se <b>prethodni</b>. Prvi čvor — menja se <code>slotovi_[i]</code>; ostali — <code>prethodni-&gt;sledeci</code>.</p></div></div>
+
+---
+
+<!-- [55] Složenost -->
+## Složenost: dužina jednog lanca
+
+Lanac dužine $\ell$: svaka operacija $O(1 + \ell)$ — heš, pa obilazak lanca.
+
+<div class="lan" data-id="ngf" style="width:1180px;height:428px;"><svg class="iv" width="1180" height="428" viewBox="0 0 1180 428"><line x1="114" y1="149" x2="152" y2="149" marker-end="url(#mk)"/><line x1="290" y1="149" x2="328" y2="149" marker-end="url(#mk)"/><line x1="466" y1="149" x2="504" y2="149" marker-end="url(#mk)"/><line x1="642" y1="149" x2="680" y2="149" marker-end="url(#mk)"/><line x1="818" y1="149" x2="856" y2="149" marker-end="url(#mk)"/></svg><div class="si" style="left:0px;top:4px">0</div><div class="sl nul" data-id="ngs0" style="left:44px;top:4px"></div><div class="si" style="left:0px;top:64px">1</div><div class="sl nul" data-id="ngs1" style="left:44px;top:64px"></div><div class="si" style="left:0px;top:124px">2</div><div class="sl" data-id="ngs2" style="left:44px;top:124px"></div><div class="cl" data-id="ngnk₁" style="left:154px;top:124px">k₁</div><div class="cl" data-id="ngnk₂" style="left:330px;top:124px">k₂</div><div class="cl" data-id="ngnk₃" style="left:506px;top:124px">k₃</div><div class="cl" data-id="ngnk₄" style="left:682px;top:124px">k₄</div><div class="cl" data-id="ngnk₅" style="left:858px;top:124px">k₅</div><div class="si" style="left:0px;top:184px">3</div><div class="sl nul" data-id="ngs3" style="left:44px;top:184px"></div><div class="si" style="left:0px;top:244px">4</div><div class="sl nul" data-id="ngs4" style="left:44px;top:244px"></div><div class="si" style="left:0px;top:304px">5</div><div class="sl nul" data-id="ngs5" style="left:44px;top:304px"></div><div class="si" style="left:0px;top:364px">6</div><div class="sl nul" data-id="ngs6" style="left:44px;top:364px"></div><div class="ttl" style="left:1050px;top:136px">… kₙ</div></div>
+
+Najgore: svi ključevi u istom slotu → **$O(n)$**, obična lista.
+
+---
+
+<!-- [56] Faktor opterećenja -->
+## Faktor opterećenja (eng. *load factor*)
+
+<div class="stuz" style="grid-template-columns:870px 1fr"><div><div class="lan" data-id="alf" style="width:860px;height:428px;"><svg class="iv" width="860" height="428" viewBox="0 0 860 428"><line x1="114" y1="29" x2="152" y2="29" marker-end="url(#mk)"/><line x1="290" y1="29" x2="328" y2="29" marker-end="url(#mk)"/><line x1="466" y1="29" x2="504" y2="29" marker-end="url(#mk)"/><line x1="114" y1="89" x2="152" y2="89" marker-end="url(#mk)"/><line x1="114" y1="149" x2="152" y2="149" marker-end="url(#mk)"/><line x1="290" y1="149" x2="328" y2="149" marker-end="url(#mk)"/><line x1="114" y1="269" x2="152" y2="269" marker-end="url(#mk)"/><line x1="290" y1="269" x2="328" y2="269" marker-end="url(#mk)"/><line x1="466" y1="269" x2="504" y2="269" marker-end="url(#mk)"/><line x1="642" y1="269" x2="680" y2="269" marker-end="url(#mk)"/><line x1="114" y1="329" x2="152" y2="329" marker-end="url(#mk)"/><line x1="290" y1="329" x2="328" y2="329" marker-end="url(#mk)"/><line x1="114" y1="389" x2="152" y2="389" marker-end="url(#mk)"/><line x1="290" y1="389" x2="328" y2="389" marker-end="url(#mk)"/></svg><div class="si" style="left:0px;top:4px">0</div><div class="sl" data-id="als0" style="left:44px;top:4px"></div><div class="cl" data-id="aln14" style="left:154px;top:4px">14</div><div class="cl" data-id="aln35" style="left:330px;top:4px">35</div><div class="cl" data-id="aln7" style="left:506px;top:4px">7</div><div class="si" style="left:0px;top:64px">1</div><div class="sl" data-id="als1" style="left:44px;top:64px"></div><div class="cl" data-id="aln22" style="left:154px;top:64px">22</div><div class="si" style="left:0px;top:124px">2</div><div class="sl" data-id="als2" style="left:44px;top:124px"></div><div class="cl" data-id="aln9" style="left:154px;top:124px">9</div><div class="cl" data-id="aln30" style="left:330px;top:124px">30</div><div class="si" style="left:0px;top:184px">3</div><div class="sl nul" data-id="als3" style="left:44px;top:184px"></div><div class="si" style="left:0px;top:244px">4</div><div class="sl" data-id="als4" style="left:44px;top:244px"></div><div class="cl" data-id="aln11" style="left:154px;top:244px">11</div><div class="cl" data-id="aln39" style="left:330px;top:244px">39</div><div class="cl" data-id="aln25" style="left:506px;top:244px">25</div><div class="cl" data-id="aln4" style="left:682px;top:244px">4</div><div class="si" style="left:0px;top:304px">5</div><div class="sl" data-id="als5" style="left:44px;top:304px"></div><div class="cl" data-id="aln12" style="left:154px;top:304px">12</div><div class="cl" data-id="aln26" style="left:330px;top:304px">26</div><div class="si" style="left:0px;top:364px">6</div><div class="sl" data-id="als6" style="left:44px;top:364px"></div><div class="cl" data-id="aln20" style="left:154px;top:364px">20</div><div class="cl" data-id="aln6" style="left:330px;top:364px">6</div></div></div><div class="kor"><div class="f">$$\alpha = \frac{n}{m}$$</div><p>Ovde $n = 14$, $m = 7$: $\alpha = 2$.</p><p>Kod ulančavanja $\alpha$ je <b>prosečna dužina lanca</b> (računajući i prazne).</p><p>$\alpha$ može biti i veće od 1.</p></div></div>
+
+---
+
+<!-- [57] Očekivana složenost -->
+## Očekivana složenost
+
+Ravnomerno heširanje: očekivana dužina svakog lanca je $n \cdot \frac{1}{m} = \alpha$.
+
+- **Pretraga**: $O(1 + \alpha)$.
+- $O(1)$ dolazi od heša i pristupa slotu, $O(\alpha)$ od obilaska lanca.
+- **Umetanje i brisanje**: pretraga lanca + $O(1)$ posla.
+
+<div class="okvir">Ako je $\alpha$ ograničeno konstantom, sve tri operacije su očekivano $O(1)$.</div>
+
+
+---
+
+<!-- [58] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+Tabela sa odvojenim ulančavanjem ima **1000** slotova i **3000** elemenata. Heširanje je ravnomerno.
+
+Sa koliko ključeva se, u proseku, poredi traženi ključ pri **neuspešnoj** pretrazi?
+
+<ul class="opcije">
+<li><b>A</b>1</li><li><b>B</b>3</li><li><b>C</b>1500</li><li><b>D</b>$\log_2 3000 \approx 12$</li>
+</ul>
+
+---
+
+<!-- [59] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">B</span> — $\alpha = 3000/1000 = 3$: ceo lanac, prosečne dužine 3.
+
+<p class="okvir">Kada $n$ raste, a $m$ ne, raste i $\alpha$. Zato tabela mora da raste.</p>
+
+---
+
+<!-- [60] Proširivanje: ideja -->
+## Proširivanje
+
+- Zadaje se $\alpha_{\max}$ (npr. $0{,}75$ ili $1$). 
+- Kad umetanje pređe tu granicu — pravi se veći niz, svi postojeći elementi se kopiraju u njega.
+
+<div class="okvir">Kod dinamičkog niza elementi su kopirani na <b>iste indekse</b>. Ovde to ne može: indeks zavisi od $m$.</div>
+
+| | $H(k)$ | $\bmod 3$ | $\bmod 7$ |
+| --- | ---: | ---: | ---: |
+| Pera | 1203987710069 | 2 | 4 |
+| Mika | 2507990710088 | 2 | 3 |
+| Ana | 1811992715041 | 1 | 5 |
+
+Svaki element se **ponovo hešira** (eng. *rehashing*): $h'(k) = H(k) \bmod m'$.
+
+---
+
+<!-- [61] Proširivanje -->
+<!-- .slide: data-auto-animate -->
+## Proširivanje: 3 → 7 slotova
+
+<div class="lan" data-id="rhf" style="width:1180px;height:470px;"><svg class="iv" width="1180" height="470" viewBox="0 0 1180 470"><line x1="114" y1="125" x2="152" y2="125" marker-end="url(#mk)"/><line x1="114" y1="185" x2="152" y2="185" marker-end="url(#mk)"/><line x1="290" y1="185" x2="328" y2="185" marker-end="url(#mk)"/></svg><div class="si" style="left:0px;top:40px">0</div><div class="sl nul" data-id="rhos0" style="left:44px;top:40px"></div><div class="si" style="left:0px;top:100px">1</div><div class="sl" data-id="rhos1" style="left:44px;top:100px"></div><div class="cl" data-id="rhnnAna" style="left:154px;top:100px">Ana</div><div class="si" style="left:0px;top:160px">2</div><div class="sl" data-id="rhos2" style="left:44px;top:160px"></div><div class="cl" data-id="rhnnMika" style="left:154px;top:160px">Mika</div><div class="cl" data-id="rhnnPera" style="left:330px;top:160px">Pera</div><div class="ttl" style="left:40px;top:0px">stara tabela, m = 3</div></div>
+
+<div class="tekst-k"><p>Tabela sa 3 slota: Perin i Mikin ključ dele slot 2. $n = m = 3$, $\alpha = 1$.</p><p>Za $\alpha_{\max} = 1$, pre umetanja Jovane tabela se mora proširiti.</p></div>
+
+---
+
+<!-- [62] Proširivanje -->
+<!-- .slide: data-auto-animate -->
+## Proširivanje: 3 → 7 slotova
+
+<div class="lan" data-id="rhf" style="width:1180px;height:470px;"><svg class="iv" width="1180" height="470" viewBox="0 0 1180 470"><line x1="114" y1="125" x2="152" y2="125" marker-end="url(#mk)"/><line x1="114" y1="185" x2="152" y2="185" marker-end="url(#mk)"/><line x1="290" y1="185" x2="328" y2="185" marker-end="url(#mk)"/></svg><div class="si" style="left:0px;top:40px">0</div><div class="sl nul" data-id="rhos0" style="left:44px;top:40px"></div><div class="si" style="left:0px;top:100px">1</div><div class="sl" data-id="rhos1" style="left:44px;top:100px"></div><div class="cl" data-id="rhnnAna" style="left:154px;top:100px">Ana</div><div class="si" style="left:0px;top:160px">2</div><div class="sl" data-id="rhos2" style="left:44px;top:160px"></div><div class="cl" data-id="rhnnMika" style="left:154px;top:160px">Mika</div><div class="cl" data-id="rhnnPera" style="left:330px;top:160px">Pera</div><div class="si" style="left:560px;top:40px">0</div><div class="sl nul" data-id="rhvs0" style="left:604px;top:40px"></div><div class="si" style="left:560px;top:100px">1</div><div class="sl nul" data-id="rhvs1" style="left:604px;top:100px"></div><div class="si" style="left:560px;top:160px">2</div><div class="sl nul" data-id="rhvs2" style="left:604px;top:160px"></div><div class="si" style="left:560px;top:220px">3</div><div class="sl nul" data-id="rhvs3" style="left:604px;top:220px"></div><div class="si" style="left:560px;top:280px">4</div><div class="sl nul" data-id="rhvs4" style="left:604px;top:280px"></div><div class="si" style="left:560px;top:340px">5</div><div class="sl nul" data-id="rhvs5" style="left:604px;top:340px"></div><div class="si" style="left:560px;top:400px">6</div><div class="sl nul" data-id="rhvs6" style="left:604px;top:400px"></div><div class="ttl" style="left:40px;top:0px">stara tabela, m = 3</div><div class="ttl" style="left:604px;top:0px">nova tabela, m = 7</div></div>
+
+<div class="tekst-k"><p>Nova tabela: $2 \cdot 3 + 1 = 7$ slotova, svi <code>nullptr</code>.</p><p>Obilaze se lanci stare tabele, redom.</p></div>
+
+---
+
+<!-- [63] Proširivanje -->
+<!-- .slide: data-auto-animate -->
+## Proširivanje: 3 → 7 slotova
+
+<div class="lan" data-id="rhf" style="width:1180px;height:470px;"><svg class="iv" width="1180" height="470" viewBox="0 0 1180 470"><line x1="114" y1="185" x2="152" y2="185" marker-end="url(#mk)"/><line x1="290" y1="185" x2="328" y2="185" marker-end="url(#mk)"/><line x1="674" y1="365" x2="712" y2="365" marker-end="url(#mk)"/></svg><div class="si" style="left:0px;top:40px">0</div><div class="sl nul" data-id="rhos0" style="left:44px;top:40px"></div><div class="si" style="left:0px;top:100px">1</div><div class="sl nul" data-id="rhos1" style="left:44px;top:100px"></div><div class="si" style="left:0px;top:160px">2</div><div class="sl" data-id="rhos2" style="left:44px;top:160px"></div><div class="cl" data-id="rhnnMika" style="left:154px;top:160px">Mika</div><div class="cl" data-id="rhnnPera" style="left:330px;top:160px">Pera</div><div class="si" style="left:560px;top:40px">0</div><div class="sl nul" data-id="rhvs0" style="left:604px;top:40px"></div><div class="si" style="left:560px;top:100px">1</div><div class="sl nul" data-id="rhvs1" style="left:604px;top:100px"></div><div class="si" style="left:560px;top:160px">2</div><div class="sl nul" data-id="rhvs2" style="left:604px;top:160px"></div><div class="si" style="left:560px;top:220px">3</div><div class="sl nul" data-id="rhvs3" style="left:604px;top:220px"></div><div class="si" style="left:560px;top:280px">4</div><div class="sl nul" data-id="rhvs4" style="left:604px;top:280px"></div><div class="si" style="left:560px;top:340px">5</div><div class="sl" data-id="rhvs5" style="left:604px;top:340px"></div><div class="cl n" data-id="rhnnAna" style="left:714px;top:340px">Ana</div><div class="si" style="left:560px;top:400px">6</div><div class="sl nul" data-id="rhvs6" style="left:604px;top:400px"></div><div class="ttl" style="left:40px;top:0px">stara tabela, m = 3</div><div class="ttl" style="left:604px;top:0px">nova tabela, m = 7</div></div>
+
+<div class="tekst-k"><p>Slot 1: Ana. $1811992715041 \bmod 7 = 5$.</p><p>Čvor se <b>ne kopira</b> — samo se prevezuje.</p></div>
+
+---
+
+<!-- [64] Proširivanje -->
+<!-- .slide: data-auto-animate -->
+## Proširivanje: 3 → 7 slotova
+
+<div class="lan" data-id="rhf" style="width:1180px;height:470px;"><svg class="iv" width="1180" height="470" viewBox="0 0 1180 470"><line x1="114" y1="185" x2="152" y2="185" marker-end="url(#mk)"/><line x1="674" y1="245" x2="712" y2="245" marker-end="url(#mk)"/><line x1="674" y1="365" x2="712" y2="365" marker-end="url(#mk)"/></svg><div class="si" style="left:0px;top:40px">0</div><div class="sl nul" data-id="rhos0" style="left:44px;top:40px"></div><div class="si" style="left:0px;top:100px">1</div><div class="sl nul" data-id="rhos1" style="left:44px;top:100px"></div><div class="si" style="left:0px;top:160px">2</div><div class="sl" data-id="rhos2" style="left:44px;top:160px"></div><div class="cl" data-id="rhnnPera" style="left:154px;top:160px">Pera</div><div class="si" style="left:560px;top:40px">0</div><div class="sl nul" data-id="rhvs0" style="left:604px;top:40px"></div><div class="si" style="left:560px;top:100px">1</div><div class="sl nul" data-id="rhvs1" style="left:604px;top:100px"></div><div class="si" style="left:560px;top:160px">2</div><div class="sl nul" data-id="rhvs2" style="left:604px;top:160px"></div><div class="si" style="left:560px;top:220px">3</div><div class="sl" data-id="rhvs3" style="left:604px;top:220px"></div><div class="cl n" data-id="rhnnMika" style="left:714px;top:220px">Mika</div><div class="si" style="left:560px;top:280px">4</div><div class="sl nul" data-id="rhvs4" style="left:604px;top:280px"></div><div class="si" style="left:560px;top:340px">5</div><div class="sl" data-id="rhvs5" style="left:604px;top:340px"></div><div class="cl" data-id="rhnnAna" style="left:714px;top:340px">Ana</div><div class="si" style="left:560px;top:400px">6</div><div class="sl nul" data-id="rhvs6" style="left:604px;top:400px"></div><div class="ttl" style="left:40px;top:0px">stara tabela, m = 3</div><div class="ttl" style="left:604px;top:0px">nova tabela, m = 7</div></div>
+
+<div class="tekst-k"><p>Slot 2: Mika, $H \bmod 7 = 3$.</p><p>Pre prevezivanja pamti se Mikin sledbenik (Pera), inače bi ostatak lanca bio izgubljen.</p></div>
+
+---
+
+<!-- [65] Proširivanje -->
+<!-- .slide: data-auto-animate -->
+## Proširivanje: 3 → 7 slotova
+
+<div class="lan" data-id="rhf" style="width:1180px;height:470px;"><svg class="iv" width="1180" height="470" viewBox="0 0 1180 470"><line x1="674" y1="245" x2="712" y2="245" marker-end="url(#mk)"/><line x1="674" y1="305" x2="712" y2="305" marker-end="url(#mk)"/><line x1="674" y1="365" x2="712" y2="365" marker-end="url(#mk)"/></svg><div class="si" style="left:0px;top:40px">0</div><div class="sl nul" data-id="rhos0" style="left:44px;top:40px"></div><div class="si" style="left:0px;top:100px">1</div><div class="sl nul" data-id="rhos1" style="left:44px;top:100px"></div><div class="si" style="left:0px;top:160px">2</div><div class="sl nul" data-id="rhos2" style="left:44px;top:160px"></div><div class="si" style="left:560px;top:40px">0</div><div class="sl nul" data-id="rhvs0" style="left:604px;top:40px"></div><div class="si" style="left:560px;top:100px">1</div><div class="sl nul" data-id="rhvs1" style="left:604px;top:100px"></div><div class="si" style="left:560px;top:160px">2</div><div class="sl nul" data-id="rhvs2" style="left:604px;top:160px"></div><div class="si" style="left:560px;top:220px">3</div><div class="sl" data-id="rhvs3" style="left:604px;top:220px"></div><div class="cl" data-id="rhnnMika" style="left:714px;top:220px">Mika</div><div class="si" style="left:560px;top:280px">4</div><div class="sl" data-id="rhvs4" style="left:604px;top:280px"></div><div class="cl n" data-id="rhnnPera" style="left:714px;top:280px">Pera</div><div class="si" style="left:560px;top:340px">5</div><div class="sl" data-id="rhvs5" style="left:604px;top:340px"></div><div class="cl" data-id="rhnnAna" style="left:714px;top:340px">Ana</div><div class="si" style="left:560px;top:400px">6</div><div class="sl nul" data-id="rhvs6" style="left:604px;top:400px"></div><div class="ttl" style="left:40px;top:0px">stara tabela, m = 3</div><div class="ttl" style="left:604px;top:0px">nova tabela, m = 7</div></div>
+
+<div class="tekst-k"><p>Pera: $H \bmod 7 = 4$.</p><p>Duplikati se ne proveravaju: po invarijanti su svi ključevi različiti.</p></div>
+
+---
+
+<!-- [66] Proširivanje -->
+<!-- .slide: data-auto-animate -->
+## Proširivanje: 3 → 7 slotova
+
+<div class="lan" data-id="rhf" style="width:1180px;height:470px;"><svg class="iv" width="1180" height="470" viewBox="0 0 1180 470"><line x1="674" y1="245" x2="712" y2="245" marker-end="url(#mk)"/><line x1="674" y1="305" x2="712" y2="305" marker-end="url(#mk)"/><line x1="674" y1="365" x2="712" y2="365" marker-end="url(#mk)"/></svg><div class="si" style="left:560px;top:40px">0</div><div class="sl nul" data-id="rhvs0" style="left:604px;top:40px"></div><div class="si" style="left:560px;top:100px">1</div><div class="sl nul" data-id="rhvs1" style="left:604px;top:100px"></div><div class="si" style="left:560px;top:160px">2</div><div class="sl nul" data-id="rhvs2" style="left:604px;top:160px"></div><div class="si" style="left:560px;top:220px">3</div><div class="sl" data-id="rhvs3" style="left:604px;top:220px"></div><div class="cl" data-id="rhnnMika" style="left:714px;top:220px">Mika</div><div class="si" style="left:560px;top:280px">4</div><div class="sl" data-id="rhvs4" style="left:604px;top:280px"></div><div class="cl" data-id="rhnnPera" style="left:714px;top:280px">Pera</div><div class="si" style="left:560px;top:340px">5</div><div class="sl" data-id="rhvs5" style="left:604px;top:340px"></div><div class="cl" data-id="rhnnAna" style="left:714px;top:340px">Ana</div><div class="si" style="left:560px;top:400px">6</div><div class="sl nul" data-id="rhvs6" style="left:604px;top:400px"></div><div class="ttl" style="left:604px;top:0px">nova tabela, m = 7</div></div>
+
+<div class="tekst-k"><p>Stari niz pokazivača se oslobađa.</p><p><code>velicina_</code> se ne menja. Perin i Mikin ključ sada su u različitim lancima.</p></div>
+
+---
+
+<!-- [67] Proširivanje -->
+<!-- .slide: data-auto-animate -->
+## Proširivanje: 3 → 7 slotova
+
+<div class="lan" data-id="rhf" style="width:1180px;height:470px;"><svg class="iv" width="1180" height="470" viewBox="0 0 1180 470"><line x1="674" y1="245" x2="712" y2="245" marker-end="url(#mk)"/><line x1="674" y1="305" x2="712" y2="305" marker-end="url(#mk)"/><line x1="674" y1="365" x2="712" y2="365" marker-end="url(#mk)"/><line x1="850" y1="365" x2="888" y2="365" marker-end="url(#mk)"/></svg><div class="si" style="left:560px;top:40px">0</div><div class="sl nul" data-id="rhvs0" style="left:604px;top:40px"></div><div class="si" style="left:560px;top:100px">1</div><div class="sl nul" data-id="rhvs1" style="left:604px;top:100px"></div><div class="si" style="left:560px;top:160px">2</div><div class="sl nul" data-id="rhvs2" style="left:604px;top:160px"></div><div class="si" style="left:560px;top:220px">3</div><div class="sl" data-id="rhvs3" style="left:604px;top:220px"></div><div class="cl" data-id="rhnnMika" style="left:714px;top:220px">Mika</div><div class="si" style="left:560px;top:280px">4</div><div class="sl" data-id="rhvs4" style="left:604px;top:280px"></div><div class="cl" data-id="rhnnPera" style="left:714px;top:280px">Pera</div><div class="si" style="left:560px;top:340px">5</div><div class="sl" data-id="rhvs5" style="left:604px;top:340px"></div><div class="cl n" data-id="rhnnJovana" style="left:714px;top:340px">Jovana</div><div class="cl" data-id="rhnnAna" style="left:890px;top:340px">Ana</div><div class="si" style="left:560px;top:400px">6</div><div class="sl nul" data-id="rhvs6" style="left:604px;top:400px"></div><div class="ttl" style="left:604px;top:0px">nova tabela, m = 7</div></div>
+
+<div class="tekst-k"><p>Tek sada se umeće Jovana: $H \bmod 7 = 5$.</p><p>Indeks za Jovanu računa se u <b>novoj</b> tabeli.</p></div>
+
+---
+
+<!-- [68] prosiri -->
+<!-- .slide: class="mali" -->
+## `prosiri`
+
+```cpp [4-5|10|11|13-15|19-21]
+template <typename K, typename V>
+void HesTabela<K, V>::prosiri()
+{
+    std::size_t novi_broj_slotova = 2 * broj_slotova_ + 1;
+    Cvor** novi_slotovi = new Cvor*[novi_broj_slotova]{};
+
+    for (std::size_t i = 0; i < broj_slotova_; ++i) {
+        Cvor* p = slotovi_[i];
+        while (p != nullptr) {
+            Cvor* sledeci = p->sledeci;
+            std::size_t j = std::hash<K>{}(p->kljuc) % novi_broj_slotova;
+
+            p->sledeci = novi_slotovi[j];
+            novi_slotovi[j] = p;
+            p = sledeci;
+        }
+    }
+
+    delete[] slotovi_;
+    slotovi_ = novi_slotovi;
+    broj_slotova_ = novi_broj_slotova;
+}
+```
+
+<p class="sitno">$2m + 1$ je neparan, pa nikad stepen dvojke. Biblioteke biraju proste brojeve.</p>
+
+---
+
+<!-- [69] Dopisujemo -->
+<span class="oznaka p">Dopisujemo</span>
+
+## `umetni` sa proširivanjem ($\alpha_{\max} = 1$)
+
+Posle petlje (ključ ne postoji), pre pravljenja čvora:
+
+```cpp
+if (velicina_ == broj_slotova_) {
+    prosiri();
+    i = indeks(kljuc);
+}
+```
+
+- `prosiri` je privatna funkcija klase.
+- Provera „1000 ključeva: tabela je proširena” sada prolazi.
+
+---
+
+<!-- [72] Složenost proširivanja -->
+## Koliko košta proširivanje
+
+- Novi niz i premestanje svih čvorova $O(m + n)$. 
+- Broj slotova raste geometrijski — ista analiza kao kod dinamičkog niza (glava 3): $N$ umetanja ukupno $O(N)$.
+
+<div class="okvir">Umetanje: očekivano <b>amortizovano</b> $O(1)$.</div>
+
+Ograničeno $\alpha$ **ne garantuje** kratke lance: ako $H$ svim ključevima daje istu vrednost, svi su u jednom lancu, za svako $m$.
+
+---
+
+<!-- [73] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+```cpp
+struct LosaHes {
+    std::size_t operator()(int x) const { return 42; }
+};
+std::unordered_set<int, LosaHes> s;
+```
+
+U `s` se umeće $n$ različitih celih brojeva. Koliko **ukupno** traje svih $n$ umetanja?
+
+<ul class="opcije">
+<li><b>A</b>$O(n)$ — proširivanje drži $\alpha \le 1$</li><li><b>B</b>$O(n \log n)$</li><li><b>C</b>$O(n^2)$</li><li><b>D</b>ne prevodi se</li>
+</ul>
+
+---
+
+<!-- [74] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">C</span> — $O(n^2)$.
+
+- Svi ključevi imaju istu heš-vrednost → isti slot, za svako $m$ → jedan lanac.
+- $i$-to umetanje proverava da li ključ već postoji: prolazi lanac dužine $i - 1$. Zbir: $\approx n^2/2$.
+- **A**: proširivanje smanjuje **prosečnu** dužinu lanca, ali ovde su svi ostali lanci prazni.
+- **D**: prevodi se — `x` se ne koristi, ali to je samo upozorenje.
+
+---
+
+<!-- [75] std::unordered_map -->
+## `std::unordered_set` i `std::unordered_map`
+
+Zaglavlja `<unordered_set>`, `<unordered_map>`. Standard ne propisuje kako se rešavaju kolizije, ali propisuje složenosti. Uobičajene biblioteke (i g++) koriste **ulančavanje**.
+
+| operacija | funkcije | prosečno | najgore |
+| --- | --- | :---: | :---: |
+| pretraga | `find`, `count`, `contains`* | $O(1)$ | $O(n)$ |
+| umetanje | `insert`, `emplace`, `insert_or_assign` | $O(1)$ | $O(n)$ |
+| brisanje | `erase` | $O(1)$ | $O(n)$ |
+| vrednost u mapi | `at`, `operator[]` | $O(1)$ | $O(n)$ |
+
+<p class="sitno">* <code>contains</code> od C++20. Za umetanje: amortizovano (uključuje proširivanje).</p>
+
+---
+
+<!-- [76] Pogled u tabelu -->
+## Pogled u tabelu
+
+| funkcija | značenje |
+| --- | --- |
+| `bucket_count()` | broj slotova $m$ |
+| `bucket(k)` | slot ključa `k` |
+| `bucket_size(i)` | dužina lanca u slotu `i` |
+| `load_factor()` | $\alpha = n/m$ |
+| `max_load_factor()` | $\alpha_{\max}$, podrazumevano **1** |
+| `rehash(m)` | bar `m` slotova |
+| `reserve(n)` | mesta za bar `n` elemenata bez proširivanja |
+
+---
+
+<!-- [79] Sopstvena heš-funkcija -->
+## Sopstvena heš-funkcija
+
+Podrazumevano: `std::hash<K>`. Drugu funkciju zadajemo kao **funkcijski objekat**, treći parametar šablona:
+
+```cpp
+struct HesNiske {
+    std::size_t operator()(const std::string& s) const
+    { return hes_niske(s); }
+};
+
+std::unordered_map<std::string, int, HesNiske> broj_pojavljivanja;
+```
+
+- Funkcija mora biti determinisana i saglasna sa `==`: jednaki ključevi → ista heš-vrednost.
+- Kao `LosaHes` malopre: loša funkcija ne kvari tačnost, ali uništava brzinu.
+
+---
+
+<!-- [80] Blok 2 ukratko -->
+## Blok 2 — ukratko
+
+- **Ulančavanje**: niz pokazivača na lance; umetanje na početak lanca, $O(1 + \ell)$ po operaciji.
+- **Faktor opterećenja** $\alpha = n/m$ = prosečna dužina lanca; očekivano $O(1 + \alpha)$.
+- **Proširivanje**: $m \to 2m + 1$, svi čvorovi se **ponovo heširaju** i samo prevezuju; amortizovano $O(1)$.
+- Posle `prosiri()` indeks se računa ponovo.
+- Isti heš za sve ključeve: $O(n)$ po operaciji, i proširivanje ne pomaže.
+- `std::unordered_map`: ulančavanje, $\alpha_{\max} = 1$, `reserve`, sopstvena heš-funkcija.
+
+<p class="sitno">U knjizi: „Odvojeno ulančavanje”, „Faktor opterećenja i proširivanje”, „Heš-tabele u standardnoj biblioteci”.</p>
+
+---
+
+<!-- [81] Plan -->
+## Plan
+
+<ol class="mapa">
+<li class="gotovo">1. Ideja heširanja i heš-funkcija</li>
+<li class="gotovo">2. Odvojeno ulančavanje, proširivanje, <code>std::unordered_map</code></li>
+<li class="sad">3. Otvoreno adresiranje</li>
+</ol>
+
+---
+
+<!-- [82] Otvoreno adresiranje -->
+## Otvoreno adresiranje (eng. *open addressing*)
+
+Sve u **jednom nizu**: svaki slot sadrži najviše jedan element. Nema lista, nema alokacije po elementu.
+
+Ako je slot $h(k)$ zauzet, traži se drugi, po unapred zadatom **nizu ispitivanja** (eng. *probe sequence*):
+
+<div class="f">$$p_0(k) = h(k),\; p_1(k),\; \dots,\; p_{m-1}(k)$$</div>
+
+Isti niz koriste umetanje, pretraga i brisanje. Posledica: $n \le m$, tj. $\alpha \le 1$.
+
+**Linearno ispitivanje** (eng. *linear probing*): sledeći slot, pa naredni, kružno.
+
+<div class="f">$$p_i(k) = (h(k) + i) \bmod m$$</div>
+
+---
+
+<!-- [83] Linearno ispitivanje -->
+<!-- .slide: data-auto-animate -->
+## Linearno ispitivanje: $m = 7$, $h(k) = k \bmod 7$
+
+<div class="niz ht"><span class="c x" data-i="0" data-id="oa0"></span><span class="c x" data-i="1" data-id="oa1"></span><span class="c x" data-i="2" data-id="oa2"></span><span class="c n" data-i="3" data-id="oa3">Mika</span><span class="c n" data-i="4" data-id="oa4">Pera</span><span class="c n" data-i="5" data-id="oa5">Ana</span><span class="c x" data-i="6" data-id="oa6"></span></div>
+
+<div class="tekst-k"><p>Pera → 4, Mika → 3, Ana → 5: bez kolizija.</p><p></p></div>
+
+---
+
+<!-- [84] Linearno ispitivanje -->
+<!-- .slide: data-auto-animate -->
+## Linearno ispitivanje: $m = 7$, $h(k) = k \bmod 7$
+
+<div class="niz ht"><span class="c x" data-i="0" data-id="oa0"></span><span class="c x" data-i="1" data-id="oa1"></span><span class="c x" data-i="2" data-id="oa2"></span><span class="c " data-i="3" data-id="oa3">Mika</span><span class="c " data-i="4" data-id="oa4">Pera</span><span class="c hi" data-i="5" data-g="1." data-id="oa5">Ana</span><span class="c x" data-i="6" data-id="oa6"></span></div>
+
+<div class="tekst-k"><p><code>umetni(Jovana)</code>: $h = 5$. Slot 5 je zauzet (Ana).</p><p></p></div>
+
+---
+
+<!-- [85] Linearno ispitivanje -->
+<!-- .slide: data-auto-animate -->
+## Linearno ispitivanje: $m = 7$, $h(k) = k \bmod 7$
+
+<div class="niz ht"><span class="c x" data-i="0" data-id="oa0"></span><span class="c x" data-i="1" data-id="oa1"></span><span class="c x" data-i="2" data-id="oa2"></span><span class="c " data-i="3" data-id="oa3">Mika</span><span class="c " data-i="4" data-id="oa4">Pera</span><span class="c hi" data-i="5" data-g="1." data-id="oa5">Ana</span><span class="c n" data-i="6" data-g="2." data-id="oa6">Jovana</span></div>
+
+<div class="tekst-k"><p>Sledeći slot, 6, slobodan je: Jovana ide tu.</p><p></p></div>
+
+---
+
+<!-- [86] Linearno ispitivanje -->
+<!-- .slide: data-auto-animate -->
+## Linearno ispitivanje: $m = 7$, $h(k) = k \bmod 7$
+
+<div class="niz ht"><span class="c x" data-i="0" data-id="oa0"></span><span class="c x" data-i="1" data-id="oa1"></span><span class="c x" data-i="2" data-id="oa2"></span><span class="c " data-i="3" data-id="oa3">Mika</span><span class="c " data-i="4" data-id="oa4">Pera</span><span class="c hi" data-i="5" data-g="1." data-id="oa5">Ana</span><span class="c " data-i="6" data-id="oa6">Jovana</span></div>
+
+<div class="tekst-k"><p><code>umetni(Marko)</code>: i njegov JMBG daje $h = 5$. Zauzet.</p><p></p></div>
+
+---
+
+<!-- [87] Linearno ispitivanje -->
+<!-- .slide: data-auto-animate -->
+## Linearno ispitivanje: $m = 7$, $h(k) = k \bmod 7$
+
+<div class="niz ht"><span class="c x" data-i="0" data-id="oa0"></span><span class="c x" data-i="1" data-id="oa1"></span><span class="c x" data-i="2" data-id="oa2"></span><span class="c " data-i="3" data-id="oa3">Mika</span><span class="c " data-i="4" data-id="oa4">Pera</span><span class="c hi" data-i="5" data-g="1." data-id="oa5">Ana</span><span class="c hi" data-i="6" data-g="2." data-id="oa6">Jovana</span></div>
+
+<div class="tekst-k"><p>Slot 6: zauzet (Jovana).</p><p></p></div>
+
+---
+
+<!-- [88] Linearno ispitivanje -->
+<!-- .slide: data-auto-animate -->
+## Linearno ispitivanje: $m = 7$, $h(k) = k \bmod 7$
+
+<div class="niz ht"><span class="c n" data-i="0" data-g="3." data-id="oa0">Marko</span><span class="c x" data-i="1" data-id="oa1"></span><span class="c x" data-i="2" data-id="oa2"></span><span class="c " data-i="3" data-id="oa3">Mika</span><span class="c " data-i="4" data-id="oa4">Pera</span><span class="c hi" data-i="5" data-g="1." data-id="oa5">Ana</span><span class="c hi" data-i="6" data-g="2." data-id="oa6">Jovana</span></div>
+
+<div class="tekst-k"><p>Posle poslednjeg slota — od početka. Slot 0 je slobodan.</p><p>Markov niz ispitivanja: 5, 6, 0, 1, 2, 3, 4.</p></div>
+
+---
+
+<!-- [89] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+<div class="niz ht"><span class="c " data-i="0" data-id="oa0">Marko</span><span class="c x" data-i="1" data-id="oa1"></span><span class="c x" data-i="2" data-id="oa2"></span><span class="c " data-i="3" data-id="oa3">Mika</span><span class="c " data-i="4" data-id="oa4">Pera</span><span class="c " data-i="5" data-id="oa5">Ana</span><span class="c " data-i="6" data-id="oa6">Jovana</span></div>
+
+Sledeći ključ ima $h = 3$. U koji slot dolazi?
+
+<ul class="opcije">
+<li><b>A</b>3</li><li><b>B</b>4</li><li><b>C</b>1</li><li><b>D</b>2</li>
+</ul>
+
+---
+
+<!-- [90] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">C</span> — slot 1, posle **šest** ispitivanja.
+
+<div class="niz ht"><span class="c hi" data-i="0" data-g="5." data-id="oa0">Marko</span><span class="c n" data-i="1" data-g="6." data-id="oa1">novi</span><span class="c x" data-i="2" data-id="oa2"></span><span class="c hi" data-i="3" data-g="1." data-id="oa3">Mika</span><span class="c hi" data-i="4" data-g="2." data-id="oa4">Pera</span><span class="c hi" data-i="5" data-g="3." data-id="oa5">Ana</span><span class="c hi" data-i="6" data-g="4." data-id="oa6">Jovana</span></div>
+
+- Slotovi 3, 4, 5, 6, 0 čine jedan **blok** zauzetih (kružno). Ključ koji padne bilo gde u blok putuje do kraja bloka.
+- **D**: preskočen je slot 1 — ispituje se baš svaki sledeći.
+
+---
+
+<!-- [91] Konstantan korak -->
+## Konstantan korak $c$: $p_i(k) = (h(k) + i \cdot c) \bmod m$
+
+<div class="niz uz"><span class="c hi" data-i="0" data-g="4."></span><span class="c r" data-i="1"></span><span class="c hi" data-i="2" data-g="5."></span><span class="c r" data-i="3"></span><span class="c hi" data-i="4" data-g="1."></span><span class="c r" data-i="5"></span><span class="c hi" data-i="6" data-g="2."></span><span class="c r" data-i="7"></span><span class="c hi" data-i="8" data-g="3."></span><span class="c r" data-i="9"></span></div>
+
+<div class="tekst-k"><p>$m = 10$, $c = 2$, $h(k) = 4$: ispituju se samo slotovi 4, 6, 8, 0, 2 — i onda opet 4.</p><p>Neparni slotovi (šrafirano) su nedostižni: umetanje može da ne uspe iako ima slobodnih slotova.</p></div>
+
+<div class="okvir">Niz ispitivanja obilazi sve slotove ako i samo ako su $c$ i $m$ uzajamno prosti.</div>
+
+---
+
+<!-- [92] Pretraga (OA) -->
+## Pretraga
+
+Ako se dosad samo umetalo, svaki element je u **prvom slobodnom** slotu svog niza ispitivanja:
+
+<div class="okvir"><b>Invarijanta.</b> Ako je element sa ključem $k$ u slotu $p_j(k)$, nijedan od slotova $p_0(k), \dots, p_{j-1}(k)$ nije prazan.</div>
+
+Pretraga ide istim nizom:
+
+- naišli smo na ključ $k$ — **nađen** (Marko: 5, 6, 0, kao pri umetanju);
+- naišli smo na **prazan** slot — ključa **sigurno nema**: da je dalje u nizu, invarijanta ne bi važila.
+
+<div class="niz ht"><span class="c g" data-i="0" data-g="3." data-id="oa0">Marko</span><span class="c x" data-i="1" data-id="oa1"></span><span class="c x" data-i="2" data-id="oa2"></span><span class="c " data-i="3" data-id="oa3">Mika</span><span class="c " data-i="4" data-id="oa4">Pera</span><span class="c hi" data-i="5" data-g="1." data-id="oa5">Ana</span><span class="c hi" data-i="6" data-g="2." data-id="oa6">Jovana</span></div>
+
+---
+
+<!-- [93] Neuspešna pretraga -->
+<!-- .slide: data-auto-animate -->
+## Neuspešna pretraga
+
+<div class="niz ht"><span class="c " data-i="0" data-id="oa0">Marko</span><span class="c x" data-i="1" data-id="oa1"></span><span class="c x" data-i="2" data-id="oa2"></span><span class="c " data-i="3" data-id="oa3">Mika</span><span class="c " data-i="4" data-id="oa4">Pera</span><span class="c " data-i="5" data-id="oa5">Ana</span><span class="c hi" data-i="6" data-g="1." data-id="oa6">Jovana</span></div>
+
+<div class="tekst-k"><p>Ključ koji <b>nije</b> u tabeli, $h = 6$. Slot 6: Jovana — nije on.</p></div>
+
+---
+
+<!-- [94] Neuspešna pretraga -->
+<!-- .slide: data-auto-animate -->
+## Neuspešna pretraga
+
+<div class="niz ht"><span class="c hi" data-i="0" data-g="2." data-id="oa0">Marko</span><span class="c x" data-i="1" data-id="oa1"></span><span class="c x" data-i="2" data-id="oa2"></span><span class="c " data-i="3" data-id="oa3">Mika</span><span class="c " data-i="4" data-id="oa4">Pera</span><span class="c " data-i="5" data-id="oa5">Ana</span><span class="c hi" data-i="6" data-g="1." data-id="oa6">Jovana</span></div>
+
+<div class="tekst-k"><p>Slot 0: Marko — nije on.</p></div>
+
+---
+
+<!-- [95] Neuspešna pretraga -->
+<!-- .slide: data-auto-animate -->
+## Neuspešna pretraga
+
+<div class="niz ht"><span class="c hi" data-i="0" data-g="2." data-id="oa0">Marko</span><span class="c x hi" data-i="1" data-g="3." data-id="oa1"></span><span class="c x" data-i="2" data-id="oa2"></span><span class="c " data-i="3" data-id="oa3">Mika</span><span class="c " data-i="4" data-id="oa4">Pera</span><span class="c " data-i="5" data-id="oa5">Ana</span><span class="c hi" data-i="6" data-g="1." data-id="oa6">Jovana</span></div>
+
+<div class="tekst-k"><p>Slot 1: <b>prazan</b> → kraj, ključa nema. Tri ispitivanja.</p></div>
+
+---
+
+<!-- [96] Brisanje: prvi pokušaj -->
+<!-- .slide: data-auto-animate -->
+## Brisanje: prvi pokušaj
+
+<div class="niz ht"><span class="c " data-i="0" data-id="oa0">Marko</span><span class="c x" data-i="1" data-id="oa1"></span><span class="c x" data-i="2" data-id="oa2"></span><span class="c " data-i="3" data-id="oa3">Mika</span><span class="c " data-i="4" data-id="oa4">Pera</span><span class="c " data-i="5" data-id="oa5">Ana</span><span class="c bad" data-i="6" data-id="oa6">Jovana</span></div>
+
+<div class="tekst-k"><p><code>obrisi(Jovana)</code>: ispitujemo 5, 6 — nađena u slotu 6.</p><p>Najjednostavnije: slot 6 označimo kao <b>prazan</b>.</p></div>
+
+---
+
+<!-- [97] Brisanje: prvi pokušaj -->
+<!-- .slide: data-auto-animate -->
+## Brisanje: prvi pokušaj
+
+<div class="niz ht"><span class="c " data-i="0" data-id="oa0">Marko</span><span class="c x" data-i="1" data-id="oa1"></span><span class="c x" data-i="2" data-id="oa2"></span><span class="c " data-i="3" data-id="oa3">Mika</span><span class="c " data-i="4" data-id="oa4">Pera</span><span class="c " data-i="5" data-id="oa5">Ana</span><span class="c x" data-i="6" data-id="oa6"></span></div>
+
+<div class="tekst-k"><p>Slot 6 je prazan. Jovane više nema.</p></div>
+
+---
+
+<!-- [98] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+<div class="niz ht"><span class="c " data-i="0" data-id="oa0">Marko</span><span class="c x" data-i="1" data-id="oa1"></span><span class="c x" data-i="2" data-id="oa2"></span><span class="c " data-i="3" data-id="oa3">Mika</span><span class="c " data-i="4" data-id="oa4">Pera</span><span class="c " data-i="5" data-id="oa5">Ana</span><span class="c x" data-i="6" data-id="oa6"></span></div>
+
+Posle ovakvog brisanja Jovane: šta vraća `pronadji(Marko)`?
+
+<ul class="opcije">
+<li><b>A</b>pokazivač na Marka u slotu 0</li><li><b>B</b><code>nullptr</code></li><li><b>C</b>program pada</li><li><b>D</b>pokazivač na slot 6</li>
+</ul>
+
+---
+
+<!-- [99] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">B</span> — Marko je u tabeli, ali ga pretraga **ne nalazi**.
+
+<div class="niz ht"><span class="c l" data-i="0" data-id="oa0">Marko</span><span class="c x" data-i="1" data-id="oa1"></span><span class="c x" data-i="2" data-id="oa2"></span><span class="c " data-i="3" data-id="oa3">Mika</span><span class="c " data-i="4" data-id="oa4">Pera</span><span class="c hi" data-i="5" data-g="1." data-id="oa5">Ana</span><span class="c x bad" data-i="6" data-g="2. kraj" data-id="oa6"></span></div>
+
+- Niz ispitivanja za Marka: 5 (Ana), 6 — **prazan** → „ključa nema”.
+- Pri umetanju Marka slot 6 je bio zauzet: preko njega se stiglo do slota 0. Brisanjem je **invarijanta narušena**.
+
+---
+
+<!-- [100] Mrtav slot -->
+<!-- .slide: data-auto-animate -->
+## Mrtav slot (eng. *tombstone*)
+
+<div class="niz ht"><span class="c " data-i="0" data-id="oa0">Marko</span><span class="c x" data-i="1" data-id="oa1"></span><span class="c x" data-i="2" data-id="oa2"></span><span class="c " data-i="3" data-id="oa3">Mika</span><span class="c " data-i="4" data-id="oa4">Pera</span><span class="c " data-i="5" data-id="oa5">Ana</span><span class="c m hi" data-i="6" data-id="oa6">Jovana</span></div>
+
+Posle brisanja slot nije prazan, nego **mrtav**. Tri stanja slota:
+
+| stanje | pretraga | umetanje |
+| --- | --- | --- |
+| prazan | **staje**: ključa nema | može ovde |
+| zauzet | poredi ključ, pa dalje | ne može |
+| mrtav | **nastavlja** dalje | može ovde (uz oprez) |
+
+<p class="sitno">Na slikama: mrtav slot je šrafiran, a ključ precrtan — ključ i vrednost ostaju u nizu, samo se ne računaju.</p>
+
+---
+
+<!-- [101] Pretraga preko mrtvog slota -->
+<!-- .slide: data-auto-animate -->
+## Pretraga preko mrtvog slota
+
+<div class="niz ht"><span class="c " data-i="0" data-id="oa0">Marko</span><span class="c x" data-i="1" data-id="oa1"></span><span class="c x" data-i="2" data-id="oa2"></span><span class="c " data-i="3" data-id="oa3">Mika</span><span class="c " data-i="4" data-id="oa4">Pera</span><span class="c hi" data-i="5" data-g="1." data-id="oa5">Ana</span><span class="c m hi" data-i="6" data-g="2." data-id="oa6">Jovana</span></div>
+
+<div class="tekst-k"><p><code>pronadji(Marko)</code>: slot 5 — Ana; slot 6 — <b>mrtav</b>, nastavljamo.</p></div>
+
+---
+
+<!-- [102] Pretraga preko mrtvog slota -->
+<!-- .slide: data-auto-animate -->
+## Pretraga preko mrtvog slota
+
+<div class="niz ht"><span class="c g" data-i="0" data-g="3." data-id="oa0">Marko</span><span class="c x" data-i="1" data-id="oa1"></span><span class="c x" data-i="2" data-id="oa2"></span><span class="c " data-i="3" data-id="oa3">Mika</span><span class="c " data-i="4" data-id="oa4">Pera</span><span class="c hi" data-i="5" data-g="1." data-id="oa5">Ana</span><span class="c m hi" data-i="6" data-g="2." data-id="oa6">Jovana</span></div>
+
+<div class="tekst-k"><p>Slot 0: Marko — nađen. Invarijanta: pre elementa nema <b>praznih</b> slotova (mrtvi smeju).</p></div>
+
+---
+
+<!-- [103] Reprezentacija (OA) -->
+<!-- .slide: class="mali" -->
+## Reprezentacija: `HesTabelaOA<K, V>`
+
+```cpp [4|6-10|12-15]
+template <typename K, typename V>
+class HesTabelaOA {
+private:
+    enum class Stanje { prazan, zauzet, mrtav };
+
+    struct Slot {
+        K kljuc;
+        V vrednost;
+        Stanje stanje = Stanje::prazan;
+    };
+
+    Slot* slotovi_;
+    std::size_t broj_slotova_;
+    std::size_t velicina_ = 0;
+    std::size_t broj_mrtvih_ = 0;
+```
+
+- `enum class`: nabrojivi tip sa tri imenovane vrednosti, `Stanje::prazan` itd.
+- Konstruktor: `slotovi_ = new Slot[m];` — svi slotovi prazni. Destruktor: `delete[] slotovi_;`.
+
+---
+
+<!-- [104] pronadji (OA) -->
+<!-- .slide: class="mali" -->
+## `pronadji` (linearno, korak 1)
+
+```cpp [4|6-7|9-10|12-13|16]
+template <typename K, typename V>
+V* HesTabelaOA<K, V>::pronadji(const K& kljuc)
+{
+    std::size_t h = indeks(kljuc);
+
+    for (std::size_t i = 0; i < broj_slotova_; ++i) {
+        Slot& s = slotovi_[(h + i) % broj_slotova_];
+
+        if (s.stanje == Stanje::prazan)
+            return nullptr;
+
+        if (s.stanje == Stanje::zauzet && s.kljuc == kljuc)
+            return &s.vrednost;
+    }
+
+    return nullptr;
+}
+```
+
+<p class="sitno">Mrtav slot: nijedan <code>if</code> nije ispunjen — ide se dalje. Najviše $m$ koraka: završava se i kad nema nijednog praznog slota.</p>
+
+---
+
+<!-- [105] obrisi (OA) -->
+## `obrisi`: isto kao `pronadji`, osim
+
+```cpp
+if (s.stanje == Stanje::zauzet && s.kljuc == kljuc) {
+    s.stanje = Stanje::mrtav;
+    --velicina_;
+    ++broj_mrtvih_;
+    return true;
+}
+```
+
+- **Logičko** brisanje: `kljuc` i `vrednost` ostaju, samo se stanje menja.
+- Za prazan slot vraća `false`, kao i kad prođe svih $m$ slotova.
+
+---
+
+<!-- [106] Umetanje posle brisanja -->
+<!-- .slide: data-auto-animate -->
+## Umetanje posle brisanja: zamka
+
+<div class="niz ht"><span class="c " data-i="0" data-id="oa0">Marko</span><span class="c x" data-i="1" data-id="oa1"></span><span class="c x" data-i="2" data-id="oa2"></span><span class="c " data-i="3" data-id="oa3">Mika</span><span class="c " data-i="4" data-id="oa4">Pera</span><span class="c hi" data-i="5" data-g="1." data-id="oa5">Ana</span><span class="c m" data-i="6" data-id="oa6">Jovana</span></div>
+
+<div class="tekst-k"><p>Jovana je obrisana. Sada <code>umetni(Marko, "Marko M.")</code> — Marko <b>već postoji</b>, treba mu promeniti vrednost.</p><p>Ideja: mrtav slot sme da se koristi, pa upišimo u <b>prvi</b> mrtav ili prazan slot. Slot 5: zauzet.</p></div>
+
+---
+
+<!-- [107] Umetanje posle brisanja -->
+<!-- .slide: data-auto-animate -->
+## Umetanje posle brisanja: zamka
+
+<div class="niz ht"><span class="c bad" data-i="0" data-id="oa0">Marko</span><span class="c x" data-i="1" data-id="oa1"></span><span class="c x" data-i="2" data-id="oa2"></span><span class="c " data-i="3" data-id="oa3">Mika</span><span class="c " data-i="4" data-id="oa4">Pera</span><span class="c hi" data-i="5" data-g="1." data-id="oa5">Ana</span><span class="c bad" data-i="6" data-g="2." data-id="oa6">Marko M.</span></div>
+
+<div class="tekst-k"><p>Slot 6 je mrtav — upisujemo tu. Sada u tabeli postoje <b>dva</b> Marka.</p><p>Mapa ne sme da ima isti ključ dvaput: <code>velicina_</code> je pogrešna, a posle <code>obrisi(Marko)</code> stari Marko „oživi”.</p></div>
+
+---
+
+<!-- [108] Umetanje ispravno -->
+<!-- .slide: data-auto-animate -->
+## Umetanje: ispravno
+
+<div class="niz ht"><span class="c " data-i="0" data-id="oa0">Marko</span><span class="c x" data-i="1" data-id="oa1"></span><span class="c x" data-i="2" data-id="oa2"></span><span class="c " data-i="3" data-id="oa3">Mika</span><span class="c " data-i="4" data-id="oa4">Pera</span><span class="c hi" data-i="5" data-g="1." data-id="oa5">Ana</span><span class="c m hi" data-i="6" data-g="2. zapamti" data-id="oa6">Jovana</span></div>
+
+<div class="tekst-k"><p>Mrtav slot 6: <b>pamtimo</b> ga kao kandidata, ali tražimo dalje.</p><p>Traži se dok se ne nađe ključ ili <b>prazan</b> slot.</p></div>
+
+---
+
+<!-- [109] Umetanje ispravno -->
+<!-- .slide: data-auto-animate -->
+## Umetanje: ispravno
+
+<div class="niz ht"><span class="c g" data-i="0" data-g="3." data-id="oa0">Marko M.</span><span class="c x" data-i="1" data-id="oa1"></span><span class="c x" data-i="2" data-id="oa2"></span><span class="c " data-i="3" data-id="oa3">Mika</span><span class="c " data-i="4" data-id="oa4">Pera</span><span class="c hi" data-i="5" data-g="1." data-id="oa5">Ana</span><span class="c m hi" data-i="6" data-g="2. zapamti" data-id="oa6">Jovana</span></div>
+
+<div class="tekst-k"><p>Slot 0: Marko — samo mu se menja vrednost. Zapamćen slot nije potreban.</p><p>Da ključa nije bilo: novi element ide u <b>zapamćen</b> mrtav slot (ako ga je bilo), inače u nađeni prazan. Tada <code>--broj_mrtvih_</code>, <code>++velicina_</code>.</p></div>
+
+---
+
+<!-- [110] Pišemo zajedno -->
+<span class="oznaka p">Pišemo zajedno</span>
+
+## `HesTabelaOA::umetni` (fajl `demo_10.cpp`)
+
+```cpp
+template <typename K, typename V>
+void HesTabelaOA<K, V>::umetni(const K& kljuc, const V& vrednost)
+{
+    // TODO
+}
+```
+
+---
+
+<!-- [111] umetni (OA) -->
+<!-- .slide: class="mali" -->
+## `umetni` sa mrtvim slotovima
+
+<div style="font-size:0.88em">
+
+```cpp [4-5|9-12|13-14|15-16|18-22]
+template <typename K, typename V>
+void HesTabelaOA<K, V>::umetni(const K& kljuc, const V& vrednost)
+{
+    std::size_t h = indeks(kljuc);
+    Slot* mrtav = nullptr;      // prvi mrtav slot na putu
+    Slot* prazan = nullptr;     // prazan slot na kome se staje
+
+    for (std::size_t i = 0; i < broj_slotova_; ++i) {
+        Slot& s = slotovi_[(h + i) % broj_slotova_];
+
+        if (s.stanje == Stanje::prazan) {
+            prazan = &s;
+            break;
+        }
+        if (s.stanje == Stanje::mrtav) {
+            if (mrtav == nullptr)
+                mrtav = &s;
+        } else if (s.kljuc == kljuc) {   // zauzet, isti kljuc
+            s.vrednost = vrednost;
+            return;
+        }
+    }
+
+    // kljuca nema: prvi mrtav slot, ako ga je bilo, inace prazan
+    Slot* mesto = (mrtav != nullptr) ? mrtav : prazan;
+    assert(mesto != nullptr);           // ni mrtvog ni praznog: tabela je puna
+    if (mesto == mrtav)
+        --broj_mrtvih_;
+    *mesto = Slot{kljuc, vrednost, Stanje::zauzet};
+    ++velicina_;
+}
+```
+
+</div>
+
+
+---
+
+<!-- [114] Mnogo mrtvih slotova -->
+## Kad se nakupe mrtvi slotovi
+
+<div class="niz uz"><span class="c m hi" data-i="0" data-g="1.">13</span><span class="c m hi" data-i="1" data-g="2.">51</span><span class="c m hi" data-i="2" data-g="3.">22</span><span class="c m hi" data-i="3" data-g="4.">73</span><span class="c m hi" data-i="4" data-g="5.">44</span><span class="c m hi" data-i="5" data-g="6.">15</span><span class="c m hi" data-i="6" data-g="7.">96</span><span class="c  hi" data-i="7" data-g="8.">57</span><span class="c m hi" data-i="8" data-g="9.">28</span><span class="c x hi" data-i="9" data-g="10."></span></div>
+
+<div class="tekst-k"><p>$m = 10$: jedan element (57), osam mrtvih, jedan prazan. $\alpha = 0{,}1$ — a neuspešna pretraga od slota 0 ispituje <b>svih 10</b>.</p></div>
+
+- Za pretragu mrtvi slotovi su kao zauzeti. Bitno je $\dfrac{n + r}{m}$ ($r$ = broj mrtvih), ne samo $\alpha$.
+- Lek: kad mrtvih bude mnogo — nova tabela **iste veličine**, u nju samo zauzeti. Svi mrtvi nestaju.
+
+<p class="sitno">Postoji i brisanje bez mrtvih slotova (eng. <i>backward-shift deletion</i>) — u knjizi.</p>
+
+---
+
+<!-- [115] Faktor opterećenja (OA) -->
+## Faktor opterećenja kod otvorenog adresiranja
+
+Idealizovano (niz ispitivanja = nasumična permutacija): prvi slot zauzet sa verovatnoćom $\alpha$, prva dva sa $\alpha^2$… Neuspešna pretraga, očekivano najviše
+
+<div class="f">$$1 + \alpha + \alpha^2 + \dots = \frac{1}{1-\alpha}$$</div>
+
+<svg class="graf" width="1100" height="330" viewBox="0 0 1100 330"><line class="mr" x1="70" y1="280.0" x2="1080" y2="280.0"/><text x="62" y="286.0" text-anchor="end">0</text><line class="mr" x1="70" y1="213.8" x2="1080" y2="213.8"/><text x="62" y="219.8" text-anchor="end">5</text><line class="mr" x1="70" y1="147.5" x2="1080" y2="147.5"/><text x="62" y="153.5" text-anchor="end">10</text><line class="mr" x1="70" y1="81.2" x2="1080" y2="81.2"/><text x="62" y="87.2" text-anchor="end">15</text><line class="mr" x1="70" y1="15.0" x2="1080" y2="15.0"/><text x="62" y="21.0" text-anchor="end">20</text><text x="70.0" y="304" text-anchor="middle">0</text><text x="272.0" y="304" text-anchor="middle">0,2</text><text x="474.0" y="304" text-anchor="middle">0,4</text><text x="676.0" y="304" text-anchor="middle">0,6</text><text x="878.0" y="304" text-anchor="middle">0,8</text><text x="1080.0" y="304" text-anchor="middle">1</text><line class="os" x1="70" y1="280" x2="1080" y2="280"/><line class="os" x1="70" y1="15" x2="70" y2="280"/><polyline points="70.0,266.8 80.1,266.6 90.2,266.5 100.3,266.3 110.4,266.2 120.5,266.1 130.6,265.9 140.7,265.8 150.8,265.6 160.9,265.4 171.0,265.3 181.1,265.1 191.2,264.9 201.3,264.8 211.4,264.6 221.5,264.4 231.6,264.2 241.7,264.0 251.8,263.8 261.9,263.6 272.0,263.4 282.1,263.2 292.2,263.0 302.3,262.8 312.4,262.6 322.5,262.3 332.6,262.1 342.7,261.8 352.8,261.6 362.9,261.3 373.0,261.1 383.1,260.8 393.2,260.5 403.3,260.2 413.4,259.9 423.5,259.6 433.6,259.3 443.7,259.0 453.8,258.6 463.9,258.3 474.0,257.9 484.1,257.5 494.2,257.2 504.3,256.8 514.4,256.3 524.5,255.9 534.6,255.5 544.7,255.0 554.8,254.5 564.9,254.0 575.0,253.5 585.1,253.0 595.2,252.4 605.3,251.8 615.4,251.2 625.5,250.6 635.6,249.9 645.7,249.2 655.8,248.5 665.9,247.7 676.0,246.9 686.1,246.0 696.2,245.1 706.3,244.2 716.4,243.2 726.5,242.1 736.6,241.0 746.7,239.8 756.8,238.6 766.9,237.3 777.0,235.8 787.1,234.3 797.2,232.7 807.3,230.9 817.4,229.0 827.5,227.0 837.6,224.8 847.7,222.4 857.8,219.8 867.9,216.9 878.0,213.8 888.1,210.3 898.2,206.4 908.3,202.1 918.4,197.2 928.5,191.7 938.6,185.4 948.7,178.1 958.8,169.6 968.9,159.5 979.0,147.5 989.1,132.8 999.2,114.4 1009.3,90.7 1019.4,59.2 1029.5,15.0"/><text class="t" x="1080" y="326" text-anchor="end">α</text><text class="t" x="80" y="33">ispitivanja</text><circle cx="575.0" cy="253.5" r="7"/><text class="t" x="425.0" y="241.5">α = 0,5: 2</text><circle cx="979.0" cy="147.5" r="7"/><text class="t" x="829.0" y="135.5">α = 0,9: 10</text><line class="cr" x1="777.0" y1="280.0" x2="777.0" y2="15.0"/><text x="587.0" y="41.5">proširivanje već ovde</text></svg>
+
+<p class="sitno">Za $\alpha = 0{,}99$: 100 ispitivanja. Kako se tabela puni, cena naglo raste.</p>
+
+---
+
+<!-- [116] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+Tabela sa 12 slotova, linearno ispitivanje, ravnomerno heširanje. Plavi slotovi su zauzeti:
+
+<div class="niz uz"><span class="c x" data-i="0"></span><span class="c x" data-i="1"></span><span class="c " data-i="2"></span><span class="c " data-i="3"></span><span class="c " data-i="4"></span><span class="c " data-i="5"></span><span class="c x" data-i="6"></span><span class="c x" data-i="7"></span><span class="c " data-i="8"></span><span class="c x" data-i="9"></span><span class="c x" data-i="10"></span><span class="c x" data-i="11"></span></div>
+
+Koji **prazan** slot će najverovatnije biti popunjen sledećim umetanjem?
+
+<ul class="opcije">
+<li><b>A</b>slot 0</li><li><b>B</b>slot 6</li><li><b>C</b>slot 9</li><li><b>D</b>svi prazni jednako</li>
+</ul>
+
+---
+
+<!-- [117] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">B</span> — slot 6, sa verovatnoćom $5/12$.
+
+<div class="niz uz"><span class="c x" data-i="0" data-g="1/12"></span><span class="c x" data-i="1" data-g="1/12"></span><span class="c " data-i="2"></span><span class="c " data-i="3"></span><span class="c " data-i="4"></span><span class="c " data-i="5"></span><span class="c hi" data-i="6" data-g="5/12"></span><span class="c x" data-i="7" data-g="1/12"></span><span class="c " data-i="8"></span><span class="c x" data-i="9" data-g="2/12"></span><span class="c x" data-i="10" data-g="1/12"></span><span class="c x" data-i="11" data-g="1/12"></span></div>
+
+- Slot 6 popunjava ključ koji padne u 2, 3, 4, 5 **ili** 6. Iza bloka dužine $\ell$: verovatnoća $\frac{\ell + 1}{m}$.
+- **D**: tako bi bilo kad bi svaki ključ išao samo u svoj slot.
+
+<div class="okvir"><b>Primarno grupisanje</b> (eng. <i>primary clustering</i>): duži blok — veća šansa da još poraste.</div>
+
+---
+
+<!-- [118] Spajanje blokova -->
+<!-- .slide: data-auto-animate -->
+## Blokovi se i spajaju
+
+<div class="niz uz"><span class="c x" data-i="0" data-id="sp0"></span><span class="c x" data-i="1" data-id="sp1"></span><span class="c " data-i="2" data-id="sp2"></span><span class="c " data-i="3" data-id="sp3"></span><span class="c " data-i="4" data-id="sp4"></span><span class="c " data-i="5" data-id="sp5"></span><span class="c x" data-i="6" data-id="sp6"></span><span class="c " data-i="7" data-id="sp7"></span><span class="c " data-i="8" data-id="sp8"></span><span class="c x" data-i="9" data-id="sp9"></span><span class="c x" data-i="10" data-id="sp10"></span><span class="c x" data-i="11" data-id="sp11"></span></div>
+
+<div class="tekst-k"><p>Dva bloka: 2–5 (dužina 4) i 7–8 (dužina 2). Između njih jedan prazan slot.</p></div>
+
+<p class="sitno">Prednost linearnog ispitivanja: uzastopni slotovi — dobro korišćenje keš-memorije, kao kod dinamičkog niza. Mana: grupisanje.</p>
+
+---
+
+<!-- [119] Spajanje blokova -->
+<!-- .slide: data-auto-animate -->
+## Blokovi se i spajaju
+
+<div class="niz uz"><span class="c x" data-i="0" data-id="sp0"></span><span class="c x" data-i="1" data-id="sp1"></span><span class="c " data-i="2" data-id="sp2"></span><span class="c " data-i="3" data-id="sp3"></span><span class="c " data-i="4" data-id="sp4"></span><span class="c " data-i="5" data-id="sp5"></span><span class="c n" data-i="6" data-id="sp6"></span><span class="c " data-i="7" data-id="sp7"></span><span class="c " data-i="8" data-id="sp8"></span><span class="c x" data-i="9" data-id="sp9"></span><span class="c x" data-i="10" data-id="sp10"></span><span class="c x" data-i="11" data-id="sp11"></span></div>
+
+<div class="tekst-k"><p>Jedno umetanje u slot 6 — sada je to <b>jedan</b> blok dužine 7. Ključ sa $h = 2$ ispituje 8 slotova.</p></div>
+
+<p class="sitno">Prednost linearnog ispitivanja: uzastopni slotovi — dobro korišćenje keš-memorije, kao kod dinamičkog niza. Mana: grupisanje.</p>
+
+---
+
+<!-- [120] Kvadratno ispitivanje -->
+## Kvadratno ispitivanje (eng. *quadratic probing*)
+
+<div class="f">$$p_i(k) = \big(h(k) + c_1 i + c_2 i^2\big) \bmod m$$</div>
+
+$m = 11$, $c_1 = 0$, $c_2 = 1$, dva ključa sa $h = 3$:
+
+<div class="niz uz"><span class="ime">k₁:</span><span class="c x" data-i="0"></span><span class="c hi" data-i="1" data-g="i=3"></span><span class="c x" data-i="2"></span><span class="c hi" data-i="3" data-g="i=0"></span><span class="c hi" data-i="4" data-g="i=1"></span><span class="c x" data-i="5"></span><span class="c x" data-i="6"></span><span class="c hi" data-i="7" data-g="i=2"></span><span class="c hi" data-i="8" data-g="i=4"></span><span class="c x" data-i="9"></span><span class="c x" data-i="10"></span></div><div class="niz uz"><span class="ime">k₂:</span><span class="c x" data-i="0"></span><span class="c hi" data-i="1" data-g="i=3"></span><span class="c x" data-i="2"></span><span class="c hi" data-i="3" data-g="i=0"></span><span class="c hi" data-i="4" data-g="i=1"></span><span class="c x" data-i="5"></span><span class="c x" data-i="6"></span><span class="c hi" data-i="7" data-g="i=2"></span><span class="c hi" data-i="8" data-g="i=4"></span><span class="c x" data-i="9"></span><span class="c x" data-i="10"></span></div>
+
+- Skokovi rastu (+1, +3, +5, …): dugi blokovi se teže prave.
+- Isti $h$ — **isti** niz ispitivanja: **sekundarno grupisanje** (eng. *secondary clustering*).
+- $c_1$, $c_2$ i $m$ biraju se pažljivo — inače se ne obilaze svi slotovi.
+
+---
+
+<!-- [121] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+Kvadratno ispitivanje sa $m = 8$: $p_i(k) = (h(k) + i^2) \bmod 8$, za $i = 0, 1, \dots, 7$.
+
+Za ključ sa $h(k) = 0$, koje slotove niz ispitivanja **ikada** obiđe?
+
+<ul class="opcije">
+<li><b>A</b>svih 8</li><li><b>B</b>0, 1, 4</li><li><b>C</b>0, 1, 4, 9</li><li><b>D</b>0, 2, 4, 6</li>
+</ul>
+
+---
+
+<!-- [122] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">B</span> — samo tri slota.
+
+<div class="niz uz"><span class="c hi" data-i="0" data-g="i=0"></span><span class="c hi" data-i="1" data-g="i=1"></span><span class="c x" data-i="2"></span><span class="c x" data-i="3"></span><span class="c hi" data-i="4" data-g="i=2"></span><span class="c x" data-i="5"></span><span class="c x" data-i="6"></span><span class="c x" data-i="7"></span></div>
+
+- Redom: $i^2 \bmod 8$ = 0, 1, 4, 1, 0, 1, 4, 1 — posle $i = 2$ ništa novo.
+- Ako su ta tri slota zauzeta, umetanje ne uspeva — a tabela je skoro prazna.
+
+---
+
+<!-- [123] Dvostruko heširanje -->
+## Dvostruko heširanje (eng. *double hashing*)
+
+<div class="f">$$p_i(k) = \big(h_1(k) + i \cdot h_2(k)\big) \bmod m$$</div>
+
+$h_1$ daje početak, $h_2$ korak. $m = 11$, oba ključa imaju $h_1 = 3$:
+
+<div class="niz uz"><span class="ime">h₂ = 2:</span><span class="c hi" data-i="0" data-g="i=4"></span><span class="c x" data-i="1"></span><span class="c x" data-i="2"></span><span class="c hi" data-i="3" data-g="i=0"></span><span class="c x" data-i="4"></span><span class="c hi" data-i="5" data-g="i=1"></span><span class="c x" data-i="6"></span><span class="c hi" data-i="7" data-g="i=2"></span><span class="c x" data-i="8"></span><span class="c hi" data-i="9" data-g="i=3"></span><span class="c x" data-i="10"></span></div><div class="niz uz"><span class="ime">h₂ = 5:</span><span class="c x" data-i="0"></span><span class="c hi" data-i="1" data-g="i=4"></span><span class="c hi" data-i="2" data-g="i=2"></span><span class="c hi" data-i="3" data-g="i=0"></span><span class="c x" data-i="4"></span><span class="c x" data-i="5"></span><span class="c x" data-i="6"></span><span class="c hi" data-i="7" data-g="i=3"></span><span class="c hi" data-i="8" data-g="i=1"></span><span class="c x" data-i="9"></span><span class="c x" data-i="10"></span></div>
+
+- Isti početak, različiti nizovi: ublaženo i primarno i sekundarno grupisanje.
+- Uslov: $1 \le h_2(k) < m$ i $h_2(k)$ uzajamno prost sa $m$ (za prost $m$ uvek; za $m = 2^k$ — neparan korak).
+
+---
+
+<!-- [126] Poređenje -->
+## Ulančavanje ili otvoreno adresiranje?
+
+| | odvojeno ulančavanje | otvoreno adresiranje |
+| --- | --- | --- |
+| elementi | čvorovi lanaca | u samom nizu |
+| $\alpha$ | može biti $> 1$ | $\le 1$, praktično $\le 0{,}7$ |
+| osetljivost na $\alpha$ | blaga: $1 + \alpha$ | jaka: $\frac{1}{1-\alpha}$ i više |
+| brisanje | iz liste, jednostavno | mrtvi slotovi |
+| memorija | pokazivač + alokacija po elementu | prazan slot zauzima ceo element |
+| lokalnost | loša (čvorovi rasuti) | dobra (linearno) |
+| proširivanje | čvorovi se samo prevezuju | elementi se ponovo upisuju |
+
+---
+
+<!-- [127] Složenost (OA) -->
+## Složenost
+
+| operacija | ulančavanje | otvoreno adresiranje |
+| --- | :---: | :---: |
+| pretraga | $O(1)$ / $O(n)$ | $O(1)$ / $O(n)$ |
+| umetanje | $O(1)$ / $O(n)$ | $O(1)$ / $O(n)$ |
+| brisanje | $O(1)$ / $O(n)$ | $O(1)$ / $O(n)$ |
+| prostor | $O(m + n)$ | $O(m)$ |
+
+<p class="sitno">očekivano / najgore</p>
+
+Očekivano $O(1)$ važi uz: ravnomernu raspodelu, ograničen $\alpha$, $O(1)$ heš i poređenje, a kod otvorenog adresiranja i uklanjanje mrtvih slotova.
+
+<div class="okvir">Najgori slučaj: svi u jednom lancu, odnosno ispituju se svi slotovi. Jedan od razloga za nasumičan izbor heš-funkcije.</div>
+
+---
+
+<!-- [128] Pitanje -->
+<!-- .slide: data-background-color="#fdf3dc" -->
+<span class="oznaka p">Pitanje</span>
+
+
+Program drži skup od milion `int` ključeva. Ključevi se samo **umeću i traže**, nikad ne brišu. Brzina je presudna.
+
+Koji izbor je najbolji?
+
+<ul class="opcije">
+<li><b>A</b>ulančavanje, $\alpha_{\max} = 1$</li><li><b>B</b>otvoreno adresiranje, linearno, $\alpha_{\max} = 0{,}5$</li><li><b>C</b>otvoreno adresiranje, linearno, $\alpha_{\max} = 0{,}99$</li><li><b>D</b><code>std::set</code></li>
+</ul>
+
+---
+
+<!-- [129] Odgovor -->
+<!-- .slide: data-background-color="#e6f3ea" -->
+<span class="oznaka o">Odgovor</span>
+
+
+<span class="tacno">B</span>.
+
+- Mali elementi, bez brisanja: otvoreno adresiranje nema svoje dve glavne mane. Linearno — uzastopni slotovi, dobar keš.
+- **C**: štedi memoriju, ali $\frac{1}{1-\alpha} = 100$, a uz grupisanje i mnogo više.
+- **A**: radi, ali svaki element je zaseban čvor sa pokazivačem, rasut po memoriji.
+- **D**: $O(\log n)$ i čvorovi stabla — redosled ovde ne treba.
+
+---
+
+<!-- [130] Blok 3 ukratko -->
+## Blok 3 — ukratko
+
+- **Otvoreno adresiranje**: sve u nizu, niz ispitivanja; $\alpha \le 1$.
+- Pretraga staje na **praznom** slotu. Zato brisanje ostavlja **mrtav** slot.
+- Umetanje: pamti prvi mrtav slot, ali traži dalje — ključ možda već postoji.
+- Mrtvi slotovi usporavaju pretragu: povremeno ponovno heširanje iste veličine.
+- Cena raste kao $\frac{1}{1-\alpha}$; linearno ispitivanje još i grupiše.
+- Korak mora biti uzajamno prost sa $m$; kvadratno: sekundarno grupisanje; dvostruko: najbliže idealu.
+
+<p class="sitno">U knjizi: „Otvoreno adresiranje”, „Složenost operacija i izbor tehnike”. Potpuna implementacija: <code>kod/10-hes-tabele/otvoreno_adresiranje.cpp</code>.</p>
+
+---
+
+<!-- [131] Šta poneti -->
+## Glava 10 — šta poneti
+
+1. Heš-tabela = **heš-funkcija** + **rešavanje kolizija**. Kolizije su neizbežne, i to rano ($\approx 1{,}18\sqrt{m}$).
+2. Očekivano $O(1)$ uz ravnomerno heširanje i ograničen $\alpha$; najgore $O(n)$.
+3. Ulančavanje: lanci, $\alpha$ = prosečna dužina; proširivanje = ponovno heširanje, amortizovano $O(1)$.
+4. Otvoreno adresiranje: niz ispitivanja, mrtvi slotovi, grupisanje, $\frac{1}{1-\alpha}$.
+5. `std::unordered_map`: kad treba samo „po ključu”. Redosled, opseg ili garancija $O(\log n)$ — `std::map`.
+
+<p class="sitno">Sledeće: izbor strukture u praksi.</p>
+
+</textarea>
+</section>
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/markdown/markdown.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/math/math.js"></script>
+<script>
+Reveal.initialize({
+  width: 1280,
+  height: 760,
+  margin: 0.05,
+  hash: true,
+  slideNumber: "c/t",
+  transition: "fade",
+  autoAnimateDuration: 0.8,
+  plugins: [RevealMarkdown, RevealHighlight, RevealMath.KaTeX]
+});
+</script>
+</body>
+</html>
